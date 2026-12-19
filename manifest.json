@@ -7848,100 +7848,275 @@
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "wiki/ability_management.md",
+      "source_relative_path": "wiki/abilities/ability_triggers.md",
       "output": {
         ".html": {
-          "relative_path": "wiki/ability_management.html"
+          "relative_path": "wiki/abilities/ability_triggers.html"
         }
       },
       "version": ""
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "wiki/activated_abilities.md",
+      "source_relative_path": "wiki/abilities/index.md",
       "output": {
         ".html": {
-          "relative_path": "wiki/activated_abilities.html"
+          "relative_path": "wiki/abilities/index.html"
         }
       },
       "version": ""
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "wiki/ascension.md",
+      "source_relative_path": "wiki/abilities/making_abilities/activated_abilities.md",
       "output": {
         ".html": {
-          "relative_path": "wiki/ascension.html"
+          "relative_path": "wiki/abilities/making_abilities/activated_abilities.html"
         }
       },
       "version": ""
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "wiki/asset_bundle.md",
+      "source_relative_path": "wiki/abilities/making_abilities/activated_costs.md",
       "output": {
         ".html": {
-          "relative_path": "wiki/asset_bundle.html"
+          "relative_path": "wiki/abilities/making_abilities/activated_costs.html"
         }
       },
       "version": ""
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "wiki/boss_masks.md",
+      "source_relative_path": "wiki/abilities/making_abilities/index.md",
       "output": {
         ".html": {
-          "relative_path": "wiki/boss_masks.html"
+          "relative_path": "wiki/abilities/making_abilities/index.html"
         }
       },
       "version": ""
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "wiki/card_management.md",
+      "source_relative_path": "wiki/abilities/making_abilities/passive_buffs.md",
       "output": {
         ".html": {
-          "relative_path": "wiki/card_management.html"
+          "relative_path": "wiki/abilities/making_abilities/passive_buffs.html"
         }
       },
       "version": ""
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "wiki/custom_costs.md",
+      "source_relative_path": "wiki/abilities/making_abilities/stat_icons.md",
       "output": {
         ".html": {
-          "relative_path": "wiki/custom_costs.html"
+          "relative_path": "wiki/abilities/making_abilities/stat_icons.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "wiki/abilities/making_abilities/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/abilities/making_abilities/toc.html"
+        },
+        ".json": {
+          "relative_path": "wiki/abilities/making_abilities/toc.json"
         }
       },
       "version": ""
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "wiki/custom_properties.md",
+      "source_relative_path": "wiki/abilities/making_shields.md",
       "output": {
         ".html": {
-          "relative_path": "wiki/custom_properties.html"
+          "relative_path": "wiki/abilities/making_shields.html"
         }
       },
       "version": ""
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "wiki/dialouge_events.md",
+      "source_relative_path": "wiki/abilities/shields.md",
       "output": {
         ".html": {
-          "relative_path": "wiki/dialouge_events.html"
+          "relative_path": "wiki/abilities/shields.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "wiki/abilities/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/abilities/toc.html"
+        },
+        ".json": {
+          "relative_path": "wiki/abilities/toc.json"
         }
       },
       "version": ""
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "wiki/getting_started.md",
+      "source_relative_path": "wiki/ascension/challenges.md",
       "output": {
         ".html": {
-          "relative_path": "wiki/getting_started.html"
+          "relative_path": "wiki/ascension/challenges.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/ascension/index.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/ascension/index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/ascension/starter_decks.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/ascension/starter_decks.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "wiki/ascension/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/ascension/toc.html"
+        },
+        ".json": {
+          "relative_path": "wiki/ascension/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/cards/decals.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/cards/decals.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/cards/dynamic_costs.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/cards/dynamic_costs.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/cards/index.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/cards/index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/cards/making_cards/index.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/cards/making_cards/index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/cards/making_cards/portraits.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/cards/making_cards/portraits.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/cards/making_cards/talking_cards.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/cards/making_cards/talking_cards.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "wiki/cards/making_cards/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/cards/making_cards/toc.html"
+        },
+        ".json": {
+          "relative_path": "wiki/cards/making_cards/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/cards/pelts.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/cards/pelts.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/cards/play_costs.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/cards/play_costs.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "wiki/cards/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/cards/toc.html"
+        },
+        ".json": {
+          "relative_path": "wiki/cards/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/dialogue.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/dialogue.html"
         }
       },
       "version": ""
@@ -7958,135 +8133,149 @@
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "wiki/getting_started/modders/api_projects_rider_edition/index.md",
+      "source_relative_path": "wiki/getting_started/making/code_basics.md",
       "output": {
         ".html": {
-          "relative_path": "wiki/getting_started/modders/api_projects_rider_edition/index.html"
+          "relative_path": "wiki/getting_started/making/code_basics.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/getting_started/making/index.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/getting_started/making/index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/getting_started/making/jsonloader/index.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/getting_started/making/jsonloader/index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/getting_started/making/jsonloader/json_basics.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/getting_started/making/jsonloader/json_basics.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/getting_started/making/jsonloader/json_setup.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/getting_started/making/jsonloader/json_setup.html"
         }
       },
       "version": ""
     },
     {
       "type": "Toc",
-      "source_relative_path": "wiki/getting_started/modders/api_projects_rider_edition/toc.yml",
+      "source_relative_path": "wiki/getting_started/making/jsonloader/toc.yml",
       "output": {
         ".html": {
-          "relative_path": "wiki/getting_started/modders/api_projects_rider_edition/toc.html"
+          "relative_path": "wiki/getting_started/making/jsonloader/toc.html"
         },
         ".json": {
-          "relative_path": "wiki/getting_started/modders/api_projects_rider_edition/toc.json"
+          "relative_path": "wiki/getting_started/making/jsonloader/toc.json"
         }
       },
       "version": ""
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "wiki/getting_started/modders/api_projects_vs_edition/index.md",
+      "source_relative_path": "wiki/getting_started/making/making_rider.md",
       "output": {
         ".html": {
-          "relative_path": "wiki/getting_started/modders/api_projects_vs_edition/index.html"
+          "relative_path": "wiki/getting_started/making/making_rider.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/getting_started/making/making_vs.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/getting_started/making/making_vs.html"
         }
       },
       "version": ""
     },
     {
       "type": "Toc",
-      "source_relative_path": "wiki/getting_started/modders/api_projects_vs_edition/toc.yml",
+      "source_relative_path": "wiki/getting_started/making/toc.yml",
       "output": {
         ".html": {
-          "relative_path": "wiki/getting_started/modders/api_projects_vs_edition/toc.html"
+          "relative_path": "wiki/getting_started/making/toc.html"
         },
         ".json": {
-          "relative_path": "wiki/getting_started/modders/api_projects_vs_edition/toc.json"
+          "relative_path": "wiki/getting_started/making/toc.json"
         }
       },
       "version": ""
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "wiki/getting_started/modders/c_sharp_basics/index.md",
+      "source_relative_path": "wiki/getting_started/playing/index.md",
       "output": {
         ".html": {
-          "relative_path": "wiki/getting_started/modders/c_sharp_basics/index.html"
+          "relative_path": "wiki/getting_started/playing/index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/getting_started/playing/playing_mac.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/getting_started/playing/playing_mac.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/getting_started/playing/playing_steam_deck.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/getting_started/playing/playing_steam_deck.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/getting_started/playing/playing_windows.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/getting_started/playing/playing_windows.html"
         }
       },
       "version": ""
     },
     {
       "type": "Toc",
-      "source_relative_path": "wiki/getting_started/modders/c_sharp_basics/toc.yml",
+      "source_relative_path": "wiki/getting_started/playing/toc.yml",
       "output": {
         ".html": {
-          "relative_path": "wiki/getting_started/modders/c_sharp_basics/toc.html"
+          "relative_path": "wiki/getting_started/playing/toc.html"
         },
         ".json": {
-          "relative_path": "wiki/getting_started/modders/c_sharp_basics/toc.json"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "wiki/getting_started/modders/index.md",
-      "output": {
-        ".html": {
-          "relative_path": "wiki/getting_started/modders/index.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "wiki/getting_started/modders/jsonloader_projects/basics_of_json.md",
-      "output": {
-        ".html": {
-          "relative_path": "wiki/getting_started/modders/jsonloader_projects/basics_of_json.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "wiki/getting_started/modders/jsonloader_projects/environment_setup.md",
-      "output": {
-        ".html": {
-          "relative_path": "wiki/getting_started/modders/jsonloader_projects/environment_setup.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "wiki/getting_started/modders/jsonloader_projects/index.md",
-      "output": {
-        ".html": {
-          "relative_path": "wiki/getting_started/modders/jsonloader_projects/index.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Toc",
-      "source_relative_path": "wiki/getting_started/modders/jsonloader_projects/toc.yml",
-      "output": {
-        ".html": {
-          "relative_path": "wiki/getting_started/modders/jsonloader_projects/toc.html"
-        },
-        ".json": {
-          "relative_path": "wiki/getting_started/modders/jsonloader_projects/toc.json"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Toc",
-      "source_relative_path": "wiki/getting_started/modders/toc.yml",
-      "output": {
-        ".html": {
-          "relative_path": "wiki/getting_started/modders/toc.html"
-        },
-        ".json": {
-          "relative_path": "wiki/getting_started/modders/toc.json"
+          "relative_path": "wiki/getting_started/playing/toc.json"
         }
       },
       "version": ""
@@ -8106,79 +8295,6 @@
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "wiki/getting_started/users/index.md",
-      "output": {
-        ".html": {
-          "relative_path": "wiki/getting_started/users/index.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "wiki/getting_started/users/installing_manually_on_windows_x64.md",
-      "output": {
-        ".html": {
-          "relative_path": "wiki/getting_started/users/installing_manually_on_windows_x64.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "wiki/getting_started/users/installing_manually_on_windows_x86.md",
-      "output": {
-        ".html": {
-          "relative_path": "wiki/getting_started/users/installing_manually_on_windows_x86.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "wiki/getting_started/users/installing_on_mac_and_linux.md",
-      "output": {
-        ".html": {
-          "relative_path": "wiki/getting_started/users/installing_on_mac_and_linux.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "wiki/getting_started/users/installing_on_the_steam_deck.md",
-      "output": {
-        ".html": {
-          "relative_path": "wiki/getting_started/users/installing_on_the_steam_deck.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "wiki/getting_started/users/installing_with_a_mod_manager.md",
-      "output": {
-        ".html": {
-          "relative_path": "wiki/getting_started/users/installing_with_a_mod_manager.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Toc",
-      "source_relative_path": "wiki/getting_started/users/toc.yml",
-      "output": {
-        ".html": {
-          "relative_path": "wiki/getting_started/users/toc.html"
-        },
-        ".json": {
-          "relative_path": "wiki/getting_started/users/toc.json"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
       "source_relative_path": "wiki/index.md",
       "output": {
         ".html": {
@@ -8189,10 +8305,33 @@
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "wiki/items.md",
+      "source_relative_path": "wiki/items/index.md",
       "output": {
         ".html": {
-          "relative_path": "wiki/items.html"
+          "relative_path": "wiki/items/index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "wiki/items/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/items/toc.html"
+        },
+        ".json": {
+          "relative_path": "wiki/items/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/items/totems.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/items/totems.html"
         }
       },
       "version": ""
@@ -8209,110 +8348,288 @@
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "wiki/map.md",
+      "source_relative_path": "wiki/opponents/boss_masks.md",
       "output": {
         ".html": {
-          "relative_path": "wiki/map.html"
+          "relative_path": "wiki/opponents/boss_masks.html"
         }
       },
       "version": ""
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "wiki/nodes.md",
+      "source_relative_path": "wiki/opponents/encounters.md",
       "output": {
         ".html": {
-          "relative_path": "wiki/nodes.html"
+          "relative_path": "wiki/opponents/encounters.html"
         }
       },
       "version": ""
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "wiki/opponents.md",
+      "source_relative_path": "wiki/opponents/index.md",
       "output": {
         ".html": {
-          "relative_path": "wiki/opponents.html"
+          "relative_path": "wiki/opponents/index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "wiki/opponents/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/opponents/toc.html"
+        },
+        ".json": {
+          "relative_path": "wiki/opponents/toc.json"
         }
       },
       "version": ""
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "wiki/other_features.md",
+      "source_relative_path": "wiki/other/index.md",
       "output": {
         ".html": {
-          "relative_path": "wiki/other_features.html"
+          "relative_path": "wiki/other/index.html"
         }
       },
       "version": ""
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "wiki/pelts.md",
+      "source_relative_path": "wiki/other/negative_damage.md",
       "output": {
         ".html": {
-          "relative_path": "wiki/pelts.html"
+          "relative_path": "wiki/other/negative_damage.html"
         }
       },
       "version": ""
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "wiki/redirect.md",
+      "source_relative_path": "wiki/other/render_stat_colours.md",
       "output": {
         ".html": {
-          "relative_path": "wiki/redirect.html"
+          "relative_path": "wiki/other/render_stat_colours.html"
         }
       },
       "version": ""
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "wiki/rulebook.md",
+      "source_relative_path": "wiki/other/sniper_logic.md",
       "output": {
         ".html": {
-          "relative_path": "wiki/rulebook.html"
+          "relative_path": "wiki/other/sniper_logic.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "wiki/other/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/other/toc.html"
+        },
+        ".json": {
+          "relative_path": "wiki/other/toc.json"
         }
       },
       "version": ""
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "wiki/rulebook_sections.md",
+      "source_relative_path": "wiki/properties.md",
       "output": {
         ".html": {
-          "relative_path": "wiki/rulebook_sections.html"
+          "relative_path": "wiki/properties.html"
         }
       },
       "version": ""
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "wiki/shield.md",
+      "source_relative_path": "wiki/regions/index.md",
       "output": {
         ".html": {
-          "relative_path": "wiki/shield.html"
+          "relative_path": "wiki/regions/index.html"
         }
       },
       "version": ""
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "wiki/slots.md",
+      "source_relative_path": "wiki/regions/making_regions/index.md",
       "output": {
         ".html": {
-          "relative_path": "wiki/slots.html"
+          "relative_path": "wiki/regions/making_regions/index.html"
         }
       },
       "version": ""
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "wiki/sniper.md",
+      "source_relative_path": "wiki/regions/making_regions/regions_advanced.md",
       "output": {
         ".html": {
-          "relative_path": "wiki/sniper.html"
+          "relative_path": "wiki/regions/making_regions/regions_advanced.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/regions/making_regions/regions_basics.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/regions/making_regions/regions_basics.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "wiki/regions/making_regions/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/regions/making_regions/toc.html"
+        },
+        ".json": {
+          "relative_path": "wiki/regions/making_regions/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/regions/nodes.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/regions/nodes.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "wiki/regions/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/regions/toc.html"
+        },
+        ".json": {
+          "relative_path": "wiki/regions/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/resources/card_ids.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/resources/card_ids.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/resources/game_resources.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/resources/game_resources.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/resources/index.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/resources/index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "wiki/resources/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/resources/toc.html"
+        },
+        ".json": {
+          "relative_path": "wiki/resources/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/resources/trigger_priority.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/resources/trigger_priority.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/rulebook/index.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/rulebook/index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/rulebook/rulebook_redirects.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/rulebook/rulebook_redirects.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/rulebook/rulebook_sections.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/rulebook/rulebook_sections.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "wiki/rulebook/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/rulebook/toc.html"
+        },
+        ".json": {
+          "relative_path": "wiki/rulebook/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/slot_modifications.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/slot_modifications.html"
         }
       },
       "version": ""
@@ -8328,16 +8645,6 @@
       "version": ""
     },
     {
-      "type": "Conceptual",
-      "source_relative_path": "wiki/talking_cards.md",
-      "output": {
-        ".html": {
-          "relative_path": "wiki/talking_cards.html"
-        }
-      },
-      "version": ""
-    },
-    {
       "type": "Toc",
       "source_relative_path": "wiki/toc.yml",
       "output": {
@@ -8346,36 +8653,6 @@
         },
         ".json": {
           "relative_path": "wiki/toc.json"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "wiki/totems.md",
-      "output": {
-        ".html": {
-          "relative_path": "wiki/totems.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "wiki/triggers.md",
-      "output": {
-        ".html": {
-          "relative_path": "wiki/triggers.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "wiki/triggers_priority.md",
-      "output": {
-        ".html": {
-          "relative_path": "wiki/triggers_priority.html"
         }
       },
       "version": ""

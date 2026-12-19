@@ -4,16 +4,16 @@
     <meta charset="utf-8">
 
 
-    <title>Inscryption Modding Wiki | InscryptionAPI </title>
+    <title> | InscryptionAPI </title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="title" content="Inscryption Modding Wiki | InscryptionAPI ">
+    <meta name="title" content=" | InscryptionAPI ">
 
 
 
     <!-- Open Graph / Discord Embeds -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="InscryptionAPI">
-    <meta property="og:title" content="Inscryption Modding Wiki">
+    <meta property="og:title" content="">
 
 
 
@@ -21,7 +21,7 @@
 
     <!-- Twitter / Large Preview -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Inscryption Modding Wiki">
+    <meta name="twitter:title" content="">
 
 
 
@@ -349,260 +349,8 @@
             </div>
 
             <article data-uid="">
-<h1 id="inscryption-modding-wiki">Inscryption Modding Wiki</h1>
 
-<p>Hey there, and welcome to the Inscryption Modding and API Wiki. This is your one stop hub for all things related to the API. The following are some quick links:</p>
-<ul>
-<li><a href="../api/index.html">Inscryption API Documentation</a></li>
-<li><a href="../community/index.html">Inscryption Community Patch Documentation</a></li>
-<li><a href="index.html">Inscryption Modding Wiki</a></li>
-</ul>
-<p>Some other links you may find extremely valuable are as follows:</p>
-<ul>
-<li><a href="https://discord.gg/QrJEF5Denm">Inscryption Modding Discord</a></li>
-<li><a href="https://thunderstore.io/c/inscryption/p/API_dev/API/">Thunderstore Package</a></li>
-<li><a href="https://github.com/InscryptionModding/InscryptionAPI">GitHub Repository</a></li>
-</ul>
-<p>How can you contribute to the wiki? Well for starters you can find the Wiki end of our setup <a href="https://github.com/InscryptionModding/InscryptionAPI/tree/main/docs">here</a>, the only relevant part of this setup you may need to interact with is <code>wiki</code> or any <code>index.md</code> files. The rest of it leave untouched unless you <em><strong>know</strong></em> what you are doing. Once you have a Markdown file open its straightforward editing as long as you know how Markdown works.</p>
-<hr>
-<h2 id="game-tweaks">Game Tweaks</h2>
-<p>Included with the API are a number of game changes for aiding with multi-Act support and further modding customisation.</p>
-<p>The API package also comes with a second DLL consisting of multiple community patches, either fixing bugs or providing QoL changes for the game.</p>
-<h3 id="card-cost-displays">Card Cost Displays</h3>
-<p>Cards in Acts 1 and 2 can now display multiple costs at the same time, and cards in Act 1 can now display Energy and Mox costs.</p>
-<h3 id="energy-drone-in-act-onekaycees-mod">Energy Drone in Act One/Kaycee's Mod</h3>
-<p>With the API installed, Act 3's energy management drone can be made available in Act 1 and in Kaycee's Mod. It will appear automatically if any cards with an energy or gem cost are in the Act 1 card pool, and can be forced to appear by modifying the configuration for the API.</p>
-<p>The energy and mox displays will appear on the battle scales by default; this can be changed in the configuration file.</p>
-<p>You can also force these drones to appear in different sections of the game by overriding the following values:</p>
-<pre><code class="lang-c#">using InscryptionCommunityPatch.ResourceManagers;
-
-EnergyDrone.ZoneConfigs[CardTemple.Nature].ConfigEnergy = true; // Enables energy
-EnergyDrone.ZoneConfigs[CardTemple.Nature].ConfigDrone = true; // Makes the drone appear
-EnergyDrone.ZoneConfigs[CardTemple.Nature].ConfigMox = true; // Enables Mox management
-EnergyDrone.ZoneConfigs[CardTemple.Nature].ConfigDroneMox = true; // Makes the Mox drone appear
-</code></pre>
-<p>Currently, the only zones where these settings will have any effect are <code>CardTemple.Nature</code> (Leshy's cabin) and <code>CardTemple.Undead</code> (Grimora's cabin).</p>
-<h3 id="bones-display-in-act-three--p03-in-kaycees-mod">Bones Display in Act Three / P03 in Kaycee's Mod</h3>
-<p>With the API installed, a separate bones displayer can be made available in Act 3. It will appear automatically if any cards with a bones cost are in the Act 3 card pool, and can be forced to appear by modifying the configuration for the API. This displayer appears as a TV screen hanging on the resource drone below the Gems module.</p>
-<p>You can also force this to be active using code:</p>
-<pre><code class="lang-c#">using InscryptionCommunityPatch.ResourceManagers;
-
-Act3BonesDisplayer.ForceBonesDisplayActive = true; // Forces the bones TV screen to be visible in act 3.
-</code></pre>
-<p>If the bones TV screen is active, a bolt will also be dropped on top of each card that dies in-game (the same way that bone tokens are dropped on top of cards that die in Leshy's cabin).</p>
-<h3 id="deathshield-ability-behaviour"><code>DeathShield</code> Ability Behaviour</h3>
-<p>The API changes how <code>DeathShield</code> (aka Nano Armour/Armoured) functions, with the ability now being attached to a custom ability behaviour <code>APIDeathShield</code> that inherits from <code>DamageShieldBehaviour</code> (more info further below).</p>
-<hr>
-<h2 id="sigil-disabler-and-enabler">Sigil Disabler and Enabler</h2>
-<p>The API Offers a Sigil Enabler and Disabler. Why? To ensure sigils show up when they are used in game, and not when they are unused. By default, both modes are enabled but they can both be disabled as well. If you need to change the associated configs to either disable the functionality or add your sigils to the exclusions/inclusions by force here's how.</p>
-<ol>
-<li>Configuration</li>
-<li>Updating Variables</li>
-</ol>
-<h4 id="configuration">Configuration</h4>
-<p>In terms of Configuration we offer the following Configs:</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: center;">Name</th>
-<th style="text-align: left;">Description</th>
-<th style="text-align: right;">Default</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: center;">Enable Sigil Disabler</td>
-<td style="text-align: left;">Whether Sigil Disabler should be active or not.</td>
-<td style="text-align: right;"><code>true</code></td>
-</tr>
-<tr>
-<td style="text-align: center;">Enable Sigil Enabler</td>
-<td style="text-align: left;">Whether Sigil Enabler should be active or not.</td>
-<td style="text-align: right;"><code>true</code></td>
-</tr>
-<tr>
-<td style="text-align: center;">Never Hide Sigils</td>
-<td style="text-align: left;">The value set here determines what sigils should NEVER be hidden.<br><br>All sigils must follow the [GUID]_[Name] convention.</td>
-<td style="text-align: right;"><code>new List&lt;string&gt;()</code></td>
-</tr>
-<tr>
-<td style="text-align: center;">Never Show Sigils</td>
-<td style="text-align: left;">The value set here determines what sigils should NEVER be shown.<br><br>All sigils must follow the [GUID]_[Name] convention.</td>
-<td style="text-align: right;"><code>new List&lt;string&gt;()</code></td>
-</tr>
-</tbody>
-</table>
-<h4 id="updating-variables">Updating Variables</h4>
-<p>With <code>InscryptionCommunityPatch.Card.SigilDisablerAndEnablerClass</code> we offer the following Variables in which you can overwrite after Community Patch runs:</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: center;">Variable</th>
-<th style="text-align: left;">Description</th>
-<th style="text-align: right;">Default</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: center;"><code>AbilitiesToIncludeByForce</code></td>
-<td style="text-align: left;">Abilities Marked to be forcefully Included regardless of Configuration.</td>
-<td style="text-align: right;"><code>new List&lt;Ability&gt;()</code></td>
-</tr>
-<tr>
-<td style="text-align: center;"><code>AbilitiesToExcludeByForce</code></td>
-<td style="text-align: left;">Abilities Marked to be forcefully Excluded regardless of Configuration.</td>
-<td style="text-align: right;"><code>new List&lt;Ability&gt;()</code></td>
-</tr>
-<tr>
-<td style="text-align: center;"><code>EnableSigilDisabler</code></td>
-<td style="text-align: left;">A Boolean allowing Mod Makers to force Sigil Disabling Off/On irregardless of Configuration.</td>
-<td style="text-align: right;"><code>true</code></td>
-</tr>
-<tr>
-<td style="text-align: center;"><code>EnableSigilEnabler</code></td>
-<td style="text-align: left;">A Boolean allowing Mod Makers to force Sigil Enabling Off/On irregardless of Configuration.</td>
-<td style="text-align: right;"><code>true</code></td>
-</tr>
-</tbody>
-</table>
-<hr>
-<h3 id="sigil-disabler-and-enabler-1">Sigil Disabler and Enabler</h3>
-<p>The API Offers a Sigil Enabler and Disabler. Why? To ensure sigils show up when they are used in game, and not when they are unused. By default, both modes are enabled but they can both be disabled as well. If you need to change the associated configs to either disable the functionality or add your sigils to the exclusions/inclusions by force here's how.</p>
-<ol>
-<li>Configuration</li>
-<li>Updating Variables</li>
-</ol>
-<h4 id="configuration-1">Configuration</h4>
-<p>In terms of Configuration we offer the following Configs:</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: center;">Name</th>
-<th style="text-align: left;">Description</th>
-<th style="text-align: right;">Default</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: center;">Enable Sigil Disabler</td>
-<td style="text-align: left;">Whether Sigil Disabler should be active or not.</td>
-<td style="text-align: right;"><code>true</code></td>
-</tr>
-<tr>
-<td style="text-align: center;">Enable Sigil Enabler</td>
-<td style="text-align: left;">Whether Sigil Enabler should be active or not.</td>
-<td style="text-align: right;"><code>true</code></td>
-</tr>
-<tr>
-<td style="text-align: center;">Never Hide Sigils</td>
-<td style="text-align: left;">The value set here determines what sigils should NEVER be hidden.<br><br>All sigils must follow the [GUID]_[Name] convention.</td>
-<td style="text-align: right;"><code>new List&lt;string&gt;()</code></td>
-</tr>
-<tr>
-<td style="text-align: center;">Never Show Sigils</td>
-<td style="text-align: left;">The value set here determines what sigils should NEVER be shown.<br><br>All sigils must follow the [GUID]_[Name] convention.</td>
-<td style="text-align: right;"><code>new List&lt;string&gt;()</code></td>
-</tr>
-</tbody>
-</table>
-<h4 id="updating-variables-1">Updating Variables</h4>
-<p>With <code>InscryptionCommunityPatch.Card.SigilDisablerAndEnablerClass</code> we offer the following Variables in which you can overwrite after Community Patch runs:</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: center;">Variable</th>
-<th style="text-align: left;">Description</th>
-<th style="text-align: right;">Default</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: center;"><code>AbilitiesToIncludeByForce</code></td>
-<td style="text-align: left;">Abilities Marked to be forcefully Included regardless of Configuration.</td>
-<td style="text-align: right;"><code>new List&lt;Ability&gt;()</code></td>
-</tr>
-<tr>
-<td style="text-align: center;"><code>AbilitiesToExcludeByForce</code></td>
-<td style="text-align: left;">Abilities Marked to be forcefully Excluded regardless of Configuration.</td>
-<td style="text-align: right;"><code>new List&lt;Ability&gt;()</code></td>
-</tr>
-<tr>
-<td style="text-align: center;"><code>EnableSigilDisabler</code></td>
-<td style="text-align: left;">A Boolean allowing Mod Makers to force Sigil Disabling Off/On irregardless of Configuration.</td>
-<td style="text-align: right;"><code>true</code></td>
-</tr>
-<tr>
-<td style="text-align: center;"><code>EnableSigilEnabler</code></td>
-<td style="text-align: left;">A Boolean allowing Mod Makers to force Sigil Enabling Off/On irregardless of Configuration.</td>
-<td style="text-align: right;"><code>true</code></td>
-</tr>
-</tbody>
-</table>
-<h2 id="extra-alternate-portraits">Extra Alternate Portraits</h2>
-<p>In Inscryption, there are some situations where a card's portrait is changed.
-<code>SteelTrap</code>, for example, changes the base card's portrait to the 'closed trap' portrait, and Mud Turtle switches its portrait upon losing its shield.
-However, these cases are very limited; <code>SteelTrap</code> changes <em>all</em> cards to the closed trap portrait, even if it's not on the vanilla trap card;
-and only Mud Turtle can change its portrait upon losing its shield.</p>
-<p>So the API changes this. Each added CardInfo can now be assigned custom sprites specific to the effects of <code>SteelTrap</code> and losing a shield, using <code>SetSteelTrapPortrait()</code> and <code>SetBrokenShieldPortrait()</code> respectively.
-These are stored separately from a card's base portrait and alternate portrait, giving you greater freedom in what cards you can make.</p>
-<table>
-<thead>
-<tr>
-<th>Name</th>
-<th>Description</th>
-<th>Setter Methods</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>PixelAlternatePortrait</code></td>
-<td>The portrait used when calling <code>SwitchToAlternatePortrait</code> in Act 2.</td>
-<td><code>SetPixelAlternatePortrait</code></td>
-</tr>
-<tr>
-<td><code>SteelTrapPortrait</code></td>
-<td>The portrait used when the Steel Trap sigil activates.</td>
-<td><code>SetSteelTrapPortrait</code>, <code>SetEmissiveSteelTrapPortrait</code>, <code>SetPixelSteelTrapPortrait</code></td>
-</tr>
-<tr>
-<td><code>BrokenShieldPortrait</code></td>
-<td>The portrait used when this card has lost all of its shields.</td>
-<td><code>SetBrokenShieldPortrait</code>, <code>SetEmissiveBrokenShieldPortrait</code>, <code>SetPixelBrokenShieldPortrait</code></td>
-</tr>
-<tr>
-<td><code>SacrificablePortrait</code></td>
-<td>The portrait used when this card is on the board and the player is choosing sacrifices.</td>
-<td><code>SetSacrificablePortrait</code>, <code>SetEmissiveSacrificablePortrait</code>, <code>SetPixelSacrificablePortrait</code></td>
-</tr>
-</tbody>
-</table>
-<hr>
-<h2 id="part2modular"><code>Part2Modular</code></h2>
-<p>The API adds a custom <code>AbilityMetaCategory</code> called <code>Part2Modular</code>, accessible from the <code>AbilityManager</code>.</p>
-<p>This meta category is used in the community patches to determine what sigils the Amorphous sigil can become while in Act 2, but is otherwise free for you to use.</p>
-<p>A number of vanilla sigils have been marked with this meta category by default.</p>
-<hr>
-<h2 id="core-features">Core Features</h2>
-<h3 id="extending-enumerations">Extending Enumerations</h3>
-<p>The base game uses a number of hard-coded lists, called 'Enumerations' or 'Enums', to manage behaviors. For example, the ability &quot;Brittle&quot; is assigned to a card using the enumerated value Ability.Brittle. We can expand these lists, but it requires care, and it is managed by the <code>GuidManager</code> class. This handles the creation of new enumerations and making sure those are handled consistently across mods.</p>
-<p>Let's say that you want to create a new story event. These are managed by the enumeration <code>StoryEvent</code>. To create a new story event, you should use this pattern to create a single static reference to that new value:</p>
-<pre><code class="lang-c#">public static readonly StoryEvent MyEvent = GuidManager.GetEnumValue&lt;StoryEvent&gt;(MyPlugin.guid, &quot;MyNewStoryEvent&quot;);
-</code></pre>
-<p><code>GuidManager</code> requires you to give it the <code>GUID</code> of your plugin as well as a friendly name for the value you want to create (the plugin <code>GUID</code> is required to avoid issues if multiple mods try to create a new value with the same name).</p>
-<p>If you want to get a value that was created by another mod (for example: you want to make a card that uses an ability created by another mod), you can follow this exact same pattern. You just need to know the plugin <code>GUID</code> for the mod that it is contained in:</p>
-<pre><code class="lang-c#">public static readonly Ability OtherAbility = GuidManager.GetEnumValue&lt;Ability&gt;(&quot;other.mod.plugin.guid&quot;, &quot;Ability Name&quot;);
-</code></pre>
-<p>All of these values are stored in the modded save file.</p>
-<h3 id="custom-game-save-data">Custom Game Save Data</h3>
-<p>If your mod needs to save data, the <code>ModdedSaveManager</code> class is here to help. There are two chunks of extra save data that you can access here: <code>SaveData</code> (which persists across runs) and <code>RunState</code> (which is reset on every run). Note that these require you to pass in a GUID, which should be your mod's plugin GUID, and an arbitrary key, which you can select for each property to you want to save.</p>
-<p>The easiest way to use these helpers is to map them behind static properties, like so:</p>
-<pre><code class="lang-c#">public static int NumberOfItems
-{
-    get { return ModdedSaveManager.SaveData.GetValueAsInt(Plugin.PluginGuid, &quot;NumberOfItems&quot;); }
-    set { ModdedSaveManager.SaveData.SetValue(Plugin.PluginGuid, &quot;NumberOfItems&quot;, value); }
-}
-</code></pre>
-<p>When written like this, the static property &quot;NumberOfItems&quot; now automatically syncs to the save file.</p>
+<p>STUB</p>
 
 </article>
 
