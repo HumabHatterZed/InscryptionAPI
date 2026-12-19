@@ -6,5 +6,5 @@ items:
 - name: C# Basics [todo]
   href: code_basics.md
 - name: JSONLoader
-  href: getting_started/jsonloader/toc.yml
-  homepage: getting_started/jsonloader/index.md
+  href: jsonloader/toc.yml
+  homepage: jsonloader/index.md

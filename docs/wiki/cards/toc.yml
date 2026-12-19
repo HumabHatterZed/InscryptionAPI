@@ -1,7 +1,7 @@
 items:
 - name: Making Cards [Todo]
-  href: cards/making_cards/toc.yml
-  homepage: cards/making_cards/index.md
+  href: making_cards/toc.yml
+  homepage: making_cards/index.md
 - name: Play Costs [review]
   href: play_costs.md
   items:
