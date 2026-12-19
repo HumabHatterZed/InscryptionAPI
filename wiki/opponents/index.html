@@ -4,16 +4,16 @@
     <meta charset="utf-8">
 
 
-    <title> | InscryptionAPI </title>
+    <title>Opponents | InscryptionAPI </title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="title" content=" | InscryptionAPI ">
+    <meta name="title" content="Opponents | InscryptionAPI ">
 
 
 
     <!-- Open Graph / Discord Embeds -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="InscryptionAPI">
-    <meta property="og:title" content="">
+    <meta property="og:title" content="Opponents">
 
 
 
@@ -21,7 +21,7 @@
 
     <!-- Twitter / Large Preview -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="">
+    <meta name="twitter:title" content="Opponents">
 
 
 
@@ -349,110 +349,75 @@
             </div>
 
             <article data-uid="">
+<h1 id="opponents">Opponents</h1>
 
-<p># Opponents</p>
 <p>In the context of this API, think of opponents as basically just bosses. There is a enumeration of Opponents called Opponent.Type that refers to the opponent. This name can be confusing in some IDEs, as they may simply show the parameter type as Type, which should not be confused with the System.Type type.</p>
 <p>Like everything else, Opponents are classes that you have to write that are responsible for handling the weird things that happen during battle. Depending upon which type of opponent you are buiding, you will need to use one of the following base classes:</p>
-<p>- **Opponent**: The base class for all Opponents. You should probably never inherit from this one directly.</p>
-<p>- **Part1Opponent**: Used for battles in Leshy's cabin</p>
-<p>- **Part1BossOpponent**: Used for boss battles in Leshy's cabin</p>
-<p>- **PixelOpponent**: Used for battles in the GBC game</p>
-<p>- **PixelBossOpponent**: Used for boss battles in the GBC game</p>
-<p>- **Part3Opponent**: Used for battles in Botopia</p>
-<p>- **Part3BossOpponent**: Used for boss battles in Botopia</p>
+<ul>
+<li><strong>Opponent</strong>: The base class for all Opponents. You should probably never inherit from this one directly.</li>
+<li><strong>Part1Opponent</strong>: Used for battles in Leshy's cabin</li>
+<li><strong>Part1BossOpponent</strong>: Used for boss battles in Leshy's cabin</li>
+<li><strong>PixelOpponent</strong>: Used for battles in the GBC game</li>
+<li><strong>PixelBossOpponent</strong>: Used for boss battles in the GBC game</li>
+<li><strong>Part3Opponent</strong>: Used for battles in Botopia</li>
+<li><strong>Part3BossOpponent</strong>: Used for boss battles in Botopia</li>
+</ul>
 <p>Custom opponents will need a custom Special Sequencer as a companion (please, don't ask why we need Special Sequencers and Opponents and why they couldn't just be the same thing). So in this case, the following code snippet shows how to create an opponent that is linked to its special sequencer:</p>
-<pre><code class="lang-c#">
-public class MyBossOpponent : Part1BossOpponent
-
+<pre><code class="lang-c#">public class MyBossOpponent : Part1BossOpponent
 {
-
-&amp;#x20;   public static readonly Opponent.Type ID = OpponentManager.Add(Plugin.PluginGuid, &quot;MyBossOpponent&quot;, MyCustomBattleSequencer.ID, typeof(MyBossOpponent)).Id;
-
+    public static readonly Opponent.Type ID = OpponentManager.Add(Plugin.PluginGuid, &quot;MyBossOpponent&quot;, MyCustomBattleSequencer.ID, typeof(MyBossOpponent)).Id;
 }
-
 </code></pre>
 <p>Note that the third parameter in OpponentManager.Add is a string, and that string is the same ID that was set in the code snippet for the special sequencer in the previous example.</p>
 <p>If you have a specific blueprint that you want your opponent type to use, using the example for setting up the blueprint from before, then in in the <code>Awake</code>, <code>Start</code>, or <code>IntroSequence</code> override you can set it there if you didn't already set it in the EncounterData object:</p>
-<pre><code class="lang-c#">
-public override IEnumerator IntroSequence(EncounterData encounter)
-
+<pre><code class="lang-c#">public override IEnumerator IntroSequence(EncounterData encounter)
 {
-
-&amp;#x09;encounterData.Blueprint = EncounterManager.AllEncountersCopy.Find(enc =&gt; enc.name == &quot;TurnPlan\_2&quot;);
-
-&amp;#x20;       List&lt;List&lt;CardInfo&gt;&gt; plan = EncounterBuilder.BuildOpponentTurnPlan(encounterData.Blueprint, difficulty, removeLockedCards);
-
-&amp;#x09;base.ReplaceAndAppendTurnPlan(plan);
-
-&amp;#x09;yield return QueueNewCards();
-
-&amp;#x20;       yield return base.IntroSequence(encounter);
-
+	encounterData.Blueprint = EncounterManager.AllEncountersCopy.Find(enc =&gt; enc.name == &quot;TurnPlan_2&quot;);
+        List&lt;List&lt;CardInfo&gt;&gt; plan = EncounterBuilder.BuildOpponentTurnPlan(encounterData.Blueprint, difficulty, removeLockedCards);
+	base.ReplaceAndAppendTurnPlan(plan);
+	yield return QueueNewCards();
+        yield return base.IntroSequence(encounter);
 }
-
 </code></pre>
-<p>## Special Sequencers</p>
+<h2 id="special-sequencers">Special Sequencers</h2>
 <p>Special sequencers are essentially 'global abilities;' they listen to the same triggers that cards do and can execute code based on these triggers (such as whenever cards are played or die, at the start of each turn, etc).</p>
 <p>While you can inherit directly from SpecialBattleSequencer, there is a hierarchy of existing special sequencers that you may wish to inherit from depending upon your use case. You can use dnSpy to see all of them, but these are three you should be specifically aware of:</p>
-<p>- **SpecialBattleSequencer**: The base class for all special sequencers. Use this by default.</p>
-<p>- **BossBattleSequencer**: Used for boss battles</p>
-<p>- **Part1BossBattleSequencer**: Use for boss battles in Act 1 (Angler, Prospector, Trapper/Trader, and Leshy)</p>
+<ul>
+<li><strong>SpecialBattleSequencer</strong>: The base class for all special sequencers. Use this by default.</li>
+<li><strong>BossBattleSequencer</strong>: Used for boss battles</li>
+<li><strong>Part1BossBattleSequencer</strong>: Use for boss battles in Act 1 (Angler, Prospector, Trapper/Trader, and Leshy)</li>
+</ul>
 <p>Special sequencers are set directly on the NodeData instance corresponding to the map node that the player touches to start the battle. This is done using a string value corresponding to the sequencer. To set this yourself, use the SpecialSequenceManager class in the API:</p>
-<pre><code class="lang-c#">
-public class MyCustomBattleSequencer : Part1BossBattleSequencer
-
+<pre><code class="lang-c#">public class MyCustomBattleSequencer : Part1BossBattleSequencer
 {
-
-&amp;#x20;   public static readonly string ID = SpecialSequenceManager.Add(Plugin.PluginGuid, &quot;MySequencer&quot;, typeof(MyCustomBattleSequencer));
-
+    public static readonly string ID = SpecialSequenceManager.Add(Plugin.PluginGuid, &quot;MySequencer&quot;, typeof(MyCustomBattleSequencer));
 }
-
 </code></pre>
-<p>## AI</p>
+<h2 id="ai">AI</h2>
 <p>In most cases, you will probably not need to create a custom AI. By default, the game will look at the cards that the computer is preparing to play and then use brute force to test every possible slot that the computer could queue those slots for. It will then simulate a full turn of the game for each of those positions and determine which one has the best outcome. There are very few exceptions to this rule.</p>
 <p>As an example, one exception is the Prospector boss fight, where the computer will always play the Pack Mule in slot 0 and a coyote in slot 1. It's important that these cards always get played in this position, so the game has a custom AI that detects this part of the game and overrides the default AI.</p>
 <p>If you want to use a custom AI, you need to build a class that inherits from DiskCardGame.AI and overrides the virtual method SelectSlotsForCards. That one method is where you implement your custom AI logic.</p>
 <p>To register a new AI with the game, use the AIManager class in the API, and keep a reference to the string ID that you receive back:</p>
-<pre><code class="lang-c#">
-public class MyCustomAI : AI
-
+<pre><code class="lang-c#">public class MyCustomAI : AI
 {
+    public static readonly string ID = AIManager.Add(Plugin.PluginGuid, &quot;MyAI&quot;, typeof(MyCustomAI)).Id;
 
-&amp;#x20;   public static readonly string ID = AIManager.Add(Plugin.PluginGuid, &quot;MyAI&quot;, typeof(MyCustomAI)).Id;
-
-
-
-&amp;#x20;   public override List&lt;CardSlot&gt; SelectSlotsForCards(List&lt;CardInfo&gt; cards, CardSlot\[] slots)
-
-&amp;#x20;   {
-
-&amp;#x20;       // Do stuff here
-
-&amp;#x20;   }
-
+    public override List&lt;CardSlot&gt; SelectSlotsForCards(List&lt;CardInfo&gt; cards, CardSlot[] slots)
+    {
+        // Do stuff here
+    }
 }
-
 </code></pre>
-<p>To actually *use* your new AI, you need to set it inside of a special sequencer; specifically in the BuildCustomEncounter method:</p>
-<pre><code class="lang-c#">
-public class MyCustomBattleSequencer : Part1BossBattleSequencer
-
+<p>To actually <em>use</em> your new AI, you need to set it inside of a special sequencer; specifically in the BuildCustomEncounter method:</p>
+<pre><code class="lang-c#">public class MyCustomBattleSequencer : Part1BossBattleSequencer
 {
-
-&amp;#x20;   public override EncounterData BuildCustomEncounter(CardBattleNodeData nodeData)
-
-&amp;#x20;   {
-
-&amp;#x20;       EncounterData data = base.BuildCustomEncounter(nodeData);
-
-&amp;#x20;       data.aiId = MyCustomAI.ID;
-
-&amp;#x20;       return data;
-
-&amp;#x20;   }
-
+    public override EncounterData BuildCustomEncounter(CardBattleNodeData nodeData)
+    {
+        EncounterData data = base.BuildCustomEncounter(nodeData);
+        data.aiId = MyCustomAI.ID;
+        return data;
+    }
 }
-
 </code></pre>
 
 </article>

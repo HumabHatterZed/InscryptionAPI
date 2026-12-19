@@ -4,16 +4,16 @@
     <meta charset="utf-8">
 
 
-    <title> | InscryptionAPI </title>
+    <title>Cards | InscryptionAPI </title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="title" content=" | InscryptionAPI ">
+    <meta name="title" content="Cards | InscryptionAPI ">
 
 
 
     <!-- Open Graph / Discord Embeds -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="InscryptionAPI">
-    <meta property="og:title" content="">
+    <meta property="og:title" content="Cards">
 
 
 
@@ -21,7 +21,7 @@
 
     <!-- Twitter / Large Preview -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="">
+    <meta name="twitter:title" content="Cards">
 
 
 
@@ -349,169 +349,116 @@
             </div>
 
             <article data-uid="">
+<h1 id="cards">Cards</h1>
 
-<p># Cards</p>
-<p>## Card Management</p>
+<h2 id="card-management">Card Management</h2>
 <p>Card management is handled through <code>InscryptionAPI.Card.CardManager</code>. You can simply call <code>CardManager.Add</code> with a <code>CardInfo</code> object and that card will immediately be added to the card pool:</p>
-<pre><code class="lang-c#">
-CardInfo myCard = ...;
-
+<pre><code class="lang-c#">CardInfo myCard = ...;
 CardManager.Add(myCard); // Boom: done
-
 </code></pre>
-<p>You can create <code>CardInfo</code> objects however you want. However, there are some helper methods available to simplify this process for you.</p>
-<p>The most import of these is <code>CardManager.New(name, displayName, attack, health, optional description)</code> which creates a new card and adds it for you automatically:</p>
-<pre><code class="lang-c#">
-CardInfo myCard = CardManager.New(&quot;example\_card&quot;, &quot;Sample Card&quot;, 2, 2, &quot;This is just a sample card&quot;);
-
+<p>You can create <code>CardInfo</code> objects however you want. However, there are some helper methods available to simplify this process for you.
+The most import of these is <code>CardManager.New(name, displayName, attack, health, optional description)</code> which creates a new card and adds it for you automatically:</p>
+<pre><code class="lang-c#">CardInfo myCard = CardManager.New(&quot;example_card&quot;, &quot;Sample Card&quot;, 2, 2, &quot;This is just a sample card&quot;);
 </code></pre>
 <p>From here, you can modify the card as you wish, and the changes will stay synced with the game:</p>
-<pre><code class="lang-c#">
-CardInfo myCard = CardManager.New(&quot;example\_card&quot;, &quot;Sample Card&quot;, 2, 2, &quot;This is just a sample card&quot;);
-
+<pre><code class="lang-c#">CardInfo myCard = CardManager.New(&quot;example_card&quot;, &quot;Sample Card&quot;, 2, 2, &quot;This is just a sample card&quot;);
 myCard.cost = 2;
-
 </code></pre>
 <p>However, there are also a number of extension methods you can chain together to perform a number of common tasks when creating a new card. Here is an example of them in action, followed by a full list:</p>
-<pre><code class="lang-c#">
-CardInfo myCard = CardManager.New(&quot;example\_card&quot;, &quot;Sample Card&quot;, 2, 2, &quot;This is just a sample card&quot;)
-
-&amp;#x20;   .SetDefaultPart1Card()
-
-&amp;#x20;   .SetCost(bloodCost: 1, bonesCost: 2)
-
-&amp;#x20;   .SetPortrait(&quot;/art/sample\_portrait.png&quot;, &quot;/art/sample\_emissive\_portrait.png&quot;)
-
-&amp;#x20;   .AddAbilities(Ability.BuffEnemies, Ability.TailOnHit)
-
-&amp;#x20;   .SetTail(&quot;Geck&quot;, &quot;/art/sample\_lost\_tail.png&quot;)
-
-&amp;#x20;   .SetRare();
-
+<pre><code class="lang-c#">CardInfo myCard = CardManager.New(&quot;example_card&quot;, &quot;Sample Card&quot;, 2, 2, &quot;This is just a sample card&quot;)
+    .SetDefaultPart1Card()
+    .SetCost(bloodCost: 1, bonesCost: 2)
+    .SetPortrait(&quot;/art/sample_portrait.png&quot;, &quot;/art/sample_emissive_portrait.png&quot;)
+    .AddAbilities(Ability.BuffEnemies, Ability.TailOnHit)
+    .SetTail(&quot;Geck&quot;, &quot;/art/sample_lost_tail.png&quot;)
+    .SetRare();
 </code></pre>
-<p>### Card Extensions</p>
+<h3 id="card-extensions">Card Extensions</h3>
 <p>The following card extensions are available (may not be up-to-date):</p>
-<p>- **<code>SetPortrait</code>:** Assigns the card's portrait art, and optionally its emissive portrait as well. You can supply Texture2D directly, or supply a path to the card's art.</p>
-<p>- **<code>SetEmissivePortrait</code>:** If a card already has a portrait and you just want to modify its emissive portrait, you can use this. Note that this will throw an exception if the card does not have a portrait already.</p>
-<p>- **<code>SetAltPortrait</code>:** Assigns the card's alternate portrait.</p>
-<p>- **<code>SetPixelPortrait</code>:** Assigns the card's pixel portrait (for GBC mode).</p>
-<p>- **<code>SetCost</code>:** Sets the cost for the card. There are also extensions for setting Blood, Bones, Energy, and Mox individually.</p>
-<p>- **<code>SetDefaultPart1Card</code>:** Sets all of the metadata necessary to make this card playable in Part 1 (Leshy's cabin).</p>
-<p>- **<code>SetGBCPlayable</code>:** Sets all of the metadata necessary to make this card playable in Part 2.</p>
-<p>- **<code>SetDefaultPart3Card</code>:** Sets all of the metadata necessary to make this card playable in Part 3 (P03's cabin).</p>
-<p>- **<code>SetRare</code>:** Sets all of the metadata ncessary to make this card look and play as Rare.</p>
-<p>- **<code>SetTerrain</code>:** Sets all of the metadata necessary to make this card look and play as terrain.</p>
-<p>- **<code>SetPelt</code>:** Sets all of the metadeta necessary to make this card look and play as a pelt card. Can optionally choose whether the card will trigger Pelt Lice's special ability.</p>
-<p>- **<code>SetTail</code>:** Creates tail parameters. Note that you must also add the TailOnHit ability for this to do anything.</p>
-<p>- **<code>SetIceCube</code>:** Creates ice cube parameters. Note that you must also add the IceCube ability for this to do anything.</p>
-<p>- **<code>SetEvolve</code>:** Creates evolve parameters. Note that you must also add the Evolve ability for this to do anything.</p>
-<p>- **<code>SetOnePerDeck</code>:** Sets whether or not the card is unique (only one copy in your deck per run).</p>
-<p>- **<code>SetHideAttackAndHealth</code>:** Sets whether or not the card's Power and Health stats will be displayed or not.</p>
-<p>- **<code>SetGemify</code>:** Sets whether or not the card should be Gemified by default.</p>
-<p>- **<code>SetAffectedByTidalLock</code>:** Sets whether or not the card will be killed by the effect of the Tidal Lock sigil.</p>
-<p>- **<code>AddAbilities</code>:** Add any number of abilities to the card. This will add duplicates.</p>
-<p>- **<code>AddAppearances</code>:** Add any number of appearance behaviors to the card. No duplicates will be added.</p>
-<p>- **<code>AddMetaCategories</code>:** Add any number of metacategories to the card. No duplicates will be added.</p>
-<p>- **<code>AddTraits</code>:** Add any number of traits to the card. No duplicates will be added.</p>
-<p>- **<code>AddTribes</code>:** Add any number of tribes to the card. No duplicates will be added.</p>
-<p>- **<code>AddSpecialAbilities</code>:** Add any number of special abilities to the card. No duplicates will be added.</p>
-<p>## Evolve, Tail, Ice Cube, and Delayed Loading</p>
-<p>It's possible that at the time your card is built, the card that you want to evolve into has not been built yet.</p>
-<p>You can use the event handler to delay building the <code>evolve</code>/<code>icecube</code>/<code>tail</code> parameters of your card, or you can use the extension methods above which will handle that for you.</p>
-<p>Note that if you use these extension methods to build these parameters, and the card does not exist yet, the parameters will come back null.</p>
-<p>You will not see the evolve parameters until you add the evolution to the card list **and** you get a fresh copy of the card from <code>CardLoader</code> (as would happen in game).</p>
-<pre><code class="lang-c#">
-CardManager.New(&quot;Example&quot;, &quot;Base&quot;, &quot;Base Card&quot;, 2, 2).SetEvolve(&quot;Evolve Card&quot;, 1); // &quot;Evolve Card&quot; hasn't been built yet
-
-Plugin.Log.LogInfo(CardLoader.GetCardByName(&quot;Example\_Base&quot;).evolveParams == null); // TRUE!
-
-
+<ul>
+<li><strong><code>SetPortrait</code>:</strong> Assigns the card's portrait art, and optionally its emissive portrait as well. You can supply Texture2D directly, or supply a path to the card's art.</li>
+<li><strong><code>SetEmissivePortrait</code>:</strong> If a card already has a portrait and you just want to modify its emissive portrait, you can use this. Note that this will throw an exception if the card does not have a portrait already.</li>
+<li><strong><code>SetAltPortrait</code>:</strong> Assigns the card's alternate portrait.</li>
+<li><strong><code>SetPixelPortrait</code>:</strong> Assigns the card's pixel portrait (for GBC mode).</li>
+<li><strong><code>SetCost</code>:</strong> Sets the cost for the card. There are also extensions for setting Blood, Bones, Energy, and Mox individually.</li>
+<li><strong><code>SetDefaultPart1Card</code>:</strong> Sets all of the metadata necessary to make this card playable in Part 1 (Leshy's cabin).</li>
+<li><strong><code>SetGBCPlayable</code>:</strong> Sets all of the metadata necessary to make this card playable in Part 2.</li>
+<li><strong><code>SetDefaultPart3Card</code>:</strong> Sets all of the metadata necessary to make this card playable in Part 3 (P03's cabin).</li>
+<li><strong><code>SetRare</code>:</strong> Sets all of the metadata ncessary to make this card look and play as Rare.</li>
+<li><strong><code>SetTerrain</code>:</strong> Sets all of the metadata necessary to make this card look and play as terrain.</li>
+<li><strong><code>SetPelt</code>:</strong> Sets all of the metadeta necessary to make this card look and play as a pelt card. Can optionally choose whether the card will trigger Pelt Lice's special ability.</li>
+<li><strong><code>SetTail</code>:</strong> Creates tail parameters. Note that you must also add the TailOnHit ability for this to do anything.</li>
+<li><strong><code>SetIceCube</code>:</strong> Creates ice cube parameters. Note that you must also add the IceCube ability for this to do anything.</li>
+<li><strong><code>SetEvolve</code>:</strong> Creates evolve parameters. Note that you must also add the Evolve ability for this to do anything.</li>
+<li><strong><code>SetOnePerDeck</code>:</strong> Sets whether or not the card is unique (only one copy in your deck per run).</li>
+<li><strong><code>SetHideAttackAndHealth</code>:</strong> Sets whether or not the card's Power and Health stats will be displayed or not.</li>
+<li><strong><code>SetGemify</code>:</strong> Sets whether or not the card should be Gemified by default.</li>
+<li><strong><code>SetAffectedByTidalLock</code>:</strong> Sets whether or not the card will be killed by the effect of the Tidal Lock sigil.</li>
+<li><strong><code>AddAbilities</code>:</strong> Add any number of abilities to the card. This will add duplicates.</li>
+<li><strong><code>AddAppearances</code>:</strong> Add any number of appearance behaviors to the card. No duplicates will be added.</li>
+<li><strong><code>AddMetaCategories</code>:</strong> Add any number of metacategories to the card. No duplicates will be added.</li>
+<li><strong><code>AddTraits</code>:</strong> Add any number of traits to the card. No duplicates will be added.</li>
+<li><strong><code>AddTribes</code>:</strong> Add any number of tribes to the card. No duplicates will be added.</li>
+<li><strong><code>AddSpecialAbilities</code>:</strong> Add any number of special abilities to the card. No duplicates will be added.</li>
+</ul>
+<h2 id="evolve-tail-ice-cube-and-delayed-loading">Evolve, Tail, Ice Cube, and Delayed Loading</h2>
+<p>It's possible that at the time your card is built, the card that you want to evolve into has not been built yet.
+You can use the event handler to delay building the <code>evolve</code>/<code>icecube</code>/<code>tail</code> parameters of your card, or you can use the extension methods above which will handle that for you.</p>
+<p>Note that if you use these extension methods to build these parameters, and the card does not exist yet, the parameters will come back null.
+You will not see the evolve parameters until you add the evolution to the card list <strong>and</strong> you get a fresh copy of the card from <code>CardLoader</code> (as would happen in game).</p>
+<pre><code class="lang-c#">CardManager.New(&quot;Example&quot;, &quot;Base&quot;, &quot;Base Card&quot;, 2, 2).SetEvolve(&quot;Evolve Card&quot;, 1); // &quot;Evolve Card&quot; hasn't been built yet
+Plugin.Log.LogInfo(CardLoader.GetCardByName(&quot;Example_Base&quot;).evolveParams == null); // TRUE!
 
 CardInfo myEvolveCard = CardManager.New(&quot;Example&quot;, &quot;Evolve&quot;, &quot;Evolve Card&quot;, 2, 5);
 
-
-
-Plugin.Log.LogInfo(CardLoader.GetCardByName(&quot;Example\_Base&quot;).evolveParams == null); // FALSE!
-
+Plugin.Log.LogInfo(CardLoader.GetCardByName(&quot;Example_Base&quot;).evolveParams == null); // FALSE!
 </code></pre>
-<p>NOTE: for card blueprints (see [Encounters]()), Evolve, Tail, and Ice Cube will NOT work properly if you use delayed loading.</p>
-<p>To solve this, simply create the <code>evolution</code>/<code>tail</code>/<code>icecube</code> card before the base card like so:</p>
-<pre><code class="lang-c#">
-CardInfo myEvolveCard = CardManager.New(&quot;Example&quot;, &quot;Evolve&quot;, &quot;Evolve Card&quot;, 2, 5); // build &quot;Evolve Card&quot; first
-
-
+<p>NOTE: for card blueprints (see <a href="">Encounters</a>), Evolve, Tail, and Ice Cube will NOT work properly if you use delayed loading.
+To solve this, simply create the <code>evolution</code>/<code>tail</code>/<code>icecube</code> card before the base card like so:</p>
+<pre><code class="lang-c#">CardInfo myEvolveCard = CardManager.New(&quot;Example&quot;, &quot;Evolve&quot;, &quot;Evolve Card&quot;, 2, 5); // build &quot;Evolve Card&quot; first
 
 CardManager.New(&quot;Example&quot;, &quot;Base&quot;, &quot;Base Card&quot;, 2, 2).SetEvolve(myEvolveCard, 1); // then create the base card
-
 </code></pre>
-<p>## Editing Existing Cards</p>
+<h2 id="editing-existing-cards">Editing Existing Cards</h2>
 <p>If you want to edit a card that comes with the base game, you can simply find that card in the <code>BaseGameCards</code> list in <code>CardManager</code>, then edit it directly:</p>
-<pre><code class="lang-c#">
-CardInfo card = CardManager.BaseGameCards.CardByName(&quot;Porcupine&quot;);
-
+<pre><code class="lang-c#">CardInfo card = CardManager.BaseGameCards.CardByName(&quot;Porcupine&quot;);
 card.AddTraits(Trait.KillsSurvivors);
-
 </code></pre>
 <p>There is also an advanced editing pattern that you can use to not only edit base game cards, but also potentially edit cards that might be added by other mods. To do this, you will add an event handler to the <code>CardManager.ModifyCardList</code> event. This handler must accept a list of <code>CardInfo</code> objects and return a list of <code>CardInfo</code> objects. In that handlers, look for the cards you want to modify and modify them there.</p>
 <p>In this example, we want to make all cards that have either the Touch of Death or Sharp Quills ability to also gain the trait &quot;Kills Survivors&quot;:</p>
-<pre><code class="lang-c#">
-CardManager.ModifyCardList += delegate(List&lt;CardInfo&gt; cards)
-
+<pre><code class="lang-c#">CardManager.ModifyCardList += delegate(List&lt;CardInfo&gt; cards)
 {
+    foreach (CardInfo card in cards.Where(c =&gt; c.HasAbility(Ability.Sharp) || c.HasAbility(Ability.Deathtouch)))
+        card.AddTraits(Trait.KillsSurvivors);
 
-&amp;#x20;   foreach (CardInfo card in cards.Where(c =&gt; c.HasAbility(Ability.Sharp) || c.HasAbility(Ability.Deathtouch)))
-
-&amp;#x20;       card.AddTraits(Trait.KillsSurvivors);
-
-
-
-&amp;#x20;   return cards;
-
+    return cards;
 };
-
 </code></pre>
 <p>By doing this, you can ensure that not on all of the base game cards get modified, but also all other cards added by other mods.</p>
-<p>## Card Appearance Behaviours</p>
-<p>Card Appearance Behaviours are special classes that modify a card's appearance in-game.</p>
-<p>They can be built into a <code>CardInfo</code>, or added to a card mid-game.</p>
-<p>Appearance behaviours are implemented similarly to special abilities (for more information on those, see [here](ability_management.md#special-triggered-abilities)).</p>
-<pre><code class="lang-c#">
-public readonly static CardAppearanceBehaviour.Appearance MyAppearanceID = CardAppearanceBehaviourManager.Add(MyPlugin.guid, &quot;Special Appearance&quot;, typeof(MyAppearanceBehaviour)).Id;
-
+<h2 id="card-appearance-behaviours">Card Appearance Behaviours</h2>
+<p>Card Appearance Behaviours are special classes that modify a card's appearance in-game.
+They can be built into a <code>CardInfo</code>, or added to a card mid-game.</p>
+<p>Appearance behaviours are implemented similarly to special abilities (for more information on those, see <a href="ability_management.md#special-triggered-abilities">here</a>).</p>
+<pre><code class="lang-c#">public readonly static CardAppearanceBehaviour.Appearance MyAppearanceID = CardAppearanceBehaviourManager.Add(MyPlugin.guid, &quot;Special Appearance&quot;, typeof(MyAppearanceBehaviour)).Id;
 </code></pre>
-<p>Appearance behaviours implement the <code>CardAppearanceBehaviour</code> class.</p>
-<p>There is an abstract method called <code>ApplyAppearance</code> that you must implement - this where you'll override the default appearance of the card.</p>
-<p>There are also three other virtual methods: <code>ResetAppearance</code>, <code>OnCardAddedToDeck</code>, and <code>OnPreRenderCard</code> that give other hooks for changing the card's appearance.</p>
+<p>Appearance behaviours implement the <code>CardAppearanceBehaviour</code> class.
+There is an abstract method called <code>ApplyAppearance</code> that you must implement - this where you'll override the default appearance of the card.
+There are also three other virtual methods: <code>ResetAppearance</code>, <code>OnCardAddedToDeck</code>, and <code>OnPreRenderCard</code> that give other hooks for changing the card's appearance.</p>
 <p>Here is an example from the base game:</p>
-<pre><code class="lang-c#">
-public class RedEmission : CardAppearanceBehaviour
-
+<pre><code class="lang-c#">public class RedEmission : CardAppearanceBehaviour
 {
+    public override void ApplyAppearance()
+    {
+        base.Card.RenderInfo.forceEmissivePortrait = true;
+        base.Card.StatsLayer.SetEmissionColor(GameColors.Instance.glowRed);
+    }
 
-&amp;#x20;   public override void ApplyAppearance()
-
-&amp;#x20;   {
-
-&amp;#x20;       base.Card.RenderInfo.forceEmissivePortrait = true;
-
-&amp;#x20;       base.Card.StatsLayer.SetEmissionColor(GameColors.Instance.glowRed);
-
-&amp;#x20;   }
-
-
-
-&amp;#x20;   public override void ResetAppearance()
-
-&amp;#x20;   {
-
-&amp;#x20;       base.Card.RenderInfo.forceEmissivePortrait = false;
-
-&amp;#x20;       base.Card.StatsLayer.SetEmissionColor(GameColors.Instance.glowSeafoam);
-
-&amp;#x20;   }
-
+    public override void ResetAppearance()
+    {
+        base.Card.RenderInfo.forceEmissivePortrait = false;
+        base.Card.StatsLayer.SetEmissionColor(GameColors.Instance.glowSeafoam);
+    }
 }
-
 </code></pre>
 
 </article>

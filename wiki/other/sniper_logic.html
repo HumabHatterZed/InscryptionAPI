@@ -4,16 +4,16 @@
     <meta charset="utf-8">
 
 
-    <title> | InscryptionAPI </title>
+    <title>Custom Sniper Logic | InscryptionAPI </title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="title" content=" | InscryptionAPI ">
+    <meta name="title" content="Custom Sniper Logic | InscryptionAPI ">
 
 
 
     <!-- Open Graph / Discord Embeds -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="InscryptionAPI">
-    <meta property="og:title" content="">
+    <meta property="og:title" content="Custom Sniper Logic">
 
 
 
@@ -21,7 +21,7 @@
 
     <!-- Twitter / Large Preview -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="">
+    <meta name="twitter:title" content="Custom Sniper Logic">
 
 
 
@@ -349,32 +349,27 @@
             </div>
 
             <article data-uid="">
+<h1 id="custom-sniper-logic">Custom Sniper Logic</h1>
 
-<p># Custom Sniper Logic</p>
 <p>Though not technically part of the API proper, the community patches still offer a number of useful options for modders to take advantage of.</p>
 <p><code>InscryptionCommunityPatch.Card.SniperFix</code>, as its name suggests, fixes the Sniper ability when used in Act 1. It does more than just that, however; it also expands the Sniper ability's logic into a number of overridable methods, allowing for further customisation to how Sniper functions in all parts of the game.</p>
 <p>To modify these methods, you will need to patch them using Harmony.</p>
 <p>These methods are:</p>
-<p>- <code>DoSniperLogic()</code> - controls whether to use player or opponent sniper logic</p>
-<p>- <code>DoAttackTargetSlotsLogic()</code> - controls attack logic for each target slot</p>
-<p>- <code>GetValidTargets()</code> - returns the list of card slot the player and opponent can target</p>
-<p>- <code>PlayerTargetSelectedCallback()</code> - called when the player selects a valid target</p>
-<p>- <code>PlayerSlotCursorEnterCallback()</code> - called when the player's cursor enters a slot</p>
-<p>- <code>OpponentSelectTarget()</code> - returns a card slot for the opponent to target and attack</p>
+<ul>
+<li><code>DoSniperLogic()</code> - controls whether to use player or opponent sniper logic</li>
+<li><code>DoAttackTargetSlotsLogic()</code> - controls attack logic for each target slot</li>
+<li><code>GetValidTargets()</code> - returns the list of card slot the player and opponent can target</li>
+<li><code>PlayerTargetSelectedCallback()</code> - called when the player selects a valid target</li>
+<li><code>PlayerSlotCursorEnterCallback()</code> - called when the player's cursor enters a slot</li>
+<li><code>OpponentSelectTarget()</code> - returns a card slot for the opponent to target and attack</li>
+</ul>
 <p>For example, if you wanted to allow cards with the Sniper ability to target any card slot, including slots on the same side of the board, you would do:</p>
-<pre><code class="lang-c#">
-\[HarmonyPostfix, HarmonyPatch(typeof(SniperFix), nameof(SniperFix.GetValidTargets))]
-
-private static void TargetAllSlots(ref List&lt;CardSlot&gt; \_\_result, bool playerIsAttacker, CardSlot attackingSlot)
-
+<pre><code class="lang-c#">[HarmonyPostfix, HarmonyPatch(typeof(SniperFix), nameof(SniperFix.GetValidTargets))]
+private static void TargetAllSlots(ref List&lt;CardSlot&gt; __result, bool playerIsAttacker, CardSlot attackingSlot)
 {
-
-&amp;#x20;   \_\_result = BoardManager.Instance.AllSlotsCopy; // override the default list of valid targets
-
-&amp;#x20;   \_\_result.Remove(attackingSlot); // remove the currently attacking slot as a valid target
-
+    __result = BoardManager.Instance.AllSlotsCopy; // override the default list of valid targets
+    __result.Remove(attackingSlot); // remove the currently attacking slot as a valid target
 }
-
 </code></pre>
 
 </article>

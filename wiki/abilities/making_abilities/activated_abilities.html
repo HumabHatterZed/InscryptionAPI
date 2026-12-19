@@ -4,16 +4,16 @@
     <meta charset="utf-8">
 
 
-    <title> | InscryptionAPI </title>
+    <title>Additional Functionality for Activated Abilities | InscryptionAPI </title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="title" content=" | InscryptionAPI ">
+    <meta name="title" content="Additional Functionality for Activated Abilities | InscryptionAPI ">
 
 
 
     <!-- Open Graph / Discord Embeds -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="InscryptionAPI">
-    <meta property="og:title" content="">
+    <meta property="og:title" content="Additional Functionality for Activated Abilities">
 
 
 
@@ -21,7 +21,7 @@
 
     <!-- Twitter / Large Preview -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="">
+    <meta name="twitter:title" content="Additional Functionality for Activated Abilities">
 
 
 
@@ -349,143 +349,92 @@
             </div>
 
             <article data-uid="">
+<h1 id="additional-functionality-for-activated-abilities">Additional Functionality for Activated Abilities</h1>
 
-<p># Additional Functionality for Activated Abilities</p>
 <p>The API adds a new class <code>ExtendedActivatedAbilityBehaviour</code> that adds additional functionality for use when making activated abilities.</p>
-<p>This new class changes how activated abilities are made a bit.</p>
-<p>As an example, if you were inheriting from the vanilla <code>ActivatedAbilityBehaviour</code>, you would override <code>BonesCost</code> to set the... Bones cost.</p>
-<p><code>ExtendedActivatedAbilityBehaviour</code> moves that functionality to the virtual int <code>StartingBonesCost</code>, and <code>BonesCost</code> is now used to keep track of the total cost, modifiders included.</p>
+<p>This new class changes how activated abilities are made a bit.
+As an example, if you were inheriting from the vanilla <code>ActivatedAbilityBehaviour</code>, you would override <code>BonesCost</code> to set the... Bones cost.
+<code>ExtendedActivatedAbilityBehaviour</code> moves that functionality to the virtual int <code>StartingBonesCost</code>, and <code>BonesCost</code> is now used to keep track of the total cost, modifiders included.</p>
 <p>Put simply, to set the starting cost(s), you override <code>StartingBonesCost</code>, <code>StartingEnergyCost</code>, or <code>StartingHealthCost</code>.</p>
 <p>There is also a new override <code>IEnumerator</code> <code>PostActivate()</code> that triggers after the main body of code.</p>
-<p>## Blood Cost</p>
+<h2 id="blood-cost">Blood Cost</h2>
 <p>This behaves exactly like the Blood cost for playing cards, where you have to sacrifice other cards on your side of the board in order to trigger an effect.</p>
-<p>The card info and card slot of sacrificed cards will be stored in the dictionary <code>currentSacrificedCardInfos</code>, with the <code>CardInfo</code> as the Key and the <code>CardSlot</code> as the Value.</p>
-<p>Use this if you want to manipulate sacrificed cards once they're gone, but do note that the dictionary is cleared once the ability's effect has finished.</p>
-<pre><code class="lang-c#">
-public Dictionary&lt;CardSlot, CardInfo&gt; currentSacrificedCardInfos = new();
-
-
+<p>The card info and card slot of sacrificed cards will be stored in the dictionary <code>currentSacrificedCardInfos</code>, with the <code>CardInfo</code> as the Key and the <code>CardSlot</code> as the Value.
+Use this if you want to manipulate sacrificed cards once they're gone, but do note that the dictionary is cleared once the ability's effect has finished.</p>
+<pre><code class="lang-c#">public Dictionary&lt;CardSlot, CardInfo&gt; currentSacrificedCardInfos = new();
 
 public override IEnumerator Activate()
-
 {
-
-&amp;#x20;   // Create new copies of the sacrificed cards in their original board slots
-
-&amp;#x20;   foreach (KeyValuePair&lt;CardSlot, CardInfo&gt; valuePair in currentSacrificedCardInfos)
-
-&amp;#x20;   {
-
-&amp;#x20;       yield return Singleton&lt;BoardManager&gt;.Instance.CreateCardInSlot(valuePair.Value, valuePair.Key);
-
-&amp;#x20;   }
-
+    // Create new copies of the sacrificed cards in their original board slots
+    foreach (KeyValuePair&lt;CardSlot, CardInfo&gt; valuePair in currentSacrificedCardInfos)
+    {
+        yield return Singleton&lt;BoardManager&gt;.Instance.CreateCardInSlot(valuePair.Value, valuePair.Key);
+    }
 }
-
 </code></pre>
-<p>## Health Cost</p>
-<p>This is easy enough to understand, it's a way of making an activated ability cost Health to use.</p>
-<p>If the cost is equal to the card's current Health, then it will die.</p>
+<h2 id="health-cost">Health Cost</h2>
+<p>This is easy enough to understand, it's a way of making an activated ability cost Health to use.
+If the cost is equal to the card's current Health, then it will die.</p>
 <p>You can set this by overriding <code>StartingHealthCost</code>.</p>
-<p>## Dynamic Activation Costs</p>
+<h2 id="dynamic-activation-costs">Dynamic Activation Costs</h2>
 <p>Using <code>ExtendedActivatedAbilityBehaviour</code>, you can change the cost of an activated ability during battle.</p>
 <p>By overriding <code>OnActivateBonesCostMod</code>, <code>OnActivateEnergyCostMod</code>, <code>OnActivateBloodCostMod</code>, or <code>OnActivateHealthCostMod</code>, you can make the ability's activation cost increase after it has been activated.</p>
-<pre><code class="lang-c#">
-public class ActivateRepulsive : ExtendedActivatedAbilityBehaviour
-
+<pre><code class="lang-c#">public class ActivateRepulsive : ExtendedActivatedAbilityBehaviour
 {
-
-&amp;#x20;   public static Ability abiliy;
-
-&amp;#x20;   public override Ability Ability =&gt; ability;
-
-&amp;#x20;   
-
-&amp;#x20;   public override int StartingBonesCost =&gt; 2;
-
-&amp;#x20;   public override int OnActivateBonesCostMod =&gt; 1;
-
-&amp;#x20;   
-
-&amp;#x20;   public override IEnumerator Activate()
-
-&amp;#x20;   {
-
-&amp;#x20;       yield return this.Effect();
-
-&amp;#x20;   }
-
+    public static Ability abiliy;
+    public override Ability Ability =&gt; ability;
+    
+    public override int StartingBonesCost =&gt; 2;
+    public override int OnActivateBonesCostMod =&gt; 1;
+    
+    public override IEnumerator Activate()
+    {
+        yield return this.Effect();
+    }
 }
-
 </code></pre>
 <p>You can keep changing these modifier fields as well, if you want the cost to increase exponentially.</p>
-<pre><code class="lang-c#">
-public override IEnumerator PostActivate();
-
+<pre><code class="lang-c#">public override IEnumerator PostActivate();
 {
-
-&amp;#x20;   OnActivateBonesCostMod += 1;
-
+    OnActivateBonesCostMod += 1;
 }
-
 </code></pre>
 <p>You have basically no limits on how or when you can change the activation cost.</p>
-<pre><code class="lang-c#">
-public override IEnumerator OnUpkeep(bool playerUpkeep)
-
+<pre><code class="lang-c#">public override IEnumerator OnUpkeep(bool playerUpkeep)
 {
-
-&amp;#x20;   bonesCostMod -= 1;
-
+    bonesCostMod -= 1;
 }
-
 </code></pre>
 <p>This will reduce the Bones activation cost by 1 on upkeep.</p>
-<p>Note that <code>bonesCostMod</code> was used here instead of <code>OnActivateBonesCostMod</code>; The <code>OnActivate...</code> fields are used for changing the cost every activation, while the <code>...CostMod</code> fields are used for everything else.</p>
-<p>Importantly, the <code>...CostMod</code> fields keep track of the current cost modifier.</p>
-<pre><code class="lang-c#">
-bonesCostMod = 0;
-
+<p>Note that <code>bonesCostMod</code> was used here instead of <code>OnActivateBonesCostMod</code>; The <code>OnActivate...</code> fields are used for changing the cost every activation, while the <code>...CostMod</code> fields are used for everything else.
+Importantly, the <code>...CostMod</code> fields keep track of the current cost modifier.</p>
+<pre><code class="lang-c#">bonesCostMod = 0;
 </code></pre>
 <p>This resets the current Bones cost modifier.</p>
 <p>An additional note to make is that you're not limited to only modifying a single cost; you can increase any cost you want, even those that aren't initially required for activation.</p>
-<p>## Keeping Track of It All</p>
-<p>With the ability to modify a card's activation cost, the question of how to keep track of the new costs comes up.</p>
-<p>While it's entirely possible you have an incredible memory and can just hoof it from there, the API provides a simpler way for you to keep track of it all by updating the Rulebook description of your ability.</p>
-<p>When right-clicking the ability icon of a card, the API will grab the current activation costs and display them.</p>
-<p>This is unique to each card, so don't worry about keeping track of multiple activation costs.</p>
-<p>To tell the API what part of the Rulebook description should be modified, you must use <code>\[sigilcost:X]</code> where X is the initial activation cost.</p>
-<pre><code class="lang-c#">
-string rulebookDescription = &quot;Pay \[sigilcost:1 Bone, 1 Energy] to do a thing, then increase its activation cost by 1 Energy.&quot;
-
-
+<h2 id="keeping-track-of-it-all">Keeping Track of It All</h2>
+<p>With the ability to modify a card's activation cost, the question of how to keep track of the new costs comes up.
+While it's entirely possible you have an incredible memory and can just hoof it from there, the API provides a simpler way for you to keep track of it all by updating the Rulebook description of your ability.</p>
+<p>When right-clicking the ability icon of a card, the API will grab the current activation costs and display them.
+This is unique to each card, so don't worry about keeping track of multiple activation costs.</p>
+<p>To tell the API what part of the Rulebook description should be modified, you must use <code>[sigilcost:X]</code> where X is the initial activation cost.</p>
+<pre><code class="lang-c#">string rulebookDescription = &quot;Pay [sigilcost:1 Bone, 1 Energy] to do a thing, then increase its activation cost by 1 Energy.&quot;
 
 AbilityManager.New(pluginGuid, rulebookName, rulebookDescription, typeof(T), &quot;artpath.png&quot;);
-
 </code></pre>
-<p>## Triggering <code>OnResolveOnBoard</code></p>
-<p>In Act 2, upon playing a card with an activated ability you will trigger a tutorial explaining how they work.</p>
-<p>In order to ensure this code runs, you are prevented from overriding <code>OnResolveOnBoard</code>, both in the vanilla behaviour and in this extended version.</p>
+<h2 id="triggering-onresolveonboard">Triggering <code>OnResolveOnBoard</code></h2>
+<p>In Act 2, upon playing a card with an activated ability you will trigger a tutorial explaining how they work.
+In order to ensure this code runs, you are prevented from overriding <code>OnResolveOnBoard</code>, both in the vanilla behaviour and in this extended version.</p>
 <p>Worry not however, for there is a workaround: the new virtual methods <code>RespondsToPostResolveOnBoard()</code> and <code>OnPostResolveOnBoard()</code> can be overridden instead to the same effect.</p>
-<pre><code class="lang-c#">
-public override IEnumerator RespondsToPostResolveOnBoard()
-
+<pre><code class="lang-c#">public override IEnumerator RespondsToPostResolveOnBoard()
 {
-
-&amp;#x20;   return true;
-
+    return true;
 }
-
-
 
 public override IEnumerator OnPostResolveOnBoard()
-
 {
-
-&amp;#x20;   // put your code here
-
+    // put your code here
 }
-
 </code></pre>
 
 </article>
