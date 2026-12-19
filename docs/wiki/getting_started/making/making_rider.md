@@ -1,2 +1,1 @@
-JETBRAINS
-
+# API Projects (JetBrains Rider Edition)
