@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+
+
+    <title>Class AbilityManager | InscryptionAPI </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="title" content="Class AbilityManager | InscryptionAPI ">
+
+
+    <meta name="description" content="Manager class that handles the creation and management of mod-added abilities (sigils).">
+
+    <!-- Open Graph / Discord Embeds -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="InscryptionAPI">
+    <meta property="og:title" content="Class AbilityManager">
+
+
+        <meta property="og:description" content="Manager class that handles the creation and management of mod-added abilities (sigils).">
+
+    <meta property="og:image" content="https://HumabHatterZed.github.io/InscryptionAPI/DiscordIcon.png">
+
+    <!-- Twitter / Large Preview -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Class AbilityManager">
+
+
+        <meta name="twitter:description" content="Manager class that handles the creation and management of mod-added abilities (sigils).">
+
+    <meta name="twitter:image" content="https://HumabHatterZed.github.io/InscryptionAPI/DiscordIcon.png">
+
+    <link rel="icon" href="../images/favicon.ico">
+    <link rel="stylesheet" href="../public/docfx.min.css">
+    <link rel="stylesheet" href="../public/main.css">
+
+    <meta name="docfx:navrel" content="../toc.html">
+    <meta name="docfx:tocrel" content="toc.html">
+
+
+    <meta name="docfx:rel" content="../">
+
+
+
+    <meta name="docfx:docurl" content="https://github.com/InscryptionModding/InscryptionAPI/new/main/docs/apiSpec/new?filename=InscryptionAPI_Card_AbilityManager.md&amp;value=---%0Auid%3A%20InscryptionAPI.Card.AbilityManager%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+
+    <meta name="loc:inThisArticle" content="In this article">
+    <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+    <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+    <meta name="loc:tocFilter" content="Filter by title">
+    <meta name="loc:nextArticle" content="Next">
+    <meta name="loc:prevArticle" content="Previous">
+    <meta name="loc:themeLight" content="Light">
+    <meta name="loc:themeDark" content="Dark">
+    <meta name="loc:themeAuto" content="Auto">
+    <meta name="loc:changeTheme" content="Change theme">
+    <meta name="loc:copy" content="Copy">
+    <meta name="loc:downloadPdf" content="Download PDF">
+
+    <script type="module" src="./../public/docfx.min.js"></script>
+
+    <script>
+        const theme = localStorage.getItem('theme') || 'auto';
+
+        document.documentElement.setAttribute(
+            'data-bs-theme',
+            theme === 'auto'
+                ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+                : theme
+        );
+    </script>
+
+    <script>
+        const root = document.documentElement;
+
+        const availableFonts = [
+            'dpcomic',
+            '04b',
+            'crumbled-pixels',
+            'daggersquare',
+            'daggersquare-oblique',
+            'garbageschrift',
+            'heavyweight',
+            'mail-ray-stuff',
+            'marksman',
+            'pony-island',
+            'portmanteau',
+            'comic-sans',
+            'sans-serif',
+            'monospace',
+            'system',
+            'custom'
+        ];
+
+        const documentFont = localStorage.getItem('docfx-document-font') || 'dpcomic';
+        const codeFont = localStorage.getItem('docfx-code-font') || 'dpcomic';
+
+        root.setAttribute(
+            'data-document-font',
+            availableFonts.includes(documentFont) ? documentFont : 'dpcomic'
+        );
+
+        root.setAttribute(
+            'data-code-font',
+            availableFonts.includes(codeFont) ? codeFont : 'dpcomic'
+        );
+
+        function restoreCustomFont(type) {
+            const font = localStorage.getItem(`docfx-${type}-font-custom`);
+
+            if (font && font.trim()) {
+                root.style.setProperty(
+                    `--${type}-font`,
+                    `${JSON.stringify(font.trim())}, system-ui, sans-serif`
+                );
+            }
+        }
+
+        if (documentFont === 'custom') {
+            restoreCustomFont('document');
+        }
+
+        if (codeFont === 'custom') {
+            restoreCustomFont('code');
+        }
+    </script>
+
+</head>
+
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+        <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+            <div class="container-xxl flex-nowrap">
+                <a class="navbar-brand" href="../index.html">
+                    <img id="logo" class="svg" src="../images/logo.svg" alt="Inscryption Modding Wiki">
+                    Inscryption Modding Wiki
+                </a>
+
+                <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="true" aria-label="Hide expanded navbar">
+                    <span class="navbar-toggle-label">Hide Expanded Navbar</span>
+                </button>
+
+                <div class="collapse navbar-collapse show" id="navpanel">
+                    <div id="navbar">
+                        <form class="search" role="search" id="search">
+                            <i class="bi bi-search"></i>
+                            <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+                        </form>
+
+                        <div class="navbar-settings">
+                            <div class="dropdown font-settings-menu">
+                                <button class="btn btn-outline-secondary border-0" type="button" id="font-settings-toggle" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Font settings" title="Font settings">
+                                    <i class="bi bi-gear"></i>
+                                </button>
+
+                                <div class="dropdown-menu dropdown-menu-end p-3 font-settings-panel" aria-labelledby="font-settings-toggle">
+                                    <button type="button" id="reset-settings" class="btn btn-outline-danger w-100">
+                                        <i class="bi bi-arrow-counterclockwise"></i>
+                                        Reset Settings
+                                    </button>
+
+                                    <hr>
+
+                                    <h6 class="dropdown-header">Font Settings</h6>
+
+                                    <div class="mb-3">
+                                        <label for="document-font-selector" class="form-label">
+                                            Document Font
+                                        </label>
+
+                                        <select id="document-font-selector" class="form-select">
+                                            <option value="dpcomic">DPComic</option>
+                                            <option value="04b">04b</option>
+                                            <option value="crumbled-pixels">Crumbled Pixels</option>
+                                            <option value="daggersquare">Daggersquare</option>
+                                            <option value="daggersquare-oblique">Daggersquare Oblique</option>
+                                            <option value="garbageschrift">Garbageschrift</option>
+                                            <option value="heavyweight">Heavyweight</option>
+                                            <option value="mail-ray-stuff">Mail Ray Stuff</option>
+                                            <option value="marksman">Marksman</option>
+                                            <option value="pony-island">Pony Island</option>
+                                            <option value="portmanteau">Portmanteau</option>
+                                            <option value="comic-sans">Comic Sans (Dyslexia)</option>
+                                            <option value="sans-serif">Sans Serif</option>
+                                            <option value="monospace">Monospace</option>
+                                            <option value="system">System</option>
+                                            <option value="custom">Custom...</option>
+                                        </select>
+
+                                        <input id="document-font-custom" class="form-control mt-2" type="text" placeholder="Installed font name" autocomplete="off" hidden>
+                                    </div>
+
+                                    <div>
+                                        <label for="code-font-selector" class="form-label">
+                                            Code Font
+                                        </label>
+
+                                        <select id="code-font-selector" class="form-select">
+                                            <option value="dpcomic">DPComic</option>
+                                            <option value="04b">04b</option>
+                                            <option value="crumbled-pixels">Crumbled Pixels</option>
+                                            <option value="daggersquare">Daggersquare</option>
+                                            <option value="daggersquare-oblique">Daggersquare Oblique</option>
+                                            <option value="garbageschrift">Garbageschrift</option>
+                                            <option value="heavyweight">Heavyweight</option>
+                                            <option value="mail-ray-stuff">Mail Ray Stuff</option>
+                                            <option value="marksman">Marksman</option>
+                                            <option value="pony-island">Pony Island</option>
+                                            <option value="portmanteau">Portmanteau</option>
+                                            <option value="comic-sans">Comic Sans (Dyslexia)</option>
+                                            <option value="sans-serif">Sans Serif</option>
+                                            <option value="monospace">Monospace</option>
+                                            <option value="system">System</option>
+                                            <option value="custom">Custom...</option>
+                                        </select>
+
+                                        <input id="code-font-custom" class="form-control mt-2" type="text" placeholder="Installed font name" autocomplete="off" hidden>
+                                    </div>
+
+                                    <hr>
+
+                                    <h6 class="dropdown-header">Reading Layout</h6>
+
+                                    <div class="mb-3">
+                                        <label for="document-font-size" class="form-label">
+                                            Document Font Size
+                                            <output id="document-font-size-value">20px</output>
+                                        </label>
+
+                                        <input id="document-font-size" class="form-range" type="range" min="12" max="32" step="1" value="20">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="document-line-height" class="form-label">
+                                            Document Line Height
+                                            <output id="document-line-height-value">1.5</output>
+                                        </label>
+
+                                        <input id="document-line-height" class="form-range" type="range" min="1" max="2.5" step="0.1" value="1.5">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="document-letter-spacing" class="form-label">
+                                            Document Letter Spacing
+                                            <output id="document-letter-spacing-value">0px</output>
+                                        </label>
+                                        <input type="range" id="document-letter-spacing" class="form-range" min="-5" max="10" step="0.1" value="0">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="document-word-spacing" class="form-label">
+                                            Document Word Spacing
+                                            <output id="document-word-spacing-value">0px</output>
+                                        </label>
+                                        <input type="range" id="document-word-spacing" class="form-range" min="-5" max="20" step="0.1" value="0">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="code-font-size" class="form-label">
+                                            Code Font Size
+                                            <output id="code-font-size-value">18px</output>
+                                        </label>
+
+                                        <input id="code-font-size" class="form-range" type="range" min="10" max="28" step="1" value="18">
+                                    </div>
+
+                                    <div>
+                                        <label for="code-line-height" class="form-label">
+                                            Code Line Height
+                                            <output id="code-line-height-value">1.4</output>
+                                        </label>
+
+                                        <input id="code-line-height" class="form-range" type="range" min="1" max="2.5" step="0.1" value="1.4">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="code-letter-spacing" class="form-label">
+                                            Code Letter Spacing
+                                            <output id="code-letter-spacing-value">0px</output>
+                                        </label>
+                                        <input type="range" id="code-letter-spacing" class="form-range" min="-5" max="10" step="0.1" value="0">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="code-word-spacing" class="form-label">
+                                            Code Word Spacing
+                                            <output id="code-word-spacing-value">0px</output>
+                                        </label>
+                                        <input type="range" id="code-word-spacing" class="form-range" min="-5" max="20" step="0.1" value="0">
+                                    </div>
+
+                                    <hr>
+
+                                    <h6 class="dropdown-header">Heading Layout</h6>
+
+                                    <div class="mb-3">
+                                        <label for="heading-line-height" class="form-label">
+                                            Heading Line Height
+                                            <output id="heading-line-height-value">1.2</output>
+                                        </label>
+
+                                        <input id="heading-line-height" class="form-range" type="range" min="1" max="2" step="0.1" value="1.2">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="heading-letter-spacing" class="form-label">
+                                            Heading Letter Spacing
+                                            <output id="heading-letter-spacing-value">0px</output>
+                                        </label>
+
+                                        <input id="heading-letter-spacing" class="form-range" type="range" min="-5" max="20" step="0.1" value="0">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="heading-word-spacing" class="form-label">
+                                            Heading Word Spacing
+                                            <output id="heading-word-spacing-value">0px</output>
+                                        </label>
+
+                                        <input id="heading-word-spacing" class="form-range" type="range" min="-5" max="20" step="0.1" value="0">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container-xxl">
+        <div class="toc-offcanvas">
+            <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+                </div>
+
+                <div class="offcanvas-body">
+                    <nav class="toc" id="toc"></nav>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="actionbar">
+                <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+                    <i class="bi bi-list"></i>
+                </button>
+
+            </div>
+
+            <article data-uid="InscryptionAPI.Card.AbilityManager">
+
+
+
+
+  <h1 id="InscryptionAPI_Card_AbilityManager" data-uid="InscryptionAPI.Card.AbilityManager" class="text-break">
+Class AbilityManager  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/AbilityManager.cs/#L20"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+      <dl>
+          <dt>Namespace</dt>
+          <dd><code><a class="xref" href="InscryptionAPI.html">InscryptionAPI</a>.<a class="xref" href="InscryptionAPI.Card.html">Card</a></code></dd>
+      </dl>
+      <dl>
+          <dt>Assembly</dt>
+          <dd><code>InscryptionAPI.dll</code></dd>
+      </dl>
+  </div>
+
+  <div class="markdown summary">
+    <h2>Summary</h2>
+    <p>The following is a brief description of what this type does, and what it is meant for: </p>
+  <p>Manager class that handles the creation and management of mod-added abilities (sigils).</p>
+
+  </div>
+
+
+  <div class="inheritance">
+    <h2>Inheritance</h2>
+    <p>The following is the full inheritance tree for this type: </p>
+
+    <div class="inheritance-tree">
+      <div class="inheritance-level" style="--inheritance-level: 0">
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a>
+      </div>
+
+      <div class="inheritance-level" style="--inheritance-level: 1">
+        <span class="xref">AbilityManager</span>
+      </div>
+
+    </div>
+  </div>
+
+
+
+
+  <h2 id="InscryptionAPI_Card_AbilityManager_syntax">
+    Syntax
+  </h2>
+  <p>The following codeblock is the declaration syntax of this type found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">[HarmonyPatch]
+public static class AbilityManager</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+  <details class="typelist inheritedMembers">
+    <summary>
+      <h2 class="inheritedMembers">Inherited Members (Click me to Expand)</h2>
+    </summary>
+    <p>The following are inherited members derived from this type's inheritence: </p>
+    <div class="typelist-content">
+
+      <div>
+        <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+      </div>
+      <div>
+        <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+      </div>
+      <div>
+        <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+      </div>
+      <div>
+        <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+      </div>
+      <div>
+        <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+      </div>
+      <div>
+        <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+      </div>
+      <div>
+        <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+      </div>
+
+    </div>
+  </details>
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="fields">Fields
+</h2>
+
+
+
+  <h3 id="InscryptionAPI_Card_AbilityManager_BaseGameAbilities" data-uid="InscryptionAPI.Card.AbilityManager.BaseGameAbilities">
+  BaseGameAbilities
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/AbilityManager.cs/#L155"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>All of the vanilla game's abilities.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Card_AbilityManager_BaseGameAbilities_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static readonly ReadOnlyCollection&lt;AbilityManager.FullAbility&gt; BaseGameAbilities</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h3 id="InscryptionAPI_Card_AbilityManager_SIGILCOST" data-uid="InscryptionAPI.Card.AbilityManager.SIGILCOST">
+  SIGILCOST
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/AbilityManager.cs/#L431"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Prefix string for activated sigils with dynamic activation costs.
+Used by the API to determine what part of a sigil's description should be updated.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Card_AbilityManager_SIGILCOST_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public const string SIGILCOST = &quot;[sigilcost:&quot;</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="InscryptionAPI_Card_AbilityManager_AllAbilities_" data-uid="InscryptionAPI.Card.AbilityManager.AllAbilities*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Card_AbilityManager_AllAbilities" data-uid="InscryptionAPI.Card.AbilityManager.AllAbilities">
+  AllAbilities
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/AbilityManager.cs/#L161"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>The current processed list of all abilities in the game, including vanilla and mod-added abilities.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Card_AbilityManager_AllAbilities_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static List&lt;AbilityManager.FullAbility&gt; AllAbilities { get; }</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Card_AbilityManager_AllAbilityInfos_" data-uid="InscryptionAPI.Card.AbilityManager.AllAbilityInfos*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Card_AbilityManager_AllAbilityInfos" data-uid="InscryptionAPI.Card.AbilityManager.AllAbilityInfos">
+  AllAbilityInfos
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/AbilityManager.cs/#L166"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>The current processed list of all <span class="xref">DiskCardGame.AbilityInfo</span> objects in the game, including vanilla and mod-added abilities.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Card_AbilityManager_AllAbilityInfos_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static List&lt;AbilityInfo&gt; AllAbilityInfos { get; }</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Card_AbilityManager_Part2Modular_" data-uid="InscryptionAPI.Card.AbilityManager.Part2Modular*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Card_AbilityManager_Part2Modular" data-uid="InscryptionAPI.Card.AbilityManager.Part2Modular">
+  Part2Modular
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/AbilityManager.cs/#L206"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Custom <span class="xref">DiskCardGame.AbilityMetaCategory</span> enum for marking an ability as modular in Part 2.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Card_AbilityManager_Part2Modular_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static AbilityMetaCategory Part2Modular { get; }</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="InscryptionAPI_Card_AbilityManager_Add_" data-uid="InscryptionAPI.Card.AbilityManager.Add*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Card_AbilityManager_Add_System_String_DiskCardGame_AbilityInfo_System_Type_UnityEngine_Texture_" data-uid="InscryptionAPI.Card.AbilityManager.Add(System.String,DiskCardGame.AbilityInfo,System.Type,UnityEngine.Texture)">
+  Add(string, AbilityInfo, Type, Texture)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/AbilityManager.cs/#L301"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Creates a new ability and registers it to be able to be added to cards.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Card_AbilityManager_Add_System_String_DiskCardGame_AbilityInfo_System_Type_UnityEngine_Texture__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static AbilityManager.FullAbility Add(string guid, AbilityInfo info, Type behavior, Texture tex)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>
+          </div>
+          <div class="parametername">
+          guid
+          </div>
+        </td>
+        <td><p>The GUID of the mod adding the ability.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">AbilityInfo</span>
+          </div>
+          <div class="parametername">
+          info
+          </div>
+        </td>
+        <td><p>An instance of <span class="xref">DiskCardGame.AbilityInfo</span> describing the ability.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a>
+          </div>
+          <div class="parametername">
+          behavior
+          </div>
+        </td>
+        <td><p>A subclass of <span class="xref">DiskCardGame.AbilityBehaviour</span> that implements the logic for the ability.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://docs.unity3d.com/2019.4/Documentation/ScriptReference/Texture.html">Texture</a>
+          </div>
+          <div class="parametername">
+          tex
+          </div>
+        </td>
+        <td><p>The ability icon as a 49x49 texture.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><a class="xref" href="InscryptionAPI.Card.AbilityManager.html">AbilityManager</a>.<a class="xref" href="InscryptionAPI.Card.AbilityManager.FullAbility.html">FullAbility</a></td>
+        <td><p>An instance of <a class="xref" href="InscryptionAPI.Card.AbilityManager.FullAbility.html">AbilityManager.FullAbility</a> containing all this ability's data.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+  <h4 class="section" id="InscryptionAPI_Card_AbilityManager_Add_System_String_DiskCardGame_AbilityInfo_System_Type_UnityEngine_Texture__remarks">Remarks</h4>
+  <p>The following is additional information related to this member: </p>
+  <div class="markdown level1 remarks"><p>The actual unique identifier for the new ability will be found in the 'ability' field of
+the returned <span class="xref">DiskCardGame.AbilityInfo</span> object. There is no way for the modder to create a specific ability ID; it will
+always be assigned by the API.</p>
+<pre><code>**NOTE**: Even if you manually create an Ability identifier for your ability and attach it to the AbilityInfo 
+object before you pass it to the API, the API will *still* generate a unique ability ID for you, which may
+or may not be the same as the ID you created for yourself. As such, it is best practice to *not* set the 
+ablity ID yourself and leave it as its default value.
+</code></pre>
+</div>
+
+
+
+
+
+
+  <a id="InscryptionAPI_Card_AbilityManager_New_" data-uid="InscryptionAPI.Card.AbilityManager.New*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Card_AbilityManager_New_System_String_System_String_System_String_System_Type_System_String_" data-uid="InscryptionAPI.Card.AbilityManager.New(System.String,System.String,System.String,System.Type,System.String)">
+  New(string, string, string, Type, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/AbilityManager.cs/#L322"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Creates a new ability and registers it to be able to be added to cards</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Card_AbilityManager_New_System_String_System_String_System_String_System_Type_System_String__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static AbilityInfo New(string guid, string rulebookName, string rulebookDescription, Type behavior, string pathToArt)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>
+          </div>
+          <div class="parametername">
+          guid
+          </div>
+        </td>
+        <td><p>The GUID of the mod adding the ability.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>
+          </div>
+          <div class="parametername">
+          rulebookName
+          </div>
+        </td>
+        <td><p>The name of the ability.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>
+          </div>
+          <div class="parametername">
+          rulebookDescription
+          </div>
+        </td>
+        <td><p>The description as it appears in the game's rulebook.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a>
+          </div>
+          <div class="parametername">
+          behavior
+          </div>
+        </td>
+        <td><p>A subclass of <span class="xref">DiskCardGame.AbilityBehaviour</span> that implements the logic for the ability.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>
+          </div>
+          <div class="parametername">
+          pathToArt
+          </div>
+        </td>
+        <td><p>Path to the ability texture on disk.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><span class="xref">AbilityInfo</span></td>
+        <td><p>An instance of <span class="xref">DiskCardGame.AbilityInfo</span> describing the new ability.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+  <h4 class="section" id="InscryptionAPI_Card_AbilityManager_New_System_String_System_String_System_String_System_Type_System_String__remarks">Remarks</h4>
+  <p>The following is additional information related to this member: </p>
+  <div class="markdown level1 remarks"><p>The actual unique identifier for the new ability will be found in the 'ability' field of
+the returned <span class="xref">DiskCardGame.AbilityInfo</span> object. There is no way for the modder to create a specific ability ID; it will
+always be assigned by the API.</p>
+</div>
+
+
+
+
+
+
+  <a id="InscryptionAPI_Card_AbilityManager_New_" data-uid="InscryptionAPI.Card.AbilityManager.New*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Card_AbilityManager_New_System_String_System_String_System_String_System_Type_UnityEngine_Texture_" data-uid="InscryptionAPI.Card.AbilityManager.New(System.String,System.String,System.String,System.Type,UnityEngine.Texture)">
+  New(string, string, string, Type, Texture)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/AbilityManager.cs/#L339"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Creates a new ability and registers it to be able to be added to cards</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Card_AbilityManager_New_System_String_System_String_System_String_System_Type_UnityEngine_Texture__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static AbilityInfo New(string guid, string rulebookName, string rulebookDescription, Type behavior, Texture tex)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>
+          </div>
+          <div class="parametername">
+          guid
+          </div>
+        </td>
+        <td><p>The GUID of the mod adding the ability.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>
+          </div>
+          <div class="parametername">
+          rulebookName
+          </div>
+        </td>
+        <td><p>The name of the ability.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>
+          </div>
+          <div class="parametername">
+          rulebookDescription
+          </div>
+        </td>
+        <td><p>The description as it appears in the game's rulebook.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a>
+          </div>
+          <div class="parametername">
+          behavior
+          </div>
+        </td>
+        <td><p>A subclass of <span class="xref">DiskCardGame.AbilityBehaviour</span> that implements the logic for the ability.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://docs.unity3d.com/2019.4/Documentation/ScriptReference/Texture.html">Texture</a>
+          </div>
+          <div class="parametername">
+          tex
+          </div>
+        </td>
+        <td><p>The ability icon as a 49x49 texture.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><span class="xref">AbilityInfo</span></td>
+        <td><p>An instance of <span class="xref">DiskCardGame.AbilityInfo</span> describing the new ability.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+  <h4 class="section" id="InscryptionAPI_Card_AbilityManager_New_System_String_System_String_System_String_System_Type_UnityEngine_Texture__remarks">Remarks</h4>
+  <p>The following is additional information related to this member: </p>
+  <div class="markdown level1 remarks"><p>The actual unique identifier for the new ability will be found in the 'ability' field of
+the returned <span class="xref">DiskCardGame.AbilityInfo</span> object. There is no way for the modder to create a specific ability ID; it will
+always be assigned by the API.</p>
+</div>
+
+
+
+
+
+
+  <a id="InscryptionAPI_Card_AbilityManager_OriginalLoadAbilityIcon_" data-uid="InscryptionAPI.Card.AbilityManager.OriginalLoadAbilityIcon*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Card_AbilityManager_OriginalLoadAbilityIcon_System_String_System_Boolean_System_Boolean_" data-uid="InscryptionAPI.Card.AbilityManager.OriginalLoadAbilityIcon(System.String,System.Boolean,System.Boolean)">
+  OriginalLoadAbilityIcon(string, bool, bool)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/AbilityManager.cs/#L369"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Reverse patch that provides access to the original, unmodified <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">LoadAbilityIcon(string, bool, bool)</a> method.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Card_AbilityManager_OriginalLoadAbilityIcon_System_String_System_Boolean_System_Boolean__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">[HarmonyReversePatch(HarmonyReversePatchType.Original)]
+[HarmonyPatch(typeof(AbilitiesUtil), &quot;LoadAbilityIcon&quot;)]
+public static Texture OriginalLoadAbilityIcon(string abilityName, bool fillerAbility = false, bool something = false)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>
+          </div>
+          <div class="parametername">
+          abilityName
+          </div>
+        </td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>
+          </div>
+          <div class="parametername">
+          fillerAbility
+          </div>
+        </td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>
+          </div>
+          <div class="parametername">
+          something
+          </div>
+        </td>
+        <td></td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/2019.4/Documentation/ScriptReference/Texture.html">Texture</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Card_AbilityManager_Remove_" data-uid="InscryptionAPI.Card.AbilityManager.Remove*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Card_AbilityManager_Remove_DiskCardGame_Ability_" data-uid="InscryptionAPI.Card.AbilityManager.Remove(DiskCardGame.Ability)">
+  Remove(Ability)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/AbilityManager.cs/#L352"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Removes an ability from the game based on ability ID. Can only remove mod-added abilities, not vanilla abilities.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Card_AbilityManager_Remove_DiskCardGame_Ability__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static void Remove(Ability id)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">Ability</span>
+          </div>
+          <div class="parametername">
+          id
+          </div>
+        </td>
+        <td><p>The unique ID of the ability to remove.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Card_AbilityManager_Remove_" data-uid="InscryptionAPI.Card.AbilityManager.Remove*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Card_AbilityManager_Remove_InscryptionAPI_Card_AbilityManager_FullAbility_" data-uid="InscryptionAPI.Card.AbilityManager.Remove(InscryptionAPI.Card.AbilityManager.FullAbility)">
+  Remove(FullAbility)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/AbilityManager.cs/#L358"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Removes an ability from the game based on its <a class="xref" href="InscryptionAPI.Card.AbilityManager.FullAbility.html">AbilityManager.FullAbility</a>. Can only remove mod-added abilities, not vanilla abilities.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Card_AbilityManager_Remove_InscryptionAPI_Card_AbilityManager_FullAbility__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static void Remove(AbilityManager.FullAbility ability)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="InscryptionAPI.Card.AbilityManager.html">AbilityManager</a>.<a class="xref" href="InscryptionAPI.Card.AbilityManager.FullAbility.html">FullAbility</a>
+          </div>
+          <div class="parametername">
+          ability
+          </div>
+        </td>
+        <td><p>The instance of the ability to remove.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Card_AbilityManager_SyncAbilityList_" data-uid="InscryptionAPI.Card.AbilityManager.SyncAbilityList*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Card_AbilityManager_SyncAbilityList" data-uid="InscryptionAPI.Card.AbilityManager.SyncAbilityList">
+  SyncAbilityList()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/AbilityManager.cs/#L217"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Resynchronizes the ablity list.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Card_AbilityManager_SyncAbilityList_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static void SyncAbilityList()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h4 class="section" id="InscryptionAPI_Card_AbilityManager_SyncAbilityList_remarks">Remarks</h4>
+  <p>The following is additional information related to this member: </p>
+  <div class="markdown level1 remarks"><p>Most importantly, this re-executes all custom code that was added to the <a class="xref" href="InscryptionAPI.Card.AbilityManager.html#InscryptionAPI_Card_AbilityManager_ModifyAbilityList">ModifyAbilityList</a>
+event. If you are doing any sort of context-aware processing of the ability list, you may need to manually
+call this method in order to make sure that your code executes correctly. However, this automatically gets called
+every time that the game transitions from either the main menu into the base game, or whenever a new run is
+started inside of Kaycee's Mod. Only in extreme edge cases should you need to manually call this.</p>
+</div>
+
+
+
+
+
+
+  <h2 class="section" id="events">Events
+</h2>
+
+
+
+  <h3 id="InscryptionAPI_Card_AbilityManager_ModifyAbilityList" data-uid="InscryptionAPI.Card.AbilityManager.ModifyAbilityList">
+  ModifyAbilityList
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/AbilityManager.cs/#L201"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>A hook for modders to add custom code to modify the ability list dynamically.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Card_AbilityManager_ModifyAbilityList_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static event Func&lt;List&lt;AbilityManager.FullAbility&gt;, List&lt;AbilityManager.FullAbility&gt;&gt; ModifyAbilityList</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h4 class="section" id="InscryptionAPI_Card_AbilityManager_ModifyAbilityList_remarks">Remarks</h4>
+  <p>The following is additional information related to this member: </p>
+  <div class="markdown level1 remarks"><p>There are two primary use cases for this hook:
+<br><br></p>
+<ul>
+<li>Making changes to abilities that may be added after your plugin initializes</li>
+<li>Making context-aware changes to abilities
+<br><br>
+The way this operates is as follows:
+<br><br></li>
+</ul>
+<ol>
+<li>The <a class="xref" href="InscryptionAPI.Card.AbilityManager.html">AbilityManager</a> makes a copy of all <a class="xref" href="InscryptionAPI.Card.AbilityManager.FullAbility.html">AbilityManager.FullAbility</a> objects. Note that unlike the similar code in CardManager, this is actually a <em>deep</em> copy of the AbilityInfo.
+<br>2. The code in <a class="xref" href="InscryptionAPI.Card.AbilityManager.html#InscryptionAPI_Card_AbilityManager_ModifyAbilityList">ModifyAbilityList</a> is executed on the copy of those abilities.
+<br>3. The modified list becomes the game's new official list of abilities.
+<br><br>
+The reason the abilities are cloned before processing is so that you can make any change to them you wish
+without affecting the original ability. This means that you do not need to try to track changes or remember
+what the original version of the ability looked like before you started changing it; the next time
+<a class="xref" href="InscryptionAPI.Card.AbilityManager.html#InscryptionAPI_Card_AbilityManager_SyncAbilityList">SyncAbilityList()</a> is called, all changes will be reverted and then re-applied.
+<br><br>
+To use this, you need to add a delegate that accepts the current list of all abilities, then returns that same list back.
+<br><br></li>
+</ol>
+<pre><code class="lang-csharp">AbilityManager.ModifyAbilityList += delegate(List&lt;FullAbility&gt; abilities)
+{
+    // Add the rulebook metacategories to every single ability
+    foreach (var ability in abilities)
+        ability.info.AddMetaCategories(AbilityMetaCategory.Part1Rulebook, AbilityMetaCategory.Part3Rulebook);
+    return abilities;
+}</code></pre>
+</div>
+
+
+
+
+
+
+
+</article>
+
+
+        </div>
+
+        <div class="affix">
+            <nav id="affix"></nav>
+        </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+        <div class="container-xxl">
+            <div class="flex-fill">
+                
+                <span>
+                    Made with <a href="https://dotnet.github.io/docfx">docfx</a>
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const fontSettings = [
+            {
+                type: 'document',
+                selector: document.getElementById('document-font-selector'),
+                input: document.getElementById('document-font-custom')
+            },
+            {
+                type: 'code',
+                selector: document.getElementById('code-font-selector'),
+                input: document.getElementById('code-font-custom')
+            }
+        ];
+
+        const fontRoot = document.documentElement;
+
+        function applyFont(type, font) {
+            const storageKey = `docfx-${type}-font`;
+
+            localStorage.setItem(storageKey, font);
+            fontRoot.setAttribute(`data-${type}-font`, font);
+
+            if (font !== 'custom') {
+                fontRoot.style.removeProperty(`--${type}-font`);
+                return;
+            }
+
+            const setting = fontSettings.find(setting => setting.type === type);
+            const customFont = setting?.input.value.trim() || '';
+
+            if (customFont && CSS.supports('font-family', JSON.stringify(customFont))) {
+                fontRoot.style.setProperty(
+                    `--${type}-font`,
+                    `${JSON.stringify(customFont)}, system-ui, sans-serif`
+                );
+
+                localStorage.setItem(`docfx-${type}-font-custom`, customFont);
+            } else {
+                fontRoot.style.setProperty(`--${type}-font`, 'system-ui, sans-serif');
+            }
+        }
+
+        fontSettings.forEach(setting => {
+            const { type, selector, input } = setting;
+
+            if (!selector || !input) return;
+
+            const storageKey = `docfx-${type}-font`;
+            const customStorageKey = `docfx-${type}-font-custom`;
+
+            const currentFont = localStorage.getItem(storageKey) || 'dpcomic';
+            const customFont = localStorage.getItem(customStorageKey) || '';
+
+            selector.value = currentFont;
+            input.value = customFont;
+
+            input.hidden = currentFont !== 'custom';
+
+            selector.addEventListener('change', () => {
+                const font = selector.value;
+
+                input.hidden = font !== 'custom';
+
+                applyFont(type, font);
+
+                if (font === 'custom') {
+                    input.focus();
+                }
+            });
+
+            input.addEventListener('input', () => {
+                const customFont = input.value.trim();
+
+                localStorage.setItem(customStorageKey, customFont);
+
+                if (selector.value === 'custom') {
+                    applyFont(type, 'custom');
+                }
+            });
+        });
+    </script>
+
+    <script>
+        (() => {
+            const fontSizeAndHeightRoot = document.documentElement;
+
+            const sizeSettings = [
+                {
+                    id: 'document-font-size',
+                    output: 'document-font-size-value',
+                    storage: 'docfx-document-font-size',
+                    property: '--document-font-size',
+                    unit: 'px',
+                    defaultValue: 20,
+                    min: 12,
+                    max: 32
+                },
+                {
+                    id: 'document-line-height',
+                    output: 'document-line-height-value',
+                    storage: 'docfx-document-line-height',
+                    property: '--document-line-height',
+                    unit: '',
+                    defaultValue: 1.2,
+                    min: 1,
+                    max: 2.5
+                },
+                {
+                    id: 'document-letter-spacing',
+                    output: 'document-letter-spacing-value',
+                    storage: 'docfx-document-letter-spacing',
+                    property: '--document-letter-spacing',
+                    unit: 'px',
+                    defaultValue: 1,
+                    min: -5,
+                    max: 10
+                },
+                {
+                    id: 'document-word-spacing',
+                    output: 'document-word-spacing-value',
+                    storage: 'docfx-document-word-spacing',
+                    property: '--document-word-spacing',
+                    unit: 'px',
+                    defaultValue: 0.9,
+                    min: -5,
+                    max: 20
+                },
+                {
+                    id: 'code-font-size',
+                    output: 'code-font-size-value',
+                    storage: 'docfx-code-font-size',
+                    property: '--code-font-size',
+                    unit: 'px',
+                    defaultValue: 18,
+                    min: 10,
+                    max: 28
+                },
+                {
+                    id: 'code-line-height',
+                    output: 'code-line-height-value',
+                    storage: 'docfx-code-line-height',
+                    property: '--code-line-height',
+                    unit: '',
+                    defaultValue: 1.2,
+                    min: 1,
+                    max: 2.5
+                },
+                {
+                    id: 'code-letter-spacing',
+                    output: 'code-letter-spacing-value',
+                    storage: 'docfx-code-letter-spacing',
+                    property: '--code-letter-spacing',
+                    unit: 'px',
+                    defaultValue: 1,
+                    min: -5,
+                    max: 10
+                },
+                {
+                    id: 'code-word-spacing',
+                    output: 'code-word-spacing-value',
+                    storage: 'docfx-code-word-spacing',
+                    property: '--code-word-spacing',
+                    unit: 'px',
+                    defaultValue: 0.9,
+                    min: -5,
+                    max: 20
+                },
+                {
+                    id: 'heading-line-height',
+                    output: 'heading-line-height-value',
+                    storage: 'docfx-heading-line-height',
+                    property: '--heading-line-height',
+                    unit: '',
+                    defaultValue: 1.0,
+                    min: 1,
+                    max: 2
+                },
+                {
+                    id: 'heading-letter-spacing',
+                    output: 'heading-letter-spacing-value',
+                    storage: 'docfx-heading-letter-spacing',
+                    property: '--heading-letter-spacing',
+                    unit: 'px',
+                    defaultValue: 1,
+                    min: -5,
+                    max: 10
+                },
+                {
+                    id: 'heading-word-spacing',
+                    output: 'heading-word-spacing-value',
+                    storage: 'docfx-heading-word-spacing',
+                    property: '--heading-word-spacing',
+                    unit: 'px',
+                    defaultValue: 0.9,
+                    min: -5,
+                    max: 20
+                }
+            ];
+
+            sizeSettings.forEach(setting => {
+                const input = document.getElementById(setting.id);
+                const output = document.getElementById(setting.output);
+
+                if (!input || !output) return;
+
+                const savedValue = localStorage.getItem(setting.storage);
+                const parsedValue = savedValue === null
+                    ? setting.defaultValue
+                    : Number(savedValue);
+
+                const value = Number.isFinite(parsedValue)
+                    ? Math.min(setting.max, Math.max(setting.min, parsedValue))
+                    : setting.defaultValue;
+
+                function applyValue(value) {
+                    const formattedValue = setting.unit
+                        ? `${value}${setting.unit}`
+                        : Number(value).toFixed(1);
+
+                    input.value = value;
+                    output.textContent = formattedValue;
+
+                    fontSizeAndHeightRoot.style.setProperty(
+                        setting.property,
+                        setting.unit ? formattedValue : value
+                    );
+
+                    localStorage.setItem(setting.storage, value);
+                }
+
+                applyValue(value);
+
+                input.addEventListener('input', () => {
+                    applyValue(Number(input.value));
+                });
+            });
+        })();
+    </script>
+
+    <script>
+        (() => {
+            const navbar = document.getElementById('navbar');
+
+            if (!navbar) return;
+
+            function moveFontSettings() {
+                const fontSettings = navbar.querySelector('.font-settings-menu');
+                const themeSwitcher = navbar.querySelector('form.icons');
+
+                if (!fontSettings || !themeSwitcher) return false;
+
+                if (fontSettings.parentElement !== themeSwitcher) {
+                    themeSwitcher.appendChild(fontSettings);
+                }
+
+                return true;
+            }
+
+            if (moveFontSettings()) return;
+
+            const observer = new MutationObserver(() => {
+                if (moveFontSettings()) {
+                    observer.disconnect();
+                }
+            });
+
+            observer.observe(navbar, {
+                childList: true,
+                subtree: true
+            });
+        })();
+    </script>
+
+    <script>
+        (() => {
+            const navPanel = document.getElementById('navpanel');
+            const toggleButton = document.querySelector('[data-bs-target="#navpanel"]');
+            const toggleLabel = toggleButton?.querySelector('.navbar-toggle-label');
+
+            if (!navPanel || !toggleButton || !toggleLabel) return;
+
+            navPanel.addEventListener('shown.bs.collapse', () => {
+                toggleLabel.textContent = 'Hide Expanded Navbar';
+                toggleButton.setAttribute('aria-label', 'Hide expanded navbar');
+            });
+
+            navPanel.addEventListener('hidden.bs.collapse', () => {
+                toggleLabel.textContent = 'Show Expanded Navbar';
+                toggleButton.setAttribute('aria-label', 'Show expanded navbar');
+            });
+        })();
+    </script>
+
+    <script>
+        (() => {
+            const resetButton = document.getElementById('reset-settings');
+    
+            if (!resetButton) return;
+    
+            resetButton.addEventListener('click', () => {
+                const keys = [
+                    'docfx-document-font',
+                    'docfx-document-font-custom',
+                    'docfx-code-font',
+                    'docfx-code-font-custom',
+                    'docfx-document-font-size',
+                    'docfx-code-font-size',
+                    'docfx-document-line-height',
+                    'docfx-code-line-height',
+                    'docfx-document-letter-spacing',
+                    'docfx-document-word-spacing',
+                    'docfx-code-letter-spacing',
+                    'docfx-code-word-spacing',
+                    'docfx-heading-line-height',
+                    'docfx-heading-letter-spacing',
+                    'docfx-heading-word-spacing'
+                ];
+    
+                keys.forEach(key => localStorage.removeItem(key));
+    
+                window.location.reload();
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,2359 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+
+
+    <title>Class CustomCard | InscryptionAPI </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="title" content="Class CustomCard | InscryptionAPI ">
+
+
+
+    <!-- Open Graph / Discord Embeds -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="InscryptionAPI">
+    <meta property="og:title" content="Class CustomCard">
+
+
+
+    <meta property="og:image" content="https://HumabHatterZed.github.io/InscryptionAPI/DiscordIcon.png">
+
+    <!-- Twitter / Large Preview -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Class CustomCard">
+
+
+
+    <meta name="twitter:image" content="https://HumabHatterZed.github.io/InscryptionAPI/DiscordIcon.png">
+
+    <link rel="icon" href="../images/favicon.ico">
+    <link rel="stylesheet" href="../public/docfx.min.css">
+    <link rel="stylesheet" href="../public/main.css">
+
+    <meta name="docfx:navrel" content="../toc.html">
+    <meta name="docfx:tocrel" content="toc.html">
+
+
+    <meta name="docfx:rel" content="../">
+
+
+
+    <meta name="docfx:docurl" content="https://github.com/InscryptionModding/InscryptionAPI/new/main/docs/apiSpec/new?filename=APIPlugin_CustomCard.md&amp;value=---%0Auid%3A%20APIPlugin.CustomCard%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+
+    <meta name="loc:inThisArticle" content="In this article">
+    <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+    <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+    <meta name="loc:tocFilter" content="Filter by title">
+    <meta name="loc:nextArticle" content="Next">
+    <meta name="loc:prevArticle" content="Previous">
+    <meta name="loc:themeLight" content="Light">
+    <meta name="loc:themeDark" content="Dark">
+    <meta name="loc:themeAuto" content="Auto">
+    <meta name="loc:changeTheme" content="Change theme">
+    <meta name="loc:copy" content="Copy">
+    <meta name="loc:downloadPdf" content="Download PDF">
+
+    <script type="module" src="./../public/docfx.min.js"></script>
+
+    <script>
+        const theme = localStorage.getItem('theme') || 'auto';
+
+        document.documentElement.setAttribute(
+            'data-bs-theme',
+            theme === 'auto'
+                ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+                : theme
+        );
+    </script>
+
+    <script>
+        const root = document.documentElement;
+
+        const availableFonts = [
+            'dpcomic',
+            '04b',
+            'crumbled-pixels',
+            'daggersquare',
+            'daggersquare-oblique',
+            'garbageschrift',
+            'heavyweight',
+            'mail-ray-stuff',
+            'marksman',
+            'pony-island',
+            'portmanteau',
+            'comic-sans',
+            'sans-serif',
+            'monospace',
+            'system',
+            'custom'
+        ];
+
+        const documentFont = localStorage.getItem('docfx-document-font') || 'dpcomic';
+        const codeFont = localStorage.getItem('docfx-code-font') || 'dpcomic';
+
+        root.setAttribute(
+            'data-document-font',
+            availableFonts.includes(documentFont) ? documentFont : 'dpcomic'
+        );
+
+        root.setAttribute(
+            'data-code-font',
+            availableFonts.includes(codeFont) ? codeFont : 'dpcomic'
+        );
+
+        function restoreCustomFont(type) {
+            const font = localStorage.getItem(`docfx-${type}-font-custom`);
+
+            if (font && font.trim()) {
+                root.style.setProperty(
+                    `--${type}-font`,
+                    `${JSON.stringify(font.trim())}, system-ui, sans-serif`
+                );
+            }
+        }
+
+        if (documentFont === 'custom') {
+            restoreCustomFont('document');
+        }
+
+        if (codeFont === 'custom') {
+            restoreCustomFont('code');
+        }
+    </script>
+
+</head>
+
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+        <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+            <div class="container-xxl flex-nowrap">
+                <a class="navbar-brand" href="../index.html">
+                    <img id="logo" class="svg" src="../images/logo.svg" alt="Inscryption Modding Wiki">
+                    Inscryption Modding Wiki
+                </a>
+
+                <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="true" aria-label="Hide expanded navbar">
+                    <span class="navbar-toggle-label">Hide Expanded Navbar</span>
+                </button>
+
+                <div class="collapse navbar-collapse show" id="navpanel">
+                    <div id="navbar">
+                        <form class="search" role="search" id="search">
+                            <i class="bi bi-search"></i>
+                            <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+                        </form>
+
+                        <div class="navbar-settings">
+                            <div class="dropdown font-settings-menu">
+                                <button class="btn btn-outline-secondary border-0" type="button" id="font-settings-toggle" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Font settings" title="Font settings">
+                                    <i class="bi bi-gear"></i>
+                                </button>
+
+                                <div class="dropdown-menu dropdown-menu-end p-3 font-settings-panel" aria-labelledby="font-settings-toggle">
+                                    <button type="button" id="reset-settings" class="btn btn-outline-danger w-100">
+                                        <i class="bi bi-arrow-counterclockwise"></i>
+                                        Reset Settings
+                                    </button>
+
+                                    <hr>
+
+                                    <h6 class="dropdown-header">Font Settings</h6>
+
+                                    <div class="mb-3">
+                                        <label for="document-font-selector" class="form-label">
+                                            Document Font
+                                        </label>
+
+                                        <select id="document-font-selector" class="form-select">
+                                            <option value="dpcomic">DPComic</option>
+                                            <option value="04b">04b</option>
+                                            <option value="crumbled-pixels">Crumbled Pixels</option>
+                                            <option value="daggersquare">Daggersquare</option>
+                                            <option value="daggersquare-oblique">Daggersquare Oblique</option>
+                                            <option value="garbageschrift">Garbageschrift</option>
+                                            <option value="heavyweight">Heavyweight</option>
+                                            <option value="mail-ray-stuff">Mail Ray Stuff</option>
+                                            <option value="marksman">Marksman</option>
+                                            <option value="pony-island">Pony Island</option>
+                                            <option value="portmanteau">Portmanteau</option>
+                                            <option value="comic-sans">Comic Sans (Dyslexia)</option>
+                                            <option value="sans-serif">Sans Serif</option>
+                                            <option value="monospace">Monospace</option>
+                                            <option value="system">System</option>
+                                            <option value="custom">Custom...</option>
+                                        </select>
+
+                                        <input id="document-font-custom" class="form-control mt-2" type="text" placeholder="Installed font name" autocomplete="off" hidden>
+                                    </div>
+
+                                    <div>
+                                        <label for="code-font-selector" class="form-label">
+                                            Code Font
+                                        </label>
+
+                                        <select id="code-font-selector" class="form-select">
+                                            <option value="dpcomic">DPComic</option>
+                                            <option value="04b">04b</option>
+                                            <option value="crumbled-pixels">Crumbled Pixels</option>
+                                            <option value="daggersquare">Daggersquare</option>
+                                            <option value="daggersquare-oblique">Daggersquare Oblique</option>
+                                            <option value="garbageschrift">Garbageschrift</option>
+                                            <option value="heavyweight">Heavyweight</option>
+                                            <option value="mail-ray-stuff">Mail Ray Stuff</option>
+                                            <option value="marksman">Marksman</option>
+                                            <option value="pony-island">Pony Island</option>
+                                            <option value="portmanteau">Portmanteau</option>
+                                            <option value="comic-sans">Comic Sans (Dyslexia)</option>
+                                            <option value="sans-serif">Sans Serif</option>
+                                            <option value="monospace">Monospace</option>
+                                            <option value="system">System</option>
+                                            <option value="custom">Custom...</option>
+                                        </select>
+
+                                        <input id="code-font-custom" class="form-control mt-2" type="text" placeholder="Installed font name" autocomplete="off" hidden>
+                                    </div>
+
+                                    <hr>
+
+                                    <h6 class="dropdown-header">Reading Layout</h6>
+
+                                    <div class="mb-3">
+                                        <label for="document-font-size" class="form-label">
+                                            Document Font Size
+                                            <output id="document-font-size-value">20px</output>
+                                        </label>
+
+                                        <input id="document-font-size" class="form-range" type="range" min="12" max="32" step="1" value="20">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="document-line-height" class="form-label">
+                                            Document Line Height
+                                            <output id="document-line-height-value">1.5</output>
+                                        </label>
+
+                                        <input id="document-line-height" class="form-range" type="range" min="1" max="2.5" step="0.1" value="1.5">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="document-letter-spacing" class="form-label">
+                                            Document Letter Spacing
+                                            <output id="document-letter-spacing-value">0px</output>
+                                        </label>
+                                        <input type="range" id="document-letter-spacing" class="form-range" min="-5" max="10" step="0.1" value="0">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="document-word-spacing" class="form-label">
+                                            Document Word Spacing
+                                            <output id="document-word-spacing-value">0px</output>
+                                        </label>
+                                        <input type="range" id="document-word-spacing" class="form-range" min="-5" max="20" step="0.1" value="0">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="code-font-size" class="form-label">
+                                            Code Font Size
+                                            <output id="code-font-size-value">18px</output>
+                                        </label>
+
+                                        <input id="code-font-size" class="form-range" type="range" min="10" max="28" step="1" value="18">
+                                    </div>
+
+                                    <div>
+                                        <label for="code-line-height" class="form-label">
+                                            Code Line Height
+                                            <output id="code-line-height-value">1.4</output>
+                                        </label>
+
+                                        <input id="code-line-height" class="form-range" type="range" min="1" max="2.5" step="0.1" value="1.4">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="code-letter-spacing" class="form-label">
+                                            Code Letter Spacing
+                                            <output id="code-letter-spacing-value">0px</output>
+                                        </label>
+                                        <input type="range" id="code-letter-spacing" class="form-range" min="-5" max="10" step="0.1" value="0">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="code-word-spacing" class="form-label">
+                                            Code Word Spacing
+                                            <output id="code-word-spacing-value">0px</output>
+                                        </label>
+                                        <input type="range" id="code-word-spacing" class="form-range" min="-5" max="20" step="0.1" value="0">
+                                    </div>
+
+                                    <hr>
+
+                                    <h6 class="dropdown-header">Heading Layout</h6>
+
+                                    <div class="mb-3">
+                                        <label for="heading-line-height" class="form-label">
+                                            Heading Line Height
+                                            <output id="heading-line-height-value">1.2</output>
+                                        </label>
+
+                                        <input id="heading-line-height" class="form-range" type="range" min="1" max="2" step="0.1" value="1.2">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="heading-letter-spacing" class="form-label">
+                                            Heading Letter Spacing
+                                            <output id="heading-letter-spacing-value">0px</output>
+                                        </label>
+
+                                        <input id="heading-letter-spacing" class="form-range" type="range" min="-5" max="20" step="0.1" value="0">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="heading-word-spacing" class="form-label">
+                                            Heading Word Spacing
+                                            <output id="heading-word-spacing-value">0px</output>
+                                        </label>
+
+                                        <input id="heading-word-spacing" class="form-range" type="range" min="-5" max="20" step="0.1" value="0">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container-xxl">
+        <div class="toc-offcanvas">
+            <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+                </div>
+
+                <div class="offcanvas-body">
+                    <nav class="toc" id="toc"></nav>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="actionbar">
+                <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+                    <i class="bi bi-list"></i>
+                </button>
+
+            </div>
+
+            <article data-uid="APIPlugin.CustomCard">
+
+
+
+
+  <h1 id="APIPlugin_CustomCard" data-uid="APIPlugin.CustomCard" class="text-break">
+Class CustomCard  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Compatibility/CustomCard.cs/#L8"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+      <dl>
+          <dt>Namespace</dt>
+          <dd><code><a class="xref" href="APIPlugin.html">APIPlugin</a></code></dd>
+      </dl>
+      <dl>
+          <dt>Assembly</dt>
+          <dd><code>InscryptionAPI.dll</code></dd>
+      </dl>
+  </div>
+
+
+
+  <div class="inheritance">
+    <h2>Inheritance</h2>
+    <p>The following is the full inheritance tree for this type: </p>
+
+    <div class="inheritance-tree">
+      <div class="inheritance-level" style="--inheritance-level: 0">
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a>
+      </div>
+
+      <div class="inheritance-level" style="--inheritance-level: 1">
+        <span class="xref">CustomCard</span>
+      </div>
+
+    </div>
+  </div>
+
+
+
+
+  <h2 id="APIPlugin_CustomCard_syntax">
+    Syntax
+  </h2>
+  <p>The following codeblock is the declaration syntax of this type found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">[Obsolete(&quot;Use CardManager instead&quot;, true)]
+public class CustomCard</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+  <details class="typelist inheritedMembers">
+    <summary>
+      <h2 class="inheritedMembers">Inherited Members (Click me to Expand)</h2>
+    </summary>
+    <p>The following are inherited members derived from this type's inheritence: </p>
+    <div class="typelist-content">
+
+      <div>
+        <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+      </div>
+      <div>
+        <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+      </div>
+      <div>
+        <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+      </div>
+      <div>
+        <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+      </div>
+      <div>
+        <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+      </div>
+      <div>
+        <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+      </div>
+      <div>
+        <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+      </div>
+
+    </div>
+  </details>
+
+  <details class="typelist extensionMethods">
+    <summary>
+      <h2 class="extensionMethods">Extension Methods (Click me to Expand)</h2>
+    </summary>
+    <p>The following are methods which can be used as extensions to this type:</p>
+    <div class="typelist-content">
+
+      <div class="extension-method">
+        <div class="extension-method-header">
+            <a class="xref" href="InscryptionAPI.Helpers.Extensions.ListExtensions.html#InscryptionAPI_Helpers_Extensions_ListExtensions_Repeat__1___0_System_Int32_">ListExtensions.Repeat&lt;T&gt;(T, int)</a>
+        </div>
+
+          
+
+        <div class="codewrapper">
+          <pre><code class="lang-csharp hljs"><a class="xref" href="InscryptionAPI.Helpers.Extensions.ListExtensions.html#InscryptionAPI_Helpers_Extensions_ListExtensions_Repeat__1___0_System_Int32_">Repeat</a>&lt;<a class="xref" href="APIPlugin.CustomCard.html">CustomCard</a>&gt;(<a class="xref" href="APIPlugin.CustomCard.html">CustomCard</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>)</code></pre>
+        </div>
+      </div>
+
+    </div>
+  </details>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="APIPlugin_CustomCard__ctor_" data-uid="APIPlugin.CustomCard.#ctor*" data-overload></a>
+
+  <h3 id="APIPlugin_CustomCard__ctor_System_String_System_Collections_Generic_List_APIPlugin_AbilityIdentifier__System_Collections_Generic_List_APIPlugin_SpecialAbilityIdentifier__APIPlugin_EvolveIdentifier_APIPlugin_IceCubeIdentifier_APIPlugin_TailIdentifier_" data-uid="APIPlugin.CustomCard.#ctor(System.String,System.Collections.Generic.List{APIPlugin.AbilityIdentifier},System.Collections.Generic.List{APIPlugin.SpecialAbilityIdentifier},APIPlugin.EvolveIdentifier,APIPlugin.IceCubeIdentifier,APIPlugin.TailIdentifier)">
+  CustomCard(string, List&lt;AbilityIdentifier&gt;, List&lt;SpecialAbilityIdentifier&gt;, EvolveIdentifier, IceCubeIdentifier, TailIdentifier)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Compatibility/CustomCard.cs/#L59"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+
+
+  <h4 id="APIPlugin_CustomCard__ctor_System_String_System_Collections_Generic_List_APIPlugin_AbilityIdentifier__System_Collections_Generic_List_APIPlugin_SpecialAbilityIdentifier__APIPlugin_EvolveIdentifier_APIPlugin_IceCubeIdentifier_APIPlugin_TailIdentifier__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public CustomCard(string name, List&lt;AbilityIdentifier&gt; abilityIdParam = null, List&lt;SpecialAbilityIdentifier&gt; specialAbilityIdParam = null, EvolveIdentifier evolveId = null, IceCubeIdentifier iceCubeId = null, TailIdentifier tailId = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>
+          </div>
+          <div class="parametername">
+          name
+          </div>
+        </td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="APIPlugin.AbilityIdentifier.html">AbilityIdentifier</a>&gt;
+          </div>
+          <div class="parametername">
+          abilityIdParam
+          </div>
+        </td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="APIPlugin.SpecialAbilityIdentifier.html">SpecialAbilityIdentifier</a>&gt;
+          </div>
+          <div class="parametername">
+          specialAbilityIdParam
+          </div>
+        </td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="APIPlugin.EvolveIdentifier.html">EvolveIdentifier</a>
+          </div>
+          <div class="parametername">
+          evolveId
+          </div>
+        </td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="APIPlugin.IceCubeIdentifier.html">IceCubeIdentifier</a>
+          </div>
+          <div class="parametername">
+          iceCubeId
+          </div>
+        </td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="APIPlugin.TailIdentifier.html">TailIdentifier</a>
+          </div>
+          <div class="parametername">
+          tailId
+          </div>
+        </td>
+        <td></td>
+      </tr>
+
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="fields">Fields
+</h2>
+
+
+
+  <h3 id="APIPlugin_CustomCard_abilities" data-uid="APIPlugin.CustomCard.abilities">
+  abilities
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Compatibility/CustomCard.cs/#L37"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+
+
+  <h4 id="APIPlugin_CustomCard_abilities_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public List&lt;Ability&gt; abilities</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h3 id="APIPlugin_CustomCard_abilityIds" data-uid="APIPlugin.CustomCard.abilityIds">
+  abilityIds
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Compatibility/CustomCard.cs/#L13"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+
+
+  <h4 id="APIPlugin_CustomCard_abilityIds_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static Dictionary&lt;int, List&lt;AbilityIdentifier&gt;&gt; abilityIds</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h3 id="APIPlugin_CustomCard_altTex" data-uid="APIPlugin.CustomCard.altTex">
+  altTex
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Compatibility/CustomCard.cs/#L46"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+
+
+  <h4 id="APIPlugin_CustomCard_altTex_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public Texture2D altTex</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h3 id="APIPlugin_CustomCard_animatedPortrait" data-uid="APIPlugin.CustomCard.animatedPortrait">
+  animatedPortrait
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Compatibility/CustomCard.cs/#L50"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+
+
+  <h4 id="APIPlugin_CustomCard_animatedPortrait_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public GameObject animatedPortrait</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h3 id="APIPlugin_CustomCard_appearanceBehaviour" data-uid="APIPlugin.CustomCard.appearanceBehaviour">
+  appearanceBehaviour
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Compatibility/CustomCard.cs/#L44"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+
+
+  <h4 id="APIPlugin_CustomCard_appearanceBehaviour_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public List&lt;CardAppearanceBehaviour.Appearance&gt; appearanceBehaviour</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h3 id="APIPlugin_CustomCard_baseAttack" data-uid="APIPlugin.CustomCard.baseAttack">
+  baseAttack
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Compatibility/CustomCard.cs/#L25"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+
+
+  <h4 id="APIPlugin_CustomCard_baseAttack_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public int? baseAttack</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h3 id="APIPlugin_CustomCard_baseHealth" data-uid="APIPlugin.CustomCard.baseHealth">
+  baseHealth
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Compatibility/CustomCard.cs/#L26"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+
+
+  <h4 id="APIPlugin_CustomCard_baseHealth_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public int? baseHealth</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h3 id="APIPlugin_CustomCard_bonesCost" data-uid="APIPlugin.CustomCard.bonesCost">
+  bonesCost
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Compatibility/CustomCard.cs/#L30"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+
+
+  <h4 id="APIPlugin_CustomCard_bonesCost_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public int? bonesCost</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h3 id="APIPlugin_CustomCard_cardComplexity" data-uid="APIPlugin.CustomCard.cardComplexity">
+  cardComplexity
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Compatibility/CustomCard.cs/#L22"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+
+
+  <h4 id="APIPlugin_CustomCard_cardComplexity_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public CardComplexity? cardComplexity</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h3 id="APIPlugin_CustomCard_cards" data-uid="APIPlugin.CustomCard.cards">
+  cards
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Compatibility/CustomCard.cs/#L11"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+
+
+  <h4 id="APIPlugin_CustomCard_cards_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static List&lt;CustomCard&gt; cards</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h3 id="APIPlugin_CustomCard_cost" data-uid="APIPlugin.CustomCard.cost">
+  cost
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Compatibility/CustomCard.cs/#L29"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+
+
+  <h4 id="APIPlugin_CustomCard_cost_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public int? cost</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h3 id="APIPlugin_CustomCard_decals" data-uid="APIPlugin.CustomCard.decals">
+  decals
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Compatibility/CustomCard.cs/#L51"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+
+
+  <h4 id="APIPlugin_CustomCard_decals_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public List&lt;Texture&gt; decals</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h3 id="APIPlugin_CustomCard_defaultEvolutionName" data-uid="APIPlugin.CustomCard.defaultEvolutionName">
+  defaultEvolutionName
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Compatibility/CustomCard.cs/#L39"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+
+
+  <h4 id="APIPlugin_CustomCard_defaultEvolutionName_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public string defaultEvolutionName</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h3 id="APIPlugin_CustomCard_description" data-uid="APIPlugin.CustomCard.description">
+  description
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Compatibility/CustomCard.cs/#L27"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+
+
+  <h4 id="APIPlugin_CustomCard_description_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public string description</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h3 id="APIPlugin_CustomCard_displayedName" data-uid="APIPlugin.CustomCard.displayedName">
+  displayedName
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Compatibility/CustomCard.cs/#L24"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+
+
+  <h4 id="APIPlugin_CustomCard_displayedName_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public string displayedName</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h3 id="APIPlugin_CustomCard_emissionTex" data-uid="APIPlugin.CustomCard.emissionTex">
+  emissionTex
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Compatibility/CustomCard.cs/#L49"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+
+
+  <h4 id="APIPlugin_CustomCard_emissionTex_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public Texture2D emissionTex</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h3 id="APIPlugin_CustomCard_emissions" data-uid="APIPlugin.CustomCard.emissions">
+  emissions
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Compatibility/CustomCard.cs/#L18"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+
+
+  <h4 id="APIPlugin_CustomCard_emissions_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static Dictionary&lt;string, Sprite&gt; emissions</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h3 id="APIPlugin_CustomCard_energyCost" data-uid="APIPlugin.CustomCard.energyCost">
+  energyCost
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Compatibility/CustomCard.cs/#L31"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+
+
+  <h4 id="APIPlugin_CustomCard_energyCost_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public int? energyCost</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h3 id="APIPlugin_CustomCard_evolveIds" data-uid="APIPlugin.CustomCard.evolveIds">
+  evolveIds
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Compatibility/CustomCard.cs/#L15"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+
+
+  <h4 id="APIPlugin_CustomCard_evolveIds_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static Dictionary&lt;int, EvolveIdentifier&gt; evolveIds</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h3 id="APIPlugin_CustomCard_evolveParams" data-uid="APIPlugin.CustomCard.evolveParams">
+  evolveParams
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Compatibility/CustomCard.cs/#L38"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+
+
+  <h4 id="APIPlugin_CustomCard_evolveParams_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public EvolveParams evolveParams</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h3 id="APIPlugin_CustomCard_flipPortraitForStrafe" data-uid="APIPlugin.CustomCard.flipPortraitForStrafe">
+  flipPortraitForStrafe
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Compatibility/CustomCard.cs/#L42"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+
+
+  <h4 id="APIPlugin_CustomCard_flipPortraitForStrafe_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public bool? flipPortraitForStrafe</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h3 id="APIPlugin_CustomCard_gemsCost" data-uid="APIPlugin.CustomCard.gemsCost">
+  gemsCost
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Compatibility/CustomCard.cs/#L32"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+
+
+  <h4 id="APIPlugin_CustomCard_gemsCost_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public List&lt;GemType&gt; gemsCost</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h3 id="APIPlugin_CustomCard_hideAttackAndHealth" data-uid="APIPlugin.CustomCard.hideAttackAndHealth">
+  hideAttackAndHealth
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Compatibility/CustomCard.cs/#L28"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+
+
+  <h4 id="APIPlugin_CustomCard_hideAttackAndHealth_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public bool? hideAttackAndHealth</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h3 id="APIPlugin_CustomCard_iceCubeIds" data-uid="APIPlugin.CustomCard.iceCubeIds">
+  iceCubeIds
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Compatibility/CustomCard.cs/#L16"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+
+
+  <h4 id="APIPlugin_CustomCard_iceCubeIds_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static Dictionary&lt;int, IceCubeIdentifier&gt; iceCubeIds</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h3 id="APIPlugin_CustomCard_iceCubeParams" data-uid="APIPlugin.CustomCard.iceCubeParams">
+  iceCubeParams
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Compatibility/CustomCard.cs/#L41"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+
+
+  <h4 id="APIPlugin_CustomCard_iceCubeParams_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public IceCubeParams iceCubeParams</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h3 id="APIPlugin_CustomCard_metaCategories" data-uid="APIPlugin.CustomCard.metaCategories">
+  metaCategories
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Compatibility/CustomCard.cs/#L21"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+
+
+  <h4 id="APIPlugin_CustomCard_metaCategories_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public List&lt;CardMetaCategory&gt; metaCategories</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h3 id="APIPlugin_CustomCard_name" data-uid="APIPlugin.CustomCard.name">
+  name
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Compatibility/CustomCard.cs/#L20"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+
+
+  <h4 id="APIPlugin_CustomCard_name_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public string name</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h3 id="APIPlugin_CustomCard_onePerDeck" data-uid="APIPlugin.CustomCard.onePerDeck">
+  onePerDeck
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Compatibility/CustomCard.cs/#L43"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+
+
+  <h4 id="APIPlugin_CustomCard_onePerDeck_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public bool? onePerDeck</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h3 id="APIPlugin_CustomCard_pixelTex" data-uid="APIPlugin.CustomCard.pixelTex">
+  pixelTex
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Compatibility/CustomCard.cs/#L48"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+
+
+  <h4 id="APIPlugin_CustomCard_pixelTex_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public Texture2D pixelTex</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h3 id="APIPlugin_CustomCard_specialAbilities" data-uid="APIPlugin.CustomCard.specialAbilities">
+  specialAbilities
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Compatibility/CustomCard.cs/#L36"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+
+
+  <h4 id="APIPlugin_CustomCard_specialAbilities_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public List&lt;SpecialTriggeredAbility&gt; specialAbilities</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h3 id="APIPlugin_CustomCard_specialAbilityIds" data-uid="APIPlugin.CustomCard.specialAbilityIds">
+  specialAbilityIds
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Compatibility/CustomCard.cs/#L14"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+
+
+  <h4 id="APIPlugin_CustomCard_specialAbilityIds_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static Dictionary&lt;int, List&lt;SpecialAbilityIdentifier&gt;&gt; specialAbilityIds</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h3 id="APIPlugin_CustomCard_specialStatIcon" data-uid="APIPlugin.CustomCard.specialStatIcon">
+  specialStatIcon
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Compatibility/CustomCard.cs/#L33"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+
+
+  <h4 id="APIPlugin_CustomCard_specialStatIcon_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public SpecialStatIcon? specialStatIcon</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h3 id="APIPlugin_CustomCard_tailIds" data-uid="APIPlugin.CustomCard.tailIds">
+  tailIds
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Compatibility/CustomCard.cs/#L17"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+
+
+  <h4 id="APIPlugin_CustomCard_tailIds_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static Dictionary&lt;int, TailIdentifier&gt; tailIds</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h3 id="APIPlugin_CustomCard_tailParams" data-uid="APIPlugin.CustomCard.tailParams">
+  tailParams
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Compatibility/CustomCard.cs/#L40"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+
+
+  <h4 id="APIPlugin_CustomCard_tailParams_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public TailParams tailParams</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h3 id="APIPlugin_CustomCard_temple" data-uid="APIPlugin.CustomCard.temple">
+  temple
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Compatibility/CustomCard.cs/#L23"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+
+
+  <h4 id="APIPlugin_CustomCard_temple_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public CardTemple? temple</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h3 id="APIPlugin_CustomCard_tex" data-uid="APIPlugin.CustomCard.tex">
+  tex
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Compatibility/CustomCard.cs/#L45"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+
+
+  <h4 id="APIPlugin_CustomCard_tex_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public Texture2D tex</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h3 id="APIPlugin_CustomCard_titleGraphic" data-uid="APIPlugin.CustomCard.titleGraphic">
+  titleGraphic
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Compatibility/CustomCard.cs/#L47"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+
+
+  <h4 id="APIPlugin_CustomCard_titleGraphic_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public Texture titleGraphic</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h3 id="APIPlugin_CustomCard_traits" data-uid="APIPlugin.CustomCard.traits">
+  traits
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Compatibility/CustomCard.cs/#L35"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+
+
+  <h4 id="APIPlugin_CustomCard_traits_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public List&lt;Trait&gt; traits</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h3 id="APIPlugin_CustomCard_tribes" data-uid="APIPlugin.CustomCard.tribes">
+  tribes
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Compatibility/CustomCard.cs/#L34"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+
+
+  <h4 id="APIPlugin_CustomCard_tribes_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public List&lt;Tribe&gt; tribes</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="APIPlugin_CustomCard_AdjustCard_" data-uid="APIPlugin.CustomCard.AdjustCard*" data-overload></a>
+
+  <h3 id="APIPlugin_CustomCard_AdjustCard_DiskCardGame_CardInfo_System_Collections_Generic_List_DiskCardGame_CardInfo__" data-uid="APIPlugin.CustomCard.AdjustCard(DiskCardGame.CardInfo,System.Collections.Generic.List{DiskCardGame.CardInfo})">
+  AdjustCard(CardInfo, List&lt;CardInfo&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Compatibility/CustomCard.cs/#L85"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+
+
+  <h4 id="APIPlugin_CustomCard_AdjustCard_DiskCardGame_CardInfo_System_Collections_Generic_List_DiskCardGame_CardInfo___syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public CardInfo AdjustCard(CardInfo card, List&lt;CardInfo&gt; cardsToSearch)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">CardInfo</span>
+          </div>
+          <div class="parametername">
+          card
+          </div>
+        </td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<span class="xref">CardInfo</span>&gt;
+          </div>
+          <div class="parametername">
+          cardsToSearch
+          </div>
+        </td>
+        <td></td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><span class="xref">CardInfo</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+        </div>
+
+        <div class="affix">
+            <nav id="affix"></nav>
+        </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+        <div class="container-xxl">
+            <div class="flex-fill">
+                
+                <span>
+                    Made with <a href="https://dotnet.github.io/docfx">docfx</a>
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const fontSettings = [
+            {
+                type: 'document',
+                selector: document.getElementById('document-font-selector'),
+                input: document.getElementById('document-font-custom')
+            },
+            {
+                type: 'code',
+                selector: document.getElementById('code-font-selector'),
+                input: document.getElementById('code-font-custom')
+            }
+        ];
+
+        const fontRoot = document.documentElement;
+
+        function applyFont(type, font) {
+            const storageKey = `docfx-${type}-font`;
+
+            localStorage.setItem(storageKey, font);
+            fontRoot.setAttribute(`data-${type}-font`, font);
+
+            if (font !== 'custom') {
+                fontRoot.style.removeProperty(`--${type}-font`);
+                return;
+            }
+
+            const setting = fontSettings.find(setting => setting.type === type);
+            const customFont = setting?.input.value.trim() || '';
+
+            if (customFont && CSS.supports('font-family', JSON.stringify(customFont))) {
+                fontRoot.style.setProperty(
+                    `--${type}-font`,
+                    `${JSON.stringify(customFont)}, system-ui, sans-serif`
+                );
+
+                localStorage.setItem(`docfx-${type}-font-custom`, customFont);
+            } else {
+                fontRoot.style.setProperty(`--${type}-font`, 'system-ui, sans-serif');
+            }
+        }
+
+        fontSettings.forEach(setting => {
+            const { type, selector, input } = setting;
+
+            if (!selector || !input) return;
+
+            const storageKey = `docfx-${type}-font`;
+            const customStorageKey = `docfx-${type}-font-custom`;
+
+            const currentFont = localStorage.getItem(storageKey) || 'dpcomic';
+            const customFont = localStorage.getItem(customStorageKey) || '';
+
+            selector.value = currentFont;
+            input.value = customFont;
+
+            input.hidden = currentFont !== 'custom';
+
+            selector.addEventListener('change', () => {
+                const font = selector.value;
+
+                input.hidden = font !== 'custom';
+
+                applyFont(type, font);
+
+                if (font === 'custom') {
+                    input.focus();
+                }
+            });
+
+            input.addEventListener('input', () => {
+                const customFont = input.value.trim();
+
+                localStorage.setItem(customStorageKey, customFont);
+
+                if (selector.value === 'custom') {
+                    applyFont(type, 'custom');
+                }
+            });
+        });
+    </script>
+
+    <script>
+        (() => {
+            const fontSizeAndHeightRoot = document.documentElement;
+
+            const sizeSettings = [
+                {
+                    id: 'document-font-size',
+                    output: 'document-font-size-value',
+                    storage: 'docfx-document-font-size',
+                    property: '--document-font-size',
+                    unit: 'px',
+                    defaultValue: 20,
+                    min: 12,
+                    max: 32
+                },
+                {
+                    id: 'document-line-height',
+                    output: 'document-line-height-value',
+                    storage: 'docfx-document-line-height',
+                    property: '--document-line-height',
+                    unit: '',
+                    defaultValue: 1.2,
+                    min: 1,
+                    max: 2.5
+                },
+                {
+                    id: 'document-letter-spacing',
+                    output: 'document-letter-spacing-value',
+                    storage: 'docfx-document-letter-spacing',
+                    property: '--document-letter-spacing',
+                    unit: 'px',
+                    defaultValue: 1,
+                    min: -5,
+                    max: 10
+                },
+                {
+                    id: 'document-word-spacing',
+                    output: 'document-word-spacing-value',
+                    storage: 'docfx-document-word-spacing',
+                    property: '--document-word-spacing',
+                    unit: 'px',
+                    defaultValue: 0.9,
+                    min: -5,
+                    max: 20
+                },
+                {
+                    id: 'code-font-size',
+                    output: 'code-font-size-value',
+                    storage: 'docfx-code-font-size',
+                    property: '--code-font-size',
+                    unit: 'px',
+                    defaultValue: 18,
+                    min: 10,
+                    max: 28
+                },
+                {
+                    id: 'code-line-height',
+                    output: 'code-line-height-value',
+                    storage: 'docfx-code-line-height',
+                    property: '--code-line-height',
+                    unit: '',
+                    defaultValue: 1.2,
+                    min: 1,
+                    max: 2.5
+                },
+                {
+                    id: 'code-letter-spacing',
+                    output: 'code-letter-spacing-value',
+                    storage: 'docfx-code-letter-spacing',
+                    property: '--code-letter-spacing',
+                    unit: 'px',
+                    defaultValue: 1,
+                    min: -5,
+                    max: 10
+                },
+                {
+                    id: 'code-word-spacing',
+                    output: 'code-word-spacing-value',
+                    storage: 'docfx-code-word-spacing',
+                    property: '--code-word-spacing',
+                    unit: 'px',
+                    defaultValue: 0.9,
+                    min: -5,
+                    max: 20
+                },
+                {
+                    id: 'heading-line-height',
+                    output: 'heading-line-height-value',
+                    storage: 'docfx-heading-line-height',
+                    property: '--heading-line-height',
+                    unit: '',
+                    defaultValue: 1.0,
+                    min: 1,
+                    max: 2
+                },
+                {
+                    id: 'heading-letter-spacing',
+                    output: 'heading-letter-spacing-value',
+                    storage: 'docfx-heading-letter-spacing',
+                    property: '--heading-letter-spacing',
+                    unit: 'px',
+                    defaultValue: 1,
+                    min: -5,
+                    max: 10
+                },
+                {
+                    id: 'heading-word-spacing',
+                    output: 'heading-word-spacing-value',
+                    storage: 'docfx-heading-word-spacing',
+                    property: '--heading-word-spacing',
+                    unit: 'px',
+                    defaultValue: 0.9,
+                    min: -5,
+                    max: 20
+                }
+            ];
+
+            sizeSettings.forEach(setting => {
+                const input = document.getElementById(setting.id);
+                const output = document.getElementById(setting.output);
+
+                if (!input || !output) return;
+
+                const savedValue = localStorage.getItem(setting.storage);
+                const parsedValue = savedValue === null
+                    ? setting.defaultValue
+                    : Number(savedValue);
+
+                const value = Number.isFinite(parsedValue)
+                    ? Math.min(setting.max, Math.max(setting.min, parsedValue))
+                    : setting.defaultValue;
+
+                function applyValue(value) {
+                    const formattedValue = setting.unit
+                        ? `${value}${setting.unit}`
+                        : Number(value).toFixed(1);
+
+                    input.value = value;
+                    output.textContent = formattedValue;
+
+                    fontSizeAndHeightRoot.style.setProperty(
+                        setting.property,
+                        setting.unit ? formattedValue : value
+                    );
+
+                    localStorage.setItem(setting.storage, value);
+                }
+
+                applyValue(value);
+
+                input.addEventListener('input', () => {
+                    applyValue(Number(input.value));
+                });
+            });
+        })();
+    </script>
+
+    <script>
+        (() => {
+            const navbar = document.getElementById('navbar');
+
+            if (!navbar) return;
+
+            function moveFontSettings() {
+                const fontSettings = navbar.querySelector('.font-settings-menu');
+                const themeSwitcher = navbar.querySelector('form.icons');
+
+                if (!fontSettings || !themeSwitcher) return false;
+
+                if (fontSettings.parentElement !== themeSwitcher) {
+                    themeSwitcher.appendChild(fontSettings);
+                }
+
+                return true;
+            }
+
+            if (moveFontSettings()) return;
+
+            const observer = new MutationObserver(() => {
+                if (moveFontSettings()) {
+                    observer.disconnect();
+                }
+            });
+
+            observer.observe(navbar, {
+                childList: true,
+                subtree: true
+            });
+        })();
+    </script>
+
+    <script>
+        (() => {
+            const navPanel = document.getElementById('navpanel');
+            const toggleButton = document.querySelector('[data-bs-target="#navpanel"]');
+            const toggleLabel = toggleButton?.querySelector('.navbar-toggle-label');
+
+            if (!navPanel || !toggleButton || !toggleLabel) return;
+
+            navPanel.addEventListener('shown.bs.collapse', () => {
+                toggleLabel.textContent = 'Hide Expanded Navbar';
+                toggleButton.setAttribute('aria-label', 'Hide expanded navbar');
+            });
+
+            navPanel.addEventListener('hidden.bs.collapse', () => {
+                toggleLabel.textContent = 'Show Expanded Navbar';
+                toggleButton.setAttribute('aria-label', 'Show expanded navbar');
+            });
+        })();
+    </script>
+
+    <script>
+        (() => {
+            const resetButton = document.getElementById('reset-settings');
+    
+            if (!resetButton) return;
+    
+            resetButton.addEventListener('click', () => {
+                const keys = [
+                    'docfx-document-font',
+                    'docfx-document-font-custom',
+                    'docfx-code-font',
+                    'docfx-code-font-custom',
+                    'docfx-document-font-size',
+                    'docfx-code-font-size',
+                    'docfx-document-line-height',
+                    'docfx-code-line-height',
+                    'docfx-document-letter-spacing',
+                    'docfx-document-word-spacing',
+                    'docfx-code-letter-spacing',
+                    'docfx-code-word-spacing',
+                    'docfx-heading-line-height',
+                    'docfx-heading-letter-spacing',
+                    'docfx-heading-word-spacing'
+                ];
+    
+                keys.forEach(key => localStorage.removeItem(key));
+    
+                window.location.reload();
+            });
+        })();
+    </script>
+</body>
+</html>

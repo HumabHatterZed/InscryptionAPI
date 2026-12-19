@@ -1,0 +1,3768 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+
+
+    <title>Class CustomTriggerFinder | InscryptionAPI </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="title" content="Class CustomTriggerFinder | InscryptionAPI ">
+
+
+    <meta name="description" content="Finds custom trigger recievers that exists on the board/in the hand Always excludes facedowns by default, use  to alter this default">
+
+    <!-- Open Graph / Discord Embeds -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="InscryptionAPI">
+    <meta property="og:title" content="Class CustomTriggerFinder">
+
+
+        <meta property="og:description" content="Finds custom trigger recievers that exists on the board/in the hand Always excludes facedowns by default, use  to alter this default">
+
+    <meta property="og:image" content="https://HumabHatterZed.github.io/InscryptionAPI/DiscordIcon.png">
+
+    <!-- Twitter / Large Preview -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Class CustomTriggerFinder">
+
+
+        <meta name="twitter:description" content="Finds custom trigger recievers that exists on the board/in the hand Always excludes facedowns by default, use  to alter this default">
+
+    <meta name="twitter:image" content="https://HumabHatterZed.github.io/InscryptionAPI/DiscordIcon.png">
+
+    <link rel="icon" href="../images/favicon.ico">
+    <link rel="stylesheet" href="../public/docfx.min.css">
+    <link rel="stylesheet" href="../public/main.css">
+
+    <meta name="docfx:navrel" content="../toc.html">
+    <meta name="docfx:tocrel" content="toc.html">
+
+
+    <meta name="docfx:rel" content="../">
+
+
+
+    <meta name="docfx:docurl" content="https://github.com/InscryptionModding/InscryptionAPI/new/main/docs/apiSpec/new?filename=InscryptionAPI_Triggers_CustomTriggerFinder.md&amp;value=---%0Auid%3A%20InscryptionAPI.Triggers.CustomTriggerFinder%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+
+    <meta name="loc:inThisArticle" content="In this article">
+    <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+    <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+    <meta name="loc:tocFilter" content="Filter by title">
+    <meta name="loc:nextArticle" content="Next">
+    <meta name="loc:prevArticle" content="Previous">
+    <meta name="loc:themeLight" content="Light">
+    <meta name="loc:themeDark" content="Dark">
+    <meta name="loc:themeAuto" content="Auto">
+    <meta name="loc:changeTheme" content="Change theme">
+    <meta name="loc:copy" content="Copy">
+    <meta name="loc:downloadPdf" content="Download PDF">
+
+    <script type="module" src="./../public/docfx.min.js"></script>
+
+    <script>
+        const theme = localStorage.getItem('theme') || 'auto';
+
+        document.documentElement.setAttribute(
+            'data-bs-theme',
+            theme === 'auto'
+                ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+                : theme
+        );
+    </script>
+
+    <script>
+        const root = document.documentElement;
+
+        const availableFonts = [
+            'dpcomic',
+            '04b',
+            'crumbled-pixels',
+            'daggersquare',
+            'daggersquare-oblique',
+            'garbageschrift',
+            'heavyweight',
+            'mail-ray-stuff',
+            'marksman',
+            'pony-island',
+            'portmanteau',
+            'comic-sans',
+            'sans-serif',
+            'monospace',
+            'system',
+            'custom'
+        ];
+
+        const documentFont = localStorage.getItem('docfx-document-font') || 'dpcomic';
+        const codeFont = localStorage.getItem('docfx-code-font') || 'dpcomic';
+
+        root.setAttribute(
+            'data-document-font',
+            availableFonts.includes(documentFont) ? documentFont : 'dpcomic'
+        );
+
+        root.setAttribute(
+            'data-code-font',
+            availableFonts.includes(codeFont) ? codeFont : 'dpcomic'
+        );
+
+        function restoreCustomFont(type) {
+            const font = localStorage.getItem(`docfx-${type}-font-custom`);
+
+            if (font && font.trim()) {
+                root.style.setProperty(
+                    `--${type}-font`,
+                    `${JSON.stringify(font.trim())}, system-ui, sans-serif`
+                );
+            }
+        }
+
+        if (documentFont === 'custom') {
+            restoreCustomFont('document');
+        }
+
+        if (codeFont === 'custom') {
+            restoreCustomFont('code');
+        }
+    </script>
+
+</head>
+
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+        <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+            <div class="container-xxl flex-nowrap">
+                <a class="navbar-brand" href="../index.html">
+                    <img id="logo" class="svg" src="../images/logo.svg" alt="Inscryption Modding Wiki">
+                    Inscryption Modding Wiki
+                </a>
+
+                <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="true" aria-label="Hide expanded navbar">
+                    <span class="navbar-toggle-label">Hide Expanded Navbar</span>
+                </button>
+
+                <div class="collapse navbar-collapse show" id="navpanel">
+                    <div id="navbar">
+                        <form class="search" role="search" id="search">
+                            <i class="bi bi-search"></i>
+                            <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+                        </form>
+
+                        <div class="navbar-settings">
+                            <div class="dropdown font-settings-menu">
+                                <button class="btn btn-outline-secondary border-0" type="button" id="font-settings-toggle" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Font settings" title="Font settings">
+                                    <i class="bi bi-gear"></i>
+                                </button>
+
+                                <div class="dropdown-menu dropdown-menu-end p-3 font-settings-panel" aria-labelledby="font-settings-toggle">
+                                    <button type="button" id="reset-settings" class="btn btn-outline-danger w-100">
+                                        <i class="bi bi-arrow-counterclockwise"></i>
+                                        Reset Settings
+                                    </button>
+
+                                    <hr>
+
+                                    <h6 class="dropdown-header">Font Settings</h6>
+
+                                    <div class="mb-3">
+                                        <label for="document-font-selector" class="form-label">
+                                            Document Font
+                                        </label>
+
+                                        <select id="document-font-selector" class="form-select">
+                                            <option value="dpcomic">DPComic</option>
+                                            <option value="04b">04b</option>
+                                            <option value="crumbled-pixels">Crumbled Pixels</option>
+                                            <option value="daggersquare">Daggersquare</option>
+                                            <option value="daggersquare-oblique">Daggersquare Oblique</option>
+                                            <option value="garbageschrift">Garbageschrift</option>
+                                            <option value="heavyweight">Heavyweight</option>
+                                            <option value="mail-ray-stuff">Mail Ray Stuff</option>
+                                            <option value="marksman">Marksman</option>
+                                            <option value="pony-island">Pony Island</option>
+                                            <option value="portmanteau">Portmanteau</option>
+                                            <option value="comic-sans">Comic Sans (Dyslexia)</option>
+                                            <option value="sans-serif">Sans Serif</option>
+                                            <option value="monospace">Monospace</option>
+                                            <option value="system">System</option>
+                                            <option value="custom">Custom...</option>
+                                        </select>
+
+                                        <input id="document-font-custom" class="form-control mt-2" type="text" placeholder="Installed font name" autocomplete="off" hidden>
+                                    </div>
+
+                                    <div>
+                                        <label for="code-font-selector" class="form-label">
+                                            Code Font
+                                        </label>
+
+                                        <select id="code-font-selector" class="form-select">
+                                            <option value="dpcomic">DPComic</option>
+                                            <option value="04b">04b</option>
+                                            <option value="crumbled-pixels">Crumbled Pixels</option>
+                                            <option value="daggersquare">Daggersquare</option>
+                                            <option value="daggersquare-oblique">Daggersquare Oblique</option>
+                                            <option value="garbageschrift">Garbageschrift</option>
+                                            <option value="heavyweight">Heavyweight</option>
+                                            <option value="mail-ray-stuff">Mail Ray Stuff</option>
+                                            <option value="marksman">Marksman</option>
+                                            <option value="pony-island">Pony Island</option>
+                                            <option value="portmanteau">Portmanteau</option>
+                                            <option value="comic-sans">Comic Sans (Dyslexia)</option>
+                                            <option value="sans-serif">Sans Serif</option>
+                                            <option value="monospace">Monospace</option>
+                                            <option value="system">System</option>
+                                            <option value="custom">Custom...</option>
+                                        </select>
+
+                                        <input id="code-font-custom" class="form-control mt-2" type="text" placeholder="Installed font name" autocomplete="off" hidden>
+                                    </div>
+
+                                    <hr>
+
+                                    <h6 class="dropdown-header">Reading Layout</h6>
+
+                                    <div class="mb-3">
+                                        <label for="document-font-size" class="form-label">
+                                            Document Font Size
+                                            <output id="document-font-size-value">20px</output>
+                                        </label>
+
+                                        <input id="document-font-size" class="form-range" type="range" min="12" max="32" step="1" value="20">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="document-line-height" class="form-label">
+                                            Document Line Height
+                                            <output id="document-line-height-value">1.5</output>
+                                        </label>
+
+                                        <input id="document-line-height" class="form-range" type="range" min="1" max="2.5" step="0.1" value="1.5">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="document-letter-spacing" class="form-label">
+                                            Document Letter Spacing
+                                            <output id="document-letter-spacing-value">0px</output>
+                                        </label>
+                                        <input type="range" id="document-letter-spacing" class="form-range" min="-5" max="10" step="0.1" value="0">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="document-word-spacing" class="form-label">
+                                            Document Word Spacing
+                                            <output id="document-word-spacing-value">0px</output>
+                                        </label>
+                                        <input type="range" id="document-word-spacing" class="form-range" min="-5" max="20" step="0.1" value="0">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="code-font-size" class="form-label">
+                                            Code Font Size
+                                            <output id="code-font-size-value">18px</output>
+                                        </label>
+
+                                        <input id="code-font-size" class="form-range" type="range" min="10" max="28" step="1" value="18">
+                                    </div>
+
+                                    <div>
+                                        <label for="code-line-height" class="form-label">
+                                            Code Line Height
+                                            <output id="code-line-height-value">1.4</output>
+                                        </label>
+
+                                        <input id="code-line-height" class="form-range" type="range" min="1" max="2.5" step="0.1" value="1.4">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="code-letter-spacing" class="form-label">
+                                            Code Letter Spacing
+                                            <output id="code-letter-spacing-value">0px</output>
+                                        </label>
+                                        <input type="range" id="code-letter-spacing" class="form-range" min="-5" max="10" step="0.1" value="0">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="code-word-spacing" class="form-label">
+                                            Code Word Spacing
+                                            <output id="code-word-spacing-value">0px</output>
+                                        </label>
+                                        <input type="range" id="code-word-spacing" class="form-range" min="-5" max="20" step="0.1" value="0">
+                                    </div>
+
+                                    <hr>
+
+                                    <h6 class="dropdown-header">Heading Layout</h6>
+
+                                    <div class="mb-3">
+                                        <label for="heading-line-height" class="form-label">
+                                            Heading Line Height
+                                            <output id="heading-line-height-value">1.2</output>
+                                        </label>
+
+                                        <input id="heading-line-height" class="form-range" type="range" min="1" max="2" step="0.1" value="1.2">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="heading-letter-spacing" class="form-label">
+                                            Heading Letter Spacing
+                                            <output id="heading-letter-spacing-value">0px</output>
+                                        </label>
+
+                                        <input id="heading-letter-spacing" class="form-range" type="range" min="-5" max="20" step="0.1" value="0">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="heading-word-spacing" class="form-label">
+                                            Heading Word Spacing
+                                            <output id="heading-word-spacing-value">0px</output>
+                                        </label>
+
+                                        <input id="heading-word-spacing" class="form-range" type="range" min="-5" max="20" step="0.1" value="0">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container-xxl">
+        <div class="toc-offcanvas">
+            <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+                </div>
+
+                <div class="offcanvas-body">
+                    <nav class="toc" id="toc"></nav>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="actionbar">
+                <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+                    <i class="bi bi-list"></i>
+                </button>
+
+            </div>
+
+            <article data-uid="InscryptionAPI.Triggers.CustomTriggerFinder">
+
+
+
+
+  <h1 id="InscryptionAPI_Triggers_CustomTriggerFinder" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder" class="text-break">
+Class CustomTriggerFinder  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Triggers/CustomTriggerFinder.cs/#L13"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+      <dl>
+          <dt>Namespace</dt>
+          <dd><code><a class="xref" href="InscryptionAPI.html">InscryptionAPI</a>.<a class="xref" href="InscryptionAPI.Triggers.html">Triggers</a></code></dd>
+      </dl>
+      <dl>
+          <dt>Assembly</dt>
+          <dd><code>InscryptionAPI.dll</code></dd>
+      </dl>
+  </div>
+
+  <div class="markdown summary">
+    <h2>Summary</h2>
+    <p>The following is a brief description of what this type does, and what it is meant for: </p>
+  <p>Finds custom trigger recievers that exists on the board/in the hand
+Always excludes facedowns by default, use <a class="xref" href="InscryptionAPI.Card.IActivateWhenFacedown.html">IActivateWhenFacedown</a> to alter this default</p>
+
+  </div>
+
+
+  <div class="inheritance">
+    <h2>Inheritance</h2>
+    <p>The following is the full inheritance tree for this type: </p>
+
+    <div class="inheritance-tree">
+      <div class="inheritance-level" style="--inheritance-level: 0">
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a>
+      </div>
+
+      <div class="inheritance-level" style="--inheritance-level: 1">
+        <span class="xref">CustomTriggerFinder</span>
+      </div>
+
+    </div>
+  </div>
+
+
+
+
+  <h2 id="InscryptionAPI_Triggers_CustomTriggerFinder_syntax">
+    Syntax
+  </h2>
+  <p>The following codeblock is the declaration syntax of this type found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static class CustomTriggerFinder</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+  <details class="typelist inheritedMembers">
+    <summary>
+      <h2 class="inheritedMembers">Inherited Members (Click me to Expand)</h2>
+    </summary>
+    <p>The following are inherited members derived from this type's inheritence: </p>
+    <div class="typelist-content">
+
+      <div>
+        <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+      </div>
+      <div>
+        <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+      </div>
+      <div>
+        <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+      </div>
+      <div>
+        <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+      </div>
+      <div>
+        <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+      </div>
+      <div>
+        <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+      </div>
+      <div>
+        <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+      </div>
+
+    </div>
+  </details>
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_CallAll_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.CallAll*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Triggers_CustomTriggerFinder_CallAll__1_System_Boolean_System_Func___0_System_Boolean__System_Action___0__" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.CallAll``1(System.Boolean,System.Func{``0,System.Boolean},System.Action{``0})">
+  CallAll&lt;T&gt;(bool, Func&lt;T, bool&gt;, Action&lt;T&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Triggers/CustomTriggerFinder.cs/#L257"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Calls triggers from all cards, both on board and in hand.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Triggers_CustomTriggerFinder_CallAll__1_System_Boolean_System_Func___0_System_Boolean__System_Action___0___syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static List&lt;TriggerReceiver&gt; CallAll&lt;T&gt;(bool triggerFacedown, Func&lt;T, bool&gt; respond, Action&lt;T&gt; call)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>
+          </div>
+          <div class="parametername">
+          triggerFacedown
+          </div>
+        </td>
+        <td><p>True if this should also call cards that are facedown, false otherwise.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;T, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;
+          </div>
+          <div class="parametername">
+          respond
+          </div>
+        </td>
+        <td><p>Check function that needs to return true for a trigger to get triggered.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;T&gt;
+          </div>
+          <div class="parametername">
+          call
+          </div>
+        </td>
+        <td><p>Call function that triggers the event you want to trigger.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<span class="xref">TriggerReceiver</span>&gt;</td>
+        <td><p>The list of all called triggers.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4 class="section">Type Parameters</h4>
+  <p>The following table is a full list of Type Parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-type-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <span class="parametername">T</span>
+        </td>
+        <td><p>The trigger type to search for.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_CallInHand_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.CallInHand*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Triggers_CustomTriggerFinder_CallInHand__1_System_Func___0_System_Boolean__System_Action___0__" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.CallInHand``1(System.Func{``0,System.Boolean},System.Action{``0})">
+  CallInHand&lt;T&gt;(Func&lt;T, bool&gt;, Action&lt;T&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Triggers/CustomTriggerFinder.cs/#L308"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Calls triggers from all cards in hand.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Triggers_CustomTriggerFinder_CallInHand__1_System_Func___0_System_Boolean__System_Action___0___syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static List&lt;TriggerReceiver&gt; CallInHand&lt;T&gt;(Func&lt;T, bool&gt; respond, Action&lt;T&gt; call)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;T, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;
+          </div>
+          <div class="parametername">
+          respond
+          </div>
+        </td>
+        <td><p>Check function that needs to return true for a trigger to get triggered.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;T&gt;
+          </div>
+          <div class="parametername">
+          call
+          </div>
+        </td>
+        <td><p>Call function that triggers the event you want to trigger.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<span class="xref">TriggerReceiver</span>&gt;</td>
+        <td><p>The list of all called triggers.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4 class="section">Type Parameters</h4>
+  <p>The following table is a full list of Type Parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-type-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <span class="parametername">T</span>
+        </td>
+        <td><p>The trigger type to search for.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_CallOnBoard_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.CallOnBoard*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Triggers_CustomTriggerFinder_CallOnBoard__1_System_Boolean_System_Func___0_System_Boolean__System_Action___0__" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.CallOnBoard``1(System.Boolean,System.Func{``0,System.Boolean},System.Action{``0})">
+  CallOnBoard&lt;T&gt;(bool, Func&lt;T, bool&gt;, Action&lt;T&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Triggers/CustomTriggerFinder.cs/#L283"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Calls triggers from all cards on board.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Triggers_CustomTriggerFinder_CallOnBoard__1_System_Boolean_System_Func___0_System_Boolean__System_Action___0___syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static List&lt;TriggerReceiver&gt; CallOnBoard&lt;T&gt;(bool triggerFacedown, Func&lt;T, bool&gt; respond, Action&lt;T&gt; call)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>
+          </div>
+          <div class="parametername">
+          triggerFacedown
+          </div>
+        </td>
+        <td><p>True if this should also call cards that are facedown, false otherwise.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;T, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;
+          </div>
+          <div class="parametername">
+          respond
+          </div>
+        </td>
+        <td><p>Check function that needs to return true for a trigger to get triggered.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;T&gt;
+          </div>
+          <div class="parametername">
+          call
+          </div>
+        </td>
+        <td><p>Call function that triggers the event you want to trigger.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<span class="xref">TriggerReceiver</span>&gt;</td>
+        <td><p>The list of all called triggers.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4 class="section">Type Parameters</h4>
+  <p>The following table is a full list of Type Parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-type-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <span class="parametername">T</span>
+        </td>
+        <td><p>The trigger type to search for.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_Call_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.Call*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Triggers_CustomTriggerFinder_Call__1_DiskCardGame_CardTriggerHandler_System_Func___0_System_Boolean__System_Action___0__" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.Call``1(DiskCardGame.CardTriggerHandler,System.Func{``0,System.Boolean},System.Action{``0})">
+  Call&lt;T&gt;(CardTriggerHandler, Func&lt;T, bool&gt;, Action&lt;T&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Triggers/CustomTriggerFinder.cs/#L344"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Calls all triggers on a card trigger handler.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Triggers_CustomTriggerFinder_Call__1_DiskCardGame_CardTriggerHandler_System_Func___0_System_Boolean__System_Action___0___syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static List&lt;TriggerReceiver&gt; Call&lt;T&gt;(this CardTriggerHandler self, Func&lt;T, bool&gt; respond, Action&lt;T&gt; call)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">CardTriggerHandler</span>
+          </div>
+          <div class="parametername">
+          self
+          </div>
+        </td>
+        <td><p>The card trigger handler to call.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;T, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;
+          </div>
+          <div class="parametername">
+          respond
+          </div>
+        </td>
+        <td><p>Check function that needs to return true for a trigger to get triggered.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;T&gt;
+          </div>
+          <div class="parametername">
+          call
+          </div>
+        </td>
+        <td><p>Call function that triggers the event you want to trigger.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<span class="xref">TriggerReceiver</span>&gt;</td>
+        <td><p>The list of all called triggers.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4 class="section">Type Parameters</h4>
+  <p>The following table is a full list of Type Parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-type-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <span class="parametername">T</span>
+        </td>
+        <td><p>The trigger type to search for.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_Call_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.Call*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Triggers_CustomTriggerFinder_Call__1_DiskCardGame_PlayableCard_System_Func___0_System_Boolean__System_Action___0__" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.Call``1(DiskCardGame.PlayableCard,System.Func{``0,System.Boolean},System.Action{``0})">
+  Call&lt;T&gt;(PlayableCard, Func&lt;T, bool&gt;, Action&lt;T&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Triggers/CustomTriggerFinder.cs/#L331"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Calls all triggers on a card.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Triggers_CustomTriggerFinder_Call__1_DiskCardGame_PlayableCard_System_Func___0_System_Boolean__System_Action___0___syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static List&lt;TriggerReceiver&gt; Call&lt;T&gt;(this PlayableCard self, Func&lt;T, bool&gt; respond, Action&lt;T&gt; call)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">PlayableCard</span>
+          </div>
+          <div class="parametername">
+          self
+          </div>
+        </td>
+        <td><p>The card to call.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;T, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;
+          </div>
+          <div class="parametername">
+          respond
+          </div>
+        </td>
+        <td><p>Check function that needs to return true for a trigger to get triggered.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;T&gt;
+          </div>
+          <div class="parametername">
+          call
+          </div>
+        </td>
+        <td><p>Call function that triggers the event you want to trigger.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<span class="xref">TriggerReceiver</span>&gt;</td>
+        <td><p>The list of all called triggers.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4 class="section">Type Parameters</h4>
+  <p>The following table is a full list of Type Parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-type-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <span class="parametername">T</span>
+        </td>
+        <td><p>The trigger type to search for.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_CollectDataAll_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.CollectDataAll*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Triggers_CustomTriggerFinder_CollectDataAll__2_System_Boolean_System_Func___0_System_Boolean__System_Func___0___1__" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.CollectDataAll``2(System.Boolean,System.Func{``0,System.Boolean},System.Func{``0,``1})">
+  CollectDataAll&lt;T, T2&gt;(bool, Func&lt;T, bool&gt;, Func&lt;T, T2&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Triggers/CustomTriggerFinder.cs/#L151"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Collects data from all cards, both in hand and on board.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Triggers_CustomTriggerFinder_CollectDataAll__2_System_Boolean_System_Func___0_System_Boolean__System_Func___0___1___syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static List&lt;(TriggerReceiver, T2)&gt; CollectDataAll&lt;T, T2&gt;(bool collectFromFacedown, Func&lt;T, bool&gt; respond, Func&lt;T, T2&gt; collect)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>
+          </div>
+          <div class="parametername">
+          collectFromFacedown
+          </div>
+        </td>
+        <td><p>True if this should also collect from cards that are facedown, false otherwise.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;T, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;
+          </div>
+          <div class="parametername">
+          respond
+          </div>
+        </td>
+        <td><p>Check function that needs to return true for a trigger to get triggered.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;T, T2&gt;
+          </div>
+          <div class="parametername">
+          collect
+          </div>
+        </td>
+        <td><p>Collect function that returns the information that will be collected.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;(<span class="xref">TriggerReceiver</span>, T2)&gt;</td>
+        <td><p>The list of all collected information.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4 class="section">Type Parameters</h4>
+  <p>The following table is a full list of Type Parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-type-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <span class="parametername">T</span>
+        </td>
+        <td><p>The trigger type to search for.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <span class="parametername">T2</span>
+        </td>
+        <td><p>The object type to collect.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_CollectDataInHand_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.CollectDataInHand*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Triggers_CustomTriggerFinder_CollectDataInHand__2_System_Func___0_System_Boolean__System_Func___0___1__" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.CollectDataInHand``2(System.Func{``0,System.Boolean},System.Func{``0,``1})">
+  CollectDataInHand&lt;T, T2&gt;(Func&lt;T, bool&gt;, Func&lt;T, T2&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Triggers/CustomTriggerFinder.cs/#L196"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Collects data from all cards in hand.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Triggers_CustomTriggerFinder_CollectDataInHand__2_System_Func___0_System_Boolean__System_Func___0___1___syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static List&lt;(TriggerReceiver, T2)&gt; CollectDataInHand&lt;T, T2&gt;(Func&lt;T, bool&gt; respond, Func&lt;T, T2&gt; collect)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;T, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;
+          </div>
+          <div class="parametername">
+          respond
+          </div>
+        </td>
+        <td><p>Check function that needs to return true for a trigger to get triggered.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;T, T2&gt;
+          </div>
+          <div class="parametername">
+          collect
+          </div>
+        </td>
+        <td><p>Collect function that returns the information that will be collected.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;(<span class="xref">TriggerReceiver</span>, T2)&gt;</td>
+        <td><p>The list of all collected information.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4 class="section">Type Parameters</h4>
+  <p>The following table is a full list of Type Parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-type-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <span class="parametername">T</span>
+        </td>
+        <td><p>The trigger type to search for.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <span class="parametername">T2</span>
+        </td>
+        <td><p>The object type to collect.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_CollectDataOnBoard_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.CollectDataOnBoard*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Triggers_CustomTriggerFinder_CollectDataOnBoard__2_System_Boolean_System_Func___0_System_Boolean__System_Func___0___1__" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.CollectDataOnBoard``2(System.Boolean,System.Func{``0,System.Boolean},System.Func{``0,``1})">
+  CollectDataOnBoard&lt;T, T2&gt;(bool, Func&lt;T, bool&gt;, Func&lt;T, T2&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Triggers/CustomTriggerFinder.cs/#L174"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Collects data from all cards on board.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Triggers_CustomTriggerFinder_CollectDataOnBoard__2_System_Boolean_System_Func___0_System_Boolean__System_Func___0___1___syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static List&lt;(TriggerReceiver, T2)&gt; CollectDataOnBoard&lt;T, T2&gt;(bool collectFromFacedown, Func&lt;T, bool&gt; respond, Func&lt;T, T2&gt; collect)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>
+          </div>
+          <div class="parametername">
+          collectFromFacedown
+          </div>
+        </td>
+        <td><p>True if this should also collect from cards that are facedown, false otherwise.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;T, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;
+          </div>
+          <div class="parametername">
+          respond
+          </div>
+        </td>
+        <td><p>Check function that needs to return true for a trigger to get triggered.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;T, T2&gt;
+          </div>
+          <div class="parametername">
+          collect
+          </div>
+        </td>
+        <td><p>Collect function that returns the information that will be collected.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;(<span class="xref">TriggerReceiver</span>, T2)&gt;</td>
+        <td><p>The list of all collected information.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4 class="section">Type Parameters</h4>
+  <p>The following table is a full list of Type Parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-type-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <span class="parametername">T</span>
+        </td>
+        <td><p>The trigger type to search for.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <span class="parametername">T2</span>
+        </td>
+        <td><p>The object type to collect.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_CollectData_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.CollectData*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Triggers_CustomTriggerFinder_CollectData__2_DiskCardGame_CardTriggerHandler_System_Func___0_System_Boolean__System_Func___0___1__" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.CollectData``2(DiskCardGame.CardTriggerHandler,System.Func{``0,System.Boolean},System.Func{``0,``1})">
+  CollectData&lt;T, T2&gt;(CardTriggerHandler, Func&lt;T, bool&gt;, Func&lt;T, T2&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Triggers/CustomTriggerFinder.cs/#L233"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Collects data from all triggers on a card trigger handler.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Triggers_CustomTriggerFinder_CollectData__2_DiskCardGame_CardTriggerHandler_System_Func___0_System_Boolean__System_Func___0___1___syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static List&lt;(TriggerReceiver, T2)&gt; CollectData&lt;T, T2&gt;(this CardTriggerHandler self, Func&lt;T, bool&gt; respond, Func&lt;T, T2&gt; collect)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">CardTriggerHandler</span>
+          </div>
+          <div class="parametername">
+          self
+          </div>
+        </td>
+        <td><p>The trigger handler to collect from.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;T, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;
+          </div>
+          <div class="parametername">
+          respond
+          </div>
+        </td>
+        <td><p>Check function that needs to return true for a trigger to get triggered.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;T, T2&gt;
+          </div>
+          <div class="parametername">
+          collect
+          </div>
+        </td>
+        <td><p>Collect function that returns the information that will be collected.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;(<span class="xref">TriggerReceiver</span>, T2)&gt;</td>
+        <td><p>The list of all collected information.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4 class="section">Type Parameters</h4>
+  <p>The following table is a full list of Type Parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-type-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <span class="parametername">T</span>
+        </td>
+        <td><p>The trigger type to search for.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <span class="parametername">T2</span>
+        </td>
+        <td><p>The object type to collect.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_CollectData_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.CollectData*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Triggers_CustomTriggerFinder_CollectData__2_DiskCardGame_PlayableCard_System_Func___0_System_Boolean__System_Func___0___1__" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.CollectData``2(DiskCardGame.PlayableCard,System.Func{``0,System.Boolean},System.Func{``0,``1})">
+  CollectData&lt;T, T2&gt;(PlayableCard, Func&lt;T, bool&gt;, Func&lt;T, T2&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Triggers/CustomTriggerFinder.cs/#L219"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Collects data from all triggers on a card.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Triggers_CustomTriggerFinder_CollectData__2_DiskCardGame_PlayableCard_System_Func___0_System_Boolean__System_Func___0___1___syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static List&lt;(TriggerReceiver, T2)&gt; CollectData&lt;T, T2&gt;(this PlayableCard self, Func&lt;T, bool&gt; respond, Func&lt;T, T2&gt; collect)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">PlayableCard</span>
+          </div>
+          <div class="parametername">
+          self
+          </div>
+        </td>
+        <td><p>The card to collect from.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;T, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;
+          </div>
+          <div class="parametername">
+          respond
+          </div>
+        </td>
+        <td><p>Check function that needs to return true for a trigger to get triggered.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;T, T2&gt;
+          </div>
+          <div class="parametername">
+          collect
+          </div>
+        </td>
+        <td><p>Collect function that returns the information that will be collected.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;(<span class="xref">TriggerReceiver</span>, T2)&gt;</td>
+        <td><p>The list of all collected information.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4 class="section">Type Parameters</h4>
+  <p>The following table is a full list of Type Parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-type-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <span class="parametername">T</span>
+        </td>
+        <td><p>The trigger type to search for.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <span class="parametername">T2</span>
+        </td>
+        <td><p>The object type to collect.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_CustomTriggerSequence_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.CustomTriggerSequence*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Triggers_CustomTriggerFinder_CustomTriggerSequence_DiskCardGame_TriggerReceiver_System_Collections_IEnumerator_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.CustomTriggerSequence(DiskCardGame.TriggerReceiver,System.Collections.IEnumerator)">
+  CustomTriggerSequence(TriggerReceiver, IEnumerator)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Triggers/CustomTriggerFinder.cs/#L20"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Same as normal coroutine, but also handles stack size, number of triggers this battle and destruction of a receiver after activation.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Triggers_CustomTriggerFinder_CustomTriggerSequence_DiskCardGame_TriggerReceiver_System_Collections_IEnumerator__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static IEnumerator CustomTriggerSequence(this TriggerReceiver receiver, IEnumerator triggerCoroutine)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">TriggerReceiver</span>
+          </div>
+          <div class="parametername">
+          receiver
+          </div>
+        </td>
+        <td><p>The receiver that is triggering.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerator">IEnumerator</a>
+          </div>
+          <div class="parametername">
+          triggerCoroutine
+          </div>
+        </td>
+        <td><p>The trigger coroutine called by that receiver.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerator">IEnumerator</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_FindGlobalTriggers_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.FindGlobalTriggers*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Triggers_CustomTriggerFinder_FindGlobalTriggers__1_DiskCardGame_PlayableCard_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.FindGlobalTriggers``1(DiskCardGame.PlayableCard)">
+  FindGlobalTriggers&lt;T&gt;(PlayableCard)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Triggers/CustomTriggerFinder.cs/#L389"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Finds all trigger recievers, on the board and in the hand.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Triggers_CustomTriggerFinder_FindGlobalTriggers__1_DiskCardGame_PlayableCard__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static IEnumerable&lt;T&gt; FindGlobalTriggers&lt;T&gt;(PlayableCard excluding = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">PlayableCard</span>
+          </div>
+          <div class="parametername">
+          excluding
+          </div>
+        </td>
+        <td><p>Card to exclude from the hand search.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;T&gt;</td>
+        <td><p>All trigger recievers of type T.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4 class="section">Type Parameters</h4>
+  <p>The following table is a full list of Type Parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-type-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <span class="parametername">T</span>
+        </td>
+        <td><p>The trigger type to search for.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_FindGlobalTriggers_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.FindGlobalTriggers*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Triggers_CustomTriggerFinder_FindGlobalTriggers__1_System_Boolean_DiskCardGame_PlayableCard_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.FindGlobalTriggers``1(System.Boolean,DiskCardGame.PlayableCard)">
+  FindGlobalTriggers&lt;T&gt;(bool, PlayableCard)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Triggers/CustomTriggerFinder.cs/#L367"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Finds all trigger recievers, on the board and in the hand.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Triggers_CustomTriggerFinder_FindGlobalTriggers__1_System_Boolean_DiskCardGame_PlayableCard__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static IEnumerable&lt;T&gt; FindGlobalTriggers&lt;T&gt;(bool findFacedown, PlayableCard excluding = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>
+          </div>
+          <div class="parametername">
+          findFacedown
+          </div>
+        </td>
+        <td><p>Whether to include triggers on face down cards.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">PlayableCard</span>
+          </div>
+          <div class="parametername">
+          excluding
+          </div>
+        </td>
+        <td><p>Card to exclude from the hand search.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;T&gt;</td>
+        <td><p>All trigger recievers of type <code class="typeparamref">T</code>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4 class="section">Type Parameters</h4>
+  <p>The following table is a full list of Type Parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-type-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <span class="parametername">T</span>
+        </td>
+        <td><p>The trigger type to search for.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_FindTriggersInHandExcluding_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.FindTriggersInHandExcluding*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Triggers_CustomTriggerFinder_FindTriggersInHandExcluding__1_DiskCardGame_PlayableCard_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.FindTriggersInHandExcluding``1(DiskCardGame.PlayableCard)">
+  FindTriggersInHandExcluding&lt;T&gt;(PlayableCard)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Triggers/CustomTriggerFinder.cs/#L439"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Find all trigger recievers in the hand.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Triggers_CustomTriggerFinder_FindTriggersInHandExcluding__1_DiskCardGame_PlayableCard__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static IEnumerable&lt;T&gt; FindTriggersInHandExcluding&lt;T&gt;(PlayableCard card)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">PlayableCard</span>
+          </div>
+          <div class="parametername">
+          card
+          </div>
+        </td>
+        <td><p>Card to exclude from the search.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;T&gt;</td>
+        <td><p>All trigger recievers of type <code class="typeparamref">T</code> in the hand.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4 class="section">Type Parameters</h4>
+  <p>The following table is a full list of Type Parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-type-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <span class="parametername">T</span>
+        </td>
+        <td><p>The trigger type to search for.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_FindTriggersInHand_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.FindTriggersInHand*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Triggers_CustomTriggerFinder_FindTriggersInHand__1" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.FindTriggersInHand``1">
+  FindTriggersInHand&lt;T&gt;()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Triggers/CustomTriggerFinder.cs/#L399"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Find all trigger recievers in the hand.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Triggers_CustomTriggerFinder_FindTriggersInHand__1_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static IEnumerable&lt;T&gt; FindTriggersInHand&lt;T&gt;()</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;T&gt;</td>
+        <td><p>All trigger recievers of type <code class="typeparamref">T</code> in the hand.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4 class="section">Type Parameters</h4>
+  <p>The following table is a full list of Type Parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-type-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <span class="parametername">T</span>
+        </td>
+        <td><p>The trigger type to search for.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_FindTriggersInQueue_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.FindTriggersInQueue*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Triggers_CustomTriggerFinder_FindTriggersInQueue__1" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.FindTriggersInQueue``1">
+  FindTriggersInQueue&lt;T&gt;()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Triggers/CustomTriggerFinder.cs/#L478"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Finds all trigger recievers on a cards in the opponent's queue.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Triggers_CustomTriggerFinder_FindTriggersInQueue__1_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static IEnumerable&lt;T&gt; FindTriggersInQueue&lt;T&gt;()</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;T&gt;</td>
+        <td><p>All trigger recievers of type <code class="typeparamref">T</code> in the opponent's queue.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4 class="section">Type Parameters</h4>
+  <p>The following table is a full list of Type Parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-type-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <span class="parametername">T</span>
+        </td>
+        <td><p>The type of reciever to search for.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_FindTriggersOnBoard_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.FindTriggersOnBoard*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Triggers_CustomTriggerFinder_FindTriggersOnBoard__1" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.FindTriggersOnBoard``1">
+  FindTriggersOnBoard&lt;T&gt;()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Triggers/CustomTriggerFinder.cs/#L410"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Find all trigger recievers in the hand.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Triggers_CustomTriggerFinder_FindTriggersOnBoard__1_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static IEnumerable&lt;T&gt; FindTriggersOnBoard&lt;T&gt;()</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;T&gt;</td>
+        <td><p>All trigger recievers of type <code class="typeparamref">T</code> in the hand.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4 class="section">Type Parameters</h4>
+  <p>The following table is a full list of Type Parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-type-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <span class="parametername">T</span>
+        </td>
+        <td><p>The trigger type to search for.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_FindTriggersOnBoard_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.FindTriggersOnBoard*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Triggers_CustomTriggerFinder_FindTriggersOnBoard__1_System_Boolean_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.FindTriggersOnBoard``1(System.Boolean)">
+  FindTriggersOnBoard&lt;T&gt;(bool)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Triggers/CustomTriggerFinder.cs/#L420"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Find all trigger recievers in the hand.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Triggers_CustomTriggerFinder_FindTriggersOnBoard__1_System_Boolean__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static IEnumerable&lt;T&gt; FindTriggersOnBoard&lt;T&gt;(bool findFacedown)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>
+          </div>
+          <div class="parametername">
+          findFacedown
+          </div>
+        </td>
+        <td></td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;T&gt;</td>
+        <td><p>All trigger recievers of type <code class="typeparamref">T</code> in the hand.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4 class="section">Type Parameters</h4>
+  <p>The following table is a full list of Type Parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-type-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <span class="parametername">T</span>
+        </td>
+        <td><p>The trigger type to search for.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_FindTriggersOnCard_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.FindTriggersOnCard*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Triggers_CustomTriggerFinder_FindTriggersOnCard__1_DiskCardGame_CardTriggerHandler_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.FindTriggersOnCard``1(DiskCardGame.CardTriggerHandler)">
+  FindTriggersOnCard&lt;T&gt;(CardTriggerHandler)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Triggers/CustomTriggerFinder.cs/#L465"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Finds all trigger recievers on a card.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Triggers_CustomTriggerFinder_FindTriggersOnCard__1_DiskCardGame_CardTriggerHandler__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static IEnumerable&lt;T&gt; FindTriggersOnCard&lt;T&gt;(this CardTriggerHandler card)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">CardTriggerHandler</span>
+          </div>
+          <div class="parametername">
+          card
+          </div>
+        </td>
+        <td><p>The card to search.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;T&gt;</td>
+        <td><p>All trigger recievers of type <code class="typeparamref">T</code> on the card.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4 class="section">Type Parameters</h4>
+  <p>The following table is a full list of Type Parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-type-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <span class="parametername">T</span>
+        </td>
+        <td><p>The type of reciever to search for.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_FindTriggersOnCard_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.FindTriggersOnCard*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Triggers_CustomTriggerFinder_FindTriggersOnCard__1_DiskCardGame_PlayableCard_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.FindTriggersOnCard``1(DiskCardGame.PlayableCard)">
+  FindTriggersOnCard&lt;T&gt;(PlayableCard)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Triggers/CustomTriggerFinder.cs/#L451"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Finds all trigger recievers on a card.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Triggers_CustomTriggerFinder_FindTriggersOnCard__1_DiskCardGame_PlayableCard__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static IEnumerable&lt;T&gt; FindTriggersOnCard&lt;T&gt;(this PlayableCard card)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">PlayableCard</span>
+          </div>
+          <div class="parametername">
+          card
+          </div>
+        </td>
+        <td><p>The card to search.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;T&gt;</td>
+        <td><p>All trigger recievers of type <code class="typeparamref">T</code> on the card.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4 class="section">Type Parameters</h4>
+  <p>The following table is a full list of Type Parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-type-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <span class="parametername">T</span>
+        </td>
+        <td><p>The type of reciever to search for.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_TriggerAll_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.TriggerAll*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Triggers_CustomTriggerFinder_TriggerAll__1_System_Boolean_System_Func___0_System_Boolean__System_Func___0_System_Collections_IEnumerator__" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.TriggerAll``1(System.Boolean,System.Func{``0,System.Boolean},System.Func{``0,System.Collections.IEnumerator})">
+  TriggerAll&lt;T&gt;(bool, Func&lt;T, bool&gt;, Func&lt;T, IEnumerator&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Triggers/CustomTriggerFinder.cs/#L48"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Triggers the triggers of type T on all cards, both in hand and on board.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Triggers_CustomTriggerFinder_TriggerAll__1_System_Boolean_System_Func___0_System_Boolean__System_Func___0_System_Collections_IEnumerator___syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static IEnumerator TriggerAll&lt;T&gt;(bool triggerFacedown, Func&lt;T, bool&gt; respond, Func&lt;T, IEnumerator&gt; trigger)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>
+          </div>
+          <div class="parametername">
+          triggerFacedown
+          </div>
+        </td>
+        <td><p>True if this should also trigger cards that are facedown, false otherwise.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;T, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;
+          </div>
+          <div class="parametername">
+          respond
+          </div>
+        </td>
+        <td><p>Check function that needs to return true for a trigger to get triggered.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;T, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerator">IEnumerator</a>&gt;
+          </div>
+          <div class="parametername">
+          trigger
+          </div>
+        </td>
+        <td><p>Trigger function that triggers the coroutine for the trigger.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerator">IEnumerator</a></td>
+        <td><p>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4 class="section">Type Parameters</h4>
+  <p>The following table is a full list of Type Parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-type-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <span class="parametername">T</span>
+        </td>
+        <td><p>The trigger type to search for.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_TriggerInHand_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.TriggerInHand*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Triggers_CustomTriggerFinder_TriggerInHand__1_System_Func___0_System_Boolean__System_Func___0_System_Collections_IEnumerator__" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.TriggerInHand``1(System.Func{``0,System.Boolean},System.Func{``0,System.Collections.IEnumerator})">
+  TriggerInHand&lt;T&gt;(Func&lt;T, bool&gt;, Func&lt;T, IEnumerator&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Triggers/CustomTriggerFinder.cs/#L127"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Triggers the triggers of type <code class="typeparamref">T</code> on all cards in hand.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Triggers_CustomTriggerFinder_TriggerInHand__1_System_Func___0_System_Boolean__System_Func___0_System_Collections_IEnumerator___syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static IEnumerator TriggerInHand&lt;T&gt;(Func&lt;T, bool&gt; respond, Func&lt;T, IEnumerator&gt; trigger)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;T, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;
+          </div>
+          <div class="parametername">
+          respond
+          </div>
+        </td>
+        <td><p>Check function that needs to return true for a trigger to get triggered.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;T, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerator">IEnumerator</a>&gt;
+          </div>
+          <div class="parametername">
+          trigger
+          </div>
+        </td>
+        <td><p>Trigger function that triggers the coroutine for the trigger.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerator">IEnumerator</a></td>
+        <td><p>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4 class="section">Type Parameters</h4>
+  <p>The following table is a full list of Type Parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-type-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <span class="parametername">T</span>
+        </td>
+        <td><p>The trigger type to search for.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_TriggerOnBoard_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.TriggerOnBoard*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Triggers_CustomTriggerFinder_TriggerOnBoard__1_System_Boolean_System_Func___0_System_Boolean__System_Func___0_System_Collections_IEnumerator__" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.TriggerOnBoard``1(System.Boolean,System.Func{``0,System.Boolean},System.Func{``0,System.Collections.IEnumerator})">
+  TriggerOnBoard&lt;T&gt;(bool, Func&lt;T, bool&gt;, Func&lt;T, IEnumerator&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Triggers/CustomTriggerFinder.cs/#L107"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Triggers the triggers of type <code class="typeparamref">T</code> on all cards on board.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Triggers_CustomTriggerFinder_TriggerOnBoard__1_System_Boolean_System_Func___0_System_Boolean__System_Func___0_System_Collections_IEnumerator___syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static IEnumerator TriggerOnBoard&lt;T&gt;(bool triggerFacedown, Func&lt;T, bool&gt; respond, Func&lt;T, IEnumerator&gt; trigger)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>
+          </div>
+          <div class="parametername">
+          triggerFacedown
+          </div>
+        </td>
+        <td><p>True if this should also trigger cards that are facedown, false otherwise.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;T, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;
+          </div>
+          <div class="parametername">
+          respond
+          </div>
+        </td>
+        <td><p>Check function that needs to return true for a trigger to get triggered.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;T, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerator">IEnumerator</a>&gt;
+          </div>
+          <div class="parametername">
+          trigger
+          </div>
+        </td>
+        <td><p>Trigger function that triggers the coroutine for the trigger.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerator">IEnumerator</a></td>
+        <td><p>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4 class="section">Type Parameters</h4>
+  <p>The following table is a full list of Type Parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-type-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <span class="parametername">T</span>
+        </td>
+        <td><p>The trigger type to search for.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_Trigger_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.Trigger*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Triggers_CustomTriggerFinder_Trigger__1_DiskCardGame_CardTriggerHandler_System_Func___0_System_Boolean__System_Func___0_System_Collections_IEnumerator__" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.Trigger``1(DiskCardGame.CardTriggerHandler,System.Func{``0,System.Boolean},System.Func{``0,System.Collections.IEnumerator})">
+  Trigger&lt;T&gt;(CardTriggerHandler, Func&lt;T, bool&gt;, Func&lt;T, IEnumerator&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Triggers/CustomTriggerFinder.cs/#L72"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Triggers the triggers of type <code class="typeparamref">T</code> on a card trigger handler.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Triggers_CustomTriggerFinder_Trigger__1_DiskCardGame_CardTriggerHandler_System_Func___0_System_Boolean__System_Func___0_System_Collections_IEnumerator___syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static IEnumerator Trigger&lt;T&gt;(this CardTriggerHandler handler, Func&lt;T, bool&gt; respond, Func&lt;T, IEnumerator&gt; trigger)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">CardTriggerHandler</span>
+          </div>
+          <div class="parametername">
+          handler
+          </div>
+        </td>
+        <td><p>The card trigger handler to search for triggers.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;T, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;
+          </div>
+          <div class="parametername">
+          respond
+          </div>
+        </td>
+        <td><p>Check function that needs to return true for a trigger to get triggered.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;T, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerator">IEnumerator</a>&gt;
+          </div>
+          <div class="parametername">
+          trigger
+          </div>
+        </td>
+        <td><p>Trigger function that triggers the coroutine for the trigger.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerator">IEnumerator</a></td>
+        <td><p>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4 class="section">Type Parameters</h4>
+  <p>The following table is a full list of Type Parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-type-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <span class="parametername">T</span>
+        </td>
+        <td><p>The trigger type to search for.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_Trigger_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.Trigger*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Triggers_CustomTriggerFinder_Trigger__1_DiskCardGame_PlayableCard_System_Func___0_System_Boolean__System_Func___0_System_Collections_IEnumerator__" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.Trigger``1(DiskCardGame.PlayableCard,System.Func{``0,System.Boolean},System.Func{``0,System.Collections.IEnumerator})">
+  Trigger&lt;T&gt;(PlayableCard, Func&lt;T, bool&gt;, Func&lt;T, IEnumerator&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Triggers/CustomTriggerFinder.cs/#L93"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Triggers the triggers of type <code class="typeparamref">T</code> on a card.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Triggers_CustomTriggerFinder_Trigger__1_DiskCardGame_PlayableCard_System_Func___0_System_Boolean__System_Func___0_System_Collections_IEnumerator___syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static IEnumerator Trigger&lt;T&gt;(this PlayableCard card, Func&lt;T, bool&gt; respond, Func&lt;T, IEnumerator&gt; trigger)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">PlayableCard</span>
+          </div>
+          <div class="parametername">
+          card
+          </div>
+        </td>
+        <td><p>The card trigger handler to search for triggers.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;T, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;
+          </div>
+          <div class="parametername">
+          respond
+          </div>
+        </td>
+        <td><p>Check function that needs to return true for a trigger to get triggered.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;T, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerator">IEnumerator</a>&gt;
+          </div>
+          <div class="parametername">
+          trigger
+          </div>
+        </td>
+        <td><p>Trigger function that triggers the coroutine for the trigger.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerator">IEnumerator</a></td>
+        <td><p>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4 class="section">Type Parameters</h4>
+  <p>The following table is a full list of Type Parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-type-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <span class="parametername">T</span>
+        </td>
+        <td><p>The trigger type to search for.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+        </div>
+
+        <div class="affix">
+            <nav id="affix"></nav>
+        </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+        <div class="container-xxl">
+            <div class="flex-fill">
+                
+                <span>
+                    Made with <a href="https://dotnet.github.io/docfx">docfx</a>
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const fontSettings = [
+            {
+                type: 'document',
+                selector: document.getElementById('document-font-selector'),
+                input: document.getElementById('document-font-custom')
+            },
+            {
+                type: 'code',
+                selector: document.getElementById('code-font-selector'),
+                input: document.getElementById('code-font-custom')
+            }
+        ];
+
+        const fontRoot = document.documentElement;
+
+        function applyFont(type, font) {
+            const storageKey = `docfx-${type}-font`;
+
+            localStorage.setItem(storageKey, font);
+            fontRoot.setAttribute(`data-${type}-font`, font);
+
+            if (font !== 'custom') {
+                fontRoot.style.removeProperty(`--${type}-font`);
+                return;
+            }
+
+            const setting = fontSettings.find(setting => setting.type === type);
+            const customFont = setting?.input.value.trim() || '';
+
+            if (customFont && CSS.supports('font-family', JSON.stringify(customFont))) {
+                fontRoot.style.setProperty(
+                    `--${type}-font`,
+                    `${JSON.stringify(customFont)}, system-ui, sans-serif`
+                );
+
+                localStorage.setItem(`docfx-${type}-font-custom`, customFont);
+            } else {
+                fontRoot.style.setProperty(`--${type}-font`, 'system-ui, sans-serif');
+            }
+        }
+
+        fontSettings.forEach(setting => {
+            const { type, selector, input } = setting;
+
+            if (!selector || !input) return;
+
+            const storageKey = `docfx-${type}-font`;
+            const customStorageKey = `docfx-${type}-font-custom`;
+
+            const currentFont = localStorage.getItem(storageKey) || 'dpcomic';
+            const customFont = localStorage.getItem(customStorageKey) || '';
+
+            selector.value = currentFont;
+            input.value = customFont;
+
+            input.hidden = currentFont !== 'custom';
+
+            selector.addEventListener('change', () => {
+                const font = selector.value;
+
+                input.hidden = font !== 'custom';
+
+                applyFont(type, font);
+
+                if (font === 'custom') {
+                    input.focus();
+                }
+            });
+
+            input.addEventListener('input', () => {
+                const customFont = input.value.trim();
+
+                localStorage.setItem(customStorageKey, customFont);
+
+                if (selector.value === 'custom') {
+                    applyFont(type, 'custom');
+                }
+            });
+        });
+    </script>
+
+    <script>
+        (() => {
+            const fontSizeAndHeightRoot = document.documentElement;
+
+            const sizeSettings = [
+                {
+                    id: 'document-font-size',
+                    output: 'document-font-size-value',
+                    storage: 'docfx-document-font-size',
+                    property: '--document-font-size',
+                    unit: 'px',
+                    defaultValue: 20,
+                    min: 12,
+                    max: 32
+                },
+                {
+                    id: 'document-line-height',
+                    output: 'document-line-height-value',
+                    storage: 'docfx-document-line-height',
+                    property: '--document-line-height',
+                    unit: '',
+                    defaultValue: 1.2,
+                    min: 1,
+                    max: 2.5
+                },
+                {
+                    id: 'document-letter-spacing',
+                    output: 'document-letter-spacing-value',
+                    storage: 'docfx-document-letter-spacing',
+                    property: '--document-letter-spacing',
+                    unit: 'px',
+                    defaultValue: 1,
+                    min: -5,
+                    max: 10
+                },
+                {
+                    id: 'document-word-spacing',
+                    output: 'document-word-spacing-value',
+                    storage: 'docfx-document-word-spacing',
+                    property: '--document-word-spacing',
+                    unit: 'px',
+                    defaultValue: 0.9,
+                    min: -5,
+                    max: 20
+                },
+                {
+                    id: 'code-font-size',
+                    output: 'code-font-size-value',
+                    storage: 'docfx-code-font-size',
+                    property: '--code-font-size',
+                    unit: 'px',
+                    defaultValue: 18,
+                    min: 10,
+                    max: 28
+                },
+                {
+                    id: 'code-line-height',
+                    output: 'code-line-height-value',
+                    storage: 'docfx-code-line-height',
+                    property: '--code-line-height',
+                    unit: '',
+                    defaultValue: 1.2,
+                    min: 1,
+                    max: 2.5
+                },
+                {
+                    id: 'code-letter-spacing',
+                    output: 'code-letter-spacing-value',
+                    storage: 'docfx-code-letter-spacing',
+                    property: '--code-letter-spacing',
+                    unit: 'px',
+                    defaultValue: 1,
+                    min: -5,
+                    max: 10
+                },
+                {
+                    id: 'code-word-spacing',
+                    output: 'code-word-spacing-value',
+                    storage: 'docfx-code-word-spacing',
+                    property: '--code-word-spacing',
+                    unit: 'px',
+                    defaultValue: 0.9,
+                    min: -5,
+                    max: 20
+                },
+                {
+                    id: 'heading-line-height',
+                    output: 'heading-line-height-value',
+                    storage: 'docfx-heading-line-height',
+                    property: '--heading-line-height',
+                    unit: '',
+                    defaultValue: 1.0,
+                    min: 1,
+                    max: 2
+                },
+                {
+                    id: 'heading-letter-spacing',
+                    output: 'heading-letter-spacing-value',
+                    storage: 'docfx-heading-letter-spacing',
+                    property: '--heading-letter-spacing',
+                    unit: 'px',
+                    defaultValue: 1,
+                    min: -5,
+                    max: 10
+                },
+                {
+                    id: 'heading-word-spacing',
+                    output: 'heading-word-spacing-value',
+                    storage: 'docfx-heading-word-spacing',
+                    property: '--heading-word-spacing',
+                    unit: 'px',
+                    defaultValue: 0.9,
+                    min: -5,
+                    max: 20
+                }
+            ];
+
+            sizeSettings.forEach(setting => {
+                const input = document.getElementById(setting.id);
+                const output = document.getElementById(setting.output);
+
+                if (!input || !output) return;
+
+                const savedValue = localStorage.getItem(setting.storage);
+                const parsedValue = savedValue === null
+                    ? setting.defaultValue
+                    : Number(savedValue);
+
+                const value = Number.isFinite(parsedValue)
+                    ? Math.min(setting.max, Math.max(setting.min, parsedValue))
+                    : setting.defaultValue;
+
+                function applyValue(value) {
+                    const formattedValue = setting.unit
+                        ? `${value}${setting.unit}`
+                        : Number(value).toFixed(1);
+
+                    input.value = value;
+                    output.textContent = formattedValue;
+
+                    fontSizeAndHeightRoot.style.setProperty(
+                        setting.property,
+                        setting.unit ? formattedValue : value
+                    );
+
+                    localStorage.setItem(setting.storage, value);
+                }
+
+                applyValue(value);
+
+                input.addEventListener('input', () => {
+                    applyValue(Number(input.value));
+                });
+            });
+        })();
+    </script>
+
+    <script>
+        (() => {
+            const navbar = document.getElementById('navbar');
+
+            if (!navbar) return;
+
+            function moveFontSettings() {
+                const fontSettings = navbar.querySelector('.font-settings-menu');
+                const themeSwitcher = navbar.querySelector('form.icons');
+
+                if (!fontSettings || !themeSwitcher) return false;
+
+                if (fontSettings.parentElement !== themeSwitcher) {
+                    themeSwitcher.appendChild(fontSettings);
+                }
+
+                return true;
+            }
+
+            if (moveFontSettings()) return;
+
+            const observer = new MutationObserver(() => {
+                if (moveFontSettings()) {
+                    observer.disconnect();
+                }
+            });
+
+            observer.observe(navbar, {
+                childList: true,
+                subtree: true
+            });
+        })();
+    </script>
+
+    <script>
+        (() => {
+            const navPanel = document.getElementById('navpanel');
+            const toggleButton = document.querySelector('[data-bs-target="#navpanel"]');
+            const toggleLabel = toggleButton?.querySelector('.navbar-toggle-label');
+
+            if (!navPanel || !toggleButton || !toggleLabel) return;
+
+            navPanel.addEventListener('shown.bs.collapse', () => {
+                toggleLabel.textContent = 'Hide Expanded Navbar';
+                toggleButton.setAttribute('aria-label', 'Hide expanded navbar');
+            });
+
+            navPanel.addEventListener('hidden.bs.collapse', () => {
+                toggleLabel.textContent = 'Show Expanded Navbar';
+                toggleButton.setAttribute('aria-label', 'Show expanded navbar');
+            });
+        })();
+    </script>
+
+    <script>
+        (() => {
+            const resetButton = document.getElementById('reset-settings');
+    
+            if (!resetButton) return;
+    
+            resetButton.addEventListener('click', () => {
+                const keys = [
+                    'docfx-document-font',
+                    'docfx-document-font-custom',
+                    'docfx-code-font',
+                    'docfx-code-font-custom',
+                    'docfx-document-font-size',
+                    'docfx-code-font-size',
+                    'docfx-document-line-height',
+                    'docfx-code-line-height',
+                    'docfx-document-letter-spacing',
+                    'docfx-document-word-spacing',
+                    'docfx-code-letter-spacing',
+                    'docfx-code-word-spacing',
+                    'docfx-heading-line-height',
+                    'docfx-heading-letter-spacing',
+                    'docfx-heading-word-spacing'
+                ];
+    
+                keys.forEach(key => localStorage.removeItem(key));
+    
+                window.location.reload();
+            });
+        })();
+    </script>
+</body>
+</html>

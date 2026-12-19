@@ -1,0 +1,3702 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+
+
+    <title>Class RegionExtensions | InscryptionAPI </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="title" content="Class RegionExtensions | InscryptionAPI ">
+
+
+    <meta name="description" content="Utility class that adds extensions to aid in creating and modifying .">
+
+    <!-- Open Graph / Discord Embeds -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="InscryptionAPI">
+    <meta property="og:title" content="Class RegionExtensions">
+
+
+        <meta property="og:description" content="Utility class that adds extensions to aid in creating and modifying .">
+
+    <meta property="og:image" content="https://HumabHatterZed.github.io/InscryptionAPI/DiscordIcon.png">
+
+    <!-- Twitter / Large Preview -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Class RegionExtensions">
+
+
+        <meta name="twitter:description" content="Utility class that adds extensions to aid in creating and modifying .">
+
+    <meta name="twitter:image" content="https://HumabHatterZed.github.io/InscryptionAPI/DiscordIcon.png">
+
+    <link rel="icon" href="../images/favicon.ico">
+    <link rel="stylesheet" href="../public/docfx.min.css">
+    <link rel="stylesheet" href="../public/main.css">
+
+    <meta name="docfx:navrel" content="../toc.html">
+    <meta name="docfx:tocrel" content="toc.html">
+
+
+    <meta name="docfx:rel" content="../">
+
+
+
+    <meta name="docfx:docurl" content="https://github.com/InscryptionModding/InscryptionAPI/new/main/docs/apiSpec/new?filename=InscryptionAPI_Regions_RegionExtensions.md&amp;value=---%0Auid%3A%20InscryptionAPI.Regions.RegionExtensions%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+
+    <meta name="loc:inThisArticle" content="In this article">
+    <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+    <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+    <meta name="loc:tocFilter" content="Filter by title">
+    <meta name="loc:nextArticle" content="Next">
+    <meta name="loc:prevArticle" content="Previous">
+    <meta name="loc:themeLight" content="Light">
+    <meta name="loc:themeDark" content="Dark">
+    <meta name="loc:themeAuto" content="Auto">
+    <meta name="loc:changeTheme" content="Change theme">
+    <meta name="loc:copy" content="Copy">
+    <meta name="loc:downloadPdf" content="Download PDF">
+
+    <script type="module" src="./../public/docfx.min.js"></script>
+
+    <script>
+        const theme = localStorage.getItem('theme') || 'auto';
+
+        document.documentElement.setAttribute(
+            'data-bs-theme',
+            theme === 'auto'
+                ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+                : theme
+        );
+    </script>
+
+    <script>
+        const root = document.documentElement;
+
+        const availableFonts = [
+            'dpcomic',
+            '04b',
+            'crumbled-pixels',
+            'daggersquare',
+            'daggersquare-oblique',
+            'garbageschrift',
+            'heavyweight',
+            'mail-ray-stuff',
+            'marksman',
+            'pony-island',
+            'portmanteau',
+            'comic-sans',
+            'sans-serif',
+            'monospace',
+            'system',
+            'custom'
+        ];
+
+        const documentFont = localStorage.getItem('docfx-document-font') || 'dpcomic';
+        const codeFont = localStorage.getItem('docfx-code-font') || 'dpcomic';
+
+        root.setAttribute(
+            'data-document-font',
+            availableFonts.includes(documentFont) ? documentFont : 'dpcomic'
+        );
+
+        root.setAttribute(
+            'data-code-font',
+            availableFonts.includes(codeFont) ? codeFont : 'dpcomic'
+        );
+
+        function restoreCustomFont(type) {
+            const font = localStorage.getItem(`docfx-${type}-font-custom`);
+
+            if (font && font.trim()) {
+                root.style.setProperty(
+                    `--${type}-font`,
+                    `${JSON.stringify(font.trim())}, system-ui, sans-serif`
+                );
+            }
+        }
+
+        if (documentFont === 'custom') {
+            restoreCustomFont('document');
+        }
+
+        if (codeFont === 'custom') {
+            restoreCustomFont('code');
+        }
+    </script>
+
+</head>
+
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+        <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+            <div class="container-xxl flex-nowrap">
+                <a class="navbar-brand" href="../index.html">
+                    <img id="logo" class="svg" src="../images/logo.svg" alt="Inscryption Modding Wiki">
+                    Inscryption Modding Wiki
+                </a>
+
+                <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="true" aria-label="Hide expanded navbar">
+                    <span class="navbar-toggle-label">Hide Expanded Navbar</span>
+                </button>
+
+                <div class="collapse navbar-collapse show" id="navpanel">
+                    <div id="navbar">
+                        <form class="search" role="search" id="search">
+                            <i class="bi bi-search"></i>
+                            <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+                        </form>
+
+                        <div class="navbar-settings">
+                            <div class="dropdown font-settings-menu">
+                                <button class="btn btn-outline-secondary border-0" type="button" id="font-settings-toggle" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Font settings" title="Font settings">
+                                    <i class="bi bi-gear"></i>
+                                </button>
+
+                                <div class="dropdown-menu dropdown-menu-end p-3 font-settings-panel" aria-labelledby="font-settings-toggle">
+                                    <button type="button" id="reset-settings" class="btn btn-outline-danger w-100">
+                                        <i class="bi bi-arrow-counterclockwise"></i>
+                                        Reset Settings
+                                    </button>
+
+                                    <hr>
+
+                                    <h6 class="dropdown-header">Font Settings</h6>
+
+                                    <div class="mb-3">
+                                        <label for="document-font-selector" class="form-label">
+                                            Document Font
+                                        </label>
+
+                                        <select id="document-font-selector" class="form-select">
+                                            <option value="dpcomic">DPComic</option>
+                                            <option value="04b">04b</option>
+                                            <option value="crumbled-pixels">Crumbled Pixels</option>
+                                            <option value="daggersquare">Daggersquare</option>
+                                            <option value="daggersquare-oblique">Daggersquare Oblique</option>
+                                            <option value="garbageschrift">Garbageschrift</option>
+                                            <option value="heavyweight">Heavyweight</option>
+                                            <option value="mail-ray-stuff">Mail Ray Stuff</option>
+                                            <option value="marksman">Marksman</option>
+                                            <option value="pony-island">Pony Island</option>
+                                            <option value="portmanteau">Portmanteau</option>
+                                            <option value="comic-sans">Comic Sans (Dyslexia)</option>
+                                            <option value="sans-serif">Sans Serif</option>
+                                            <option value="monospace">Monospace</option>
+                                            <option value="system">System</option>
+                                            <option value="custom">Custom...</option>
+                                        </select>
+
+                                        <input id="document-font-custom" class="form-control mt-2" type="text" placeholder="Installed font name" autocomplete="off" hidden>
+                                    </div>
+
+                                    <div>
+                                        <label for="code-font-selector" class="form-label">
+                                            Code Font
+                                        </label>
+
+                                        <select id="code-font-selector" class="form-select">
+                                            <option value="dpcomic">DPComic</option>
+                                            <option value="04b">04b</option>
+                                            <option value="crumbled-pixels">Crumbled Pixels</option>
+                                            <option value="daggersquare">Daggersquare</option>
+                                            <option value="daggersquare-oblique">Daggersquare Oblique</option>
+                                            <option value="garbageschrift">Garbageschrift</option>
+                                            <option value="heavyweight">Heavyweight</option>
+                                            <option value="mail-ray-stuff">Mail Ray Stuff</option>
+                                            <option value="marksman">Marksman</option>
+                                            <option value="pony-island">Pony Island</option>
+                                            <option value="portmanteau">Portmanteau</option>
+                                            <option value="comic-sans">Comic Sans (Dyslexia)</option>
+                                            <option value="sans-serif">Sans Serif</option>
+                                            <option value="monospace">Monospace</option>
+                                            <option value="system">System</option>
+                                            <option value="custom">Custom...</option>
+                                        </select>
+
+                                        <input id="code-font-custom" class="form-control mt-2" type="text" placeholder="Installed font name" autocomplete="off" hidden>
+                                    </div>
+
+                                    <hr>
+
+                                    <h6 class="dropdown-header">Reading Layout</h6>
+
+                                    <div class="mb-3">
+                                        <label for="document-font-size" class="form-label">
+                                            Document Font Size
+                                            <output id="document-font-size-value">20px</output>
+                                        </label>
+
+                                        <input id="document-font-size" class="form-range" type="range" min="12" max="32" step="1" value="20">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="document-line-height" class="form-label">
+                                            Document Line Height
+                                            <output id="document-line-height-value">1.5</output>
+                                        </label>
+
+                                        <input id="document-line-height" class="form-range" type="range" min="1" max="2.5" step="0.1" value="1.5">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="document-letter-spacing" class="form-label">
+                                            Document Letter Spacing
+                                            <output id="document-letter-spacing-value">0px</output>
+                                        </label>
+                                        <input type="range" id="document-letter-spacing" class="form-range" min="-5" max="10" step="0.1" value="0">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="document-word-spacing" class="form-label">
+                                            Document Word Spacing
+                                            <output id="document-word-spacing-value">0px</output>
+                                        </label>
+                                        <input type="range" id="document-word-spacing" class="form-range" min="-5" max="20" step="0.1" value="0">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="code-font-size" class="form-label">
+                                            Code Font Size
+                                            <output id="code-font-size-value">18px</output>
+                                        </label>
+
+                                        <input id="code-font-size" class="form-range" type="range" min="10" max="28" step="1" value="18">
+                                    </div>
+
+                                    <div>
+                                        <label for="code-line-height" class="form-label">
+                                            Code Line Height
+                                            <output id="code-line-height-value">1.4</output>
+                                        </label>
+
+                                        <input id="code-line-height" class="form-range" type="range" min="1" max="2.5" step="0.1" value="1.4">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="code-letter-spacing" class="form-label">
+                                            Code Letter Spacing
+                                            <output id="code-letter-spacing-value">0px</output>
+                                        </label>
+                                        <input type="range" id="code-letter-spacing" class="form-range" min="-5" max="10" step="0.1" value="0">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="code-word-spacing" class="form-label">
+                                            Code Word Spacing
+                                            <output id="code-word-spacing-value">0px</output>
+                                        </label>
+                                        <input type="range" id="code-word-spacing" class="form-range" min="-5" max="20" step="0.1" value="0">
+                                    </div>
+
+                                    <hr>
+
+                                    <h6 class="dropdown-header">Heading Layout</h6>
+
+                                    <div class="mb-3">
+                                        <label for="heading-line-height" class="form-label">
+                                            Heading Line Height
+                                            <output id="heading-line-height-value">1.2</output>
+                                        </label>
+
+                                        <input id="heading-line-height" class="form-range" type="range" min="1" max="2" step="0.1" value="1.2">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="heading-letter-spacing" class="form-label">
+                                            Heading Letter Spacing
+                                            <output id="heading-letter-spacing-value">0px</output>
+                                        </label>
+
+                                        <input id="heading-letter-spacing" class="form-range" type="range" min="-5" max="20" step="0.1" value="0">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="heading-word-spacing" class="form-label">
+                                            Heading Word Spacing
+                                            <output id="heading-word-spacing-value">0px</output>
+                                        </label>
+
+                                        <input id="heading-word-spacing" class="form-range" type="range" min="-5" max="20" step="0.1" value="0">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container-xxl">
+        <div class="toc-offcanvas">
+            <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+                </div>
+
+                <div class="offcanvas-body">
+                    <nav class="toc" id="toc"></nav>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="actionbar">
+                <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+                    <i class="bi bi-list"></i>
+                </button>
+
+            </div>
+
+            <article data-uid="InscryptionAPI.Regions.RegionExtensions">
+
+
+
+
+  <h1 id="InscryptionAPI_Regions_RegionExtensions" data-uid="InscryptionAPI.Regions.RegionExtensions" class="text-break">
+Class RegionExtensions  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Regions/RegionExtensions.cs/#L13"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+      <dl>
+          <dt>Namespace</dt>
+          <dd><code><a class="xref" href="InscryptionAPI.html">InscryptionAPI</a>.<a class="xref" href="InscryptionAPI.Regions.html">Regions</a></code></dd>
+      </dl>
+      <dl>
+          <dt>Assembly</dt>
+          <dd><code>InscryptionAPI.dll</code></dd>
+      </dl>
+  </div>
+
+  <div class="markdown summary">
+    <h2>Summary</h2>
+    <p>The following is a brief description of what this type does, and what it is meant for: </p>
+  <p>Utility class that adds extensions to aid in creating and modifying <span class="xref">DiskCardGame.RegionData</span>.</p>
+
+  </div>
+
+
+  <div class="inheritance">
+    <h2>Inheritance</h2>
+    <p>The following is the full inheritance tree for this type: </p>
+
+    <div class="inheritance-tree">
+      <div class="inheritance-level" style="--inheritance-level: 0">
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a>
+      </div>
+
+      <div class="inheritance-level" style="--inheritance-level: 1">
+        <span class="xref">RegionExtensions</span>
+      </div>
+
+    </div>
+  </div>
+
+
+
+
+  <h2 id="InscryptionAPI_Regions_RegionExtensions_syntax">
+    Syntax
+  </h2>
+  <p>The following codeblock is the declaration syntax of this type found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static class RegionExtensions</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+  <details class="typelist inheritedMembers">
+    <summary>
+      <h2 class="inheritedMembers">Inherited Members (Click me to Expand)</h2>
+    </summary>
+    <p>The following are inherited members derived from this type's inheritence: </p>
+    <div class="typelist-content">
+
+      <div>
+        <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+      </div>
+      <div>
+        <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+      </div>
+      <div>
+        <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+      </div>
+      <div>
+        <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+      </div>
+      <div>
+        <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+      </div>
+      <div>
+        <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+      </div>
+      <div>
+        <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+      </div>
+
+    </div>
+  </details>
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="InscryptionAPI_Regions_RegionExtensions_AddBosses_" data-uid="InscryptionAPI.Regions.RegionExtensions.AddBosses*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Regions_RegionExtensions_AddBosses_DiskCardGame_RegionData_DiskCardGame_Opponent_Type___" data-uid="InscryptionAPI.Regions.RegionExtensions.AddBosses(DiskCardGame.RegionData,DiskCardGame.Opponent.Type[])">
+  AddBosses(RegionData, params Type[])
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Regions/RegionExtensions.cs/#L249"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Adds bosses that can appear in this region.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Regions_RegionExtensions_AddBosses_DiskCardGame_RegionData_DiskCardGame_Opponent_Type____syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static RegionData AddBosses(this RegionData region, params Opponent.Type[] bosses)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">RegionData</span>
+          </div>
+          <div class="parametername">
+          region
+          </div>
+        </td>
+        <td><p>The <span class="xref">DiskCardGame.RegionData</span> to access.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">Type</span>[]
+          </div>
+          <div class="parametername">
+          bosses
+          </div>
+        </td>
+        <td><p>The IDs for all bosses that can appear in this region.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><span class="xref">RegionData</span></td>
+        <td><p>The same <span class="xref">DiskCardGame.RegionData</span> so a chain can continue.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Regions_RegionExtensions_AddConsumableItems_" data-uid="InscryptionAPI.Regions.RegionExtensions.AddConsumableItems*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Regions_RegionExtensions_AddConsumableItems_DiskCardGame_RegionData_DiskCardGame_ConsumableItemData___" data-uid="InscryptionAPI.Regions.RegionExtensions.AddConsumableItems(DiskCardGame.RegionData,DiskCardGame.ConsumableItemData[])">
+  AddConsumableItems(RegionData, params ConsumableItemData[])
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Regions/RegionExtensions.cs/#L122"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Adds consumables to this region.<br>
+This only applies to consumables that are <span class="xref">DiskCardGame.ConsumableItemData.regionSpecific</span>.
+Adding non-region-specific consumables will increase the probability of the consumable appearing.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Regions_RegionExtensions_AddConsumableItems_DiskCardGame_RegionData_DiskCardGame_ConsumableItemData____syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static RegionData AddConsumableItems(this RegionData region, params ConsumableItemData[] consumables)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">RegionData</span>
+          </div>
+          <div class="parametername">
+          region
+          </div>
+        </td>
+        <td><p>The <span class="xref">DiskCardGame.RegionData</span> to access.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">ConsumableItemData</span>[]
+          </div>
+          <div class="parametername">
+          consumables
+          </div>
+        </td>
+        <td><p>Names of items to appear in this region.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><span class="xref">RegionData</span></td>
+        <td><p>The same <span class="xref">DiskCardGame.RegionData</span> so a chain can continue.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Regions_RegionExtensions_AddConsumableItems_" data-uid="InscryptionAPI.Regions.RegionExtensions.AddConsumableItems*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Regions_RegionExtensions_AddConsumableItems_DiskCardGame_RegionData_System_String___" data-uid="InscryptionAPI.Regions.RegionExtensions.AddConsumableItems(DiskCardGame.RegionData,System.String[])">
+  AddConsumableItems(RegionData, params string[])
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Regions/RegionExtensions.cs/#L104"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Adds consumables to this region.<br>
+This only applies to consumables that are <span class="xref">DiskCardGame.ConsumableItemData.regionSpecific</span>.
+Adding non-region-specific consumables will increase the probability of the consumable appearing.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Regions_RegionExtensions_AddConsumableItems_DiskCardGame_RegionData_System_String____syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static RegionData AddConsumableItems(this RegionData region, params string[] consumables)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">RegionData</span>
+          </div>
+          <div class="parametername">
+          region
+          </div>
+        </td>
+        <td><p>The <span class="xref">DiskCardGame.RegionData</span> to access.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>[]
+          </div>
+          <div class="parametername">
+          consumables
+          </div>
+        </td>
+        <td><p>Names of items to appear in this region.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><span class="xref">RegionData</span></td>
+        <td><p>The same <span class="xref">DiskCardGame.RegionData</span> so a chain can continue.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Regions_RegionExtensions_AddDominantTribes_" data-uid="InscryptionAPI.Regions.RegionExtensions.AddDominantTribes*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Regions_RegionExtensions_AddDominantTribes_DiskCardGame_RegionData_DiskCardGame_Tribe___" data-uid="InscryptionAPI.Regions.RegionExtensions.AddDominantTribes(DiskCardGame.RegionData,DiskCardGame.Tribe[])">
+  AddDominantTribes(RegionData, params Tribe[])
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Regions/RegionExtensions.cs/#L140"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Adds dominant tribes to this region.<br>
+One of three normal card choices is guaranteed to contain a card from the region's dominant tribes.<br>
+Every region must have at least one dominant tribe.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Regions_RegionExtensions_AddDominantTribes_DiskCardGame_RegionData_DiskCardGame_Tribe____syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static RegionData AddDominantTribes(this RegionData region, params Tribe[] tribes)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">RegionData</span>
+          </div>
+          <div class="parametername">
+          region
+          </div>
+        </td>
+        <td><p>The <span class="xref">DiskCardGame.RegionData</span> to access.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">Tribe</span>[]
+          </div>
+          <div class="parametername">
+          tribes
+          </div>
+        </td>
+        <td><p>The tribes to add.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><span class="xref">RegionData</span></td>
+        <td><p>The same <span class="xref">DiskCardGame.RegionData</span> so a chain can continue.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Regions_RegionExtensions_AddEncounters_" data-uid="InscryptionAPI.Regions.RegionExtensions.AddEncounters*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Regions_RegionExtensions_AddEncounters_DiskCardGame_RegionData_DiskCardGame_EncounterBlueprintData___" data-uid="InscryptionAPI.Regions.RegionExtensions.AddEncounters(DiskCardGame.RegionData,DiskCardGame.EncounterBlueprintData[])">
+  AddEncounters(RegionData, params EncounterBlueprintData[])
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Regions/RegionExtensions.cs/#L195"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Adds normal (card battle node) encounters to this region.<br>
+Every region with battles needs at least one encounter.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Regions_RegionExtensions_AddEncounters_DiskCardGame_RegionData_DiskCardGame_EncounterBlueprintData____syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static RegionData AddEncounters(this RegionData region, params EncounterBlueprintData[] encounters)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">RegionData</span>
+          </div>
+          <div class="parametername">
+          region
+          </div>
+        </td>
+        <td><p>The <span class="xref">DiskCardGame.RegionData</span> to access.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">EncounterBlueprintData</span>[]
+          </div>
+          <div class="parametername">
+          encounters
+          </div>
+        </td>
+        <td><p>The encounters to add.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><span class="xref">RegionData</span></td>
+        <td><p>The same <span class="xref">DiskCardGame.RegionData</span> so a chain can continue.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Regions_RegionExtensions_AddFillerScenery_" data-uid="InscryptionAPI.Regions.RegionExtensions.AddFillerScenery*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Regions_RegionExtensions_AddFillerScenery_DiskCardGame_RegionData_DiskCardGame_FillerSceneryEntry___" data-uid="InscryptionAPI.Regions.RegionExtensions.AddFillerScenery(DiskCardGame.RegionData,DiskCardGame.FillerSceneryEntry[])">
+  AddFillerScenery(RegionData, params FillerSceneryEntry[])
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Regions/RegionExtensions.cs/#L363"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Sets the data used for this region's map's filler scenery objects.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Regions_RegionExtensions_AddFillerScenery_DiskCardGame_RegionData_DiskCardGame_FillerSceneryEntry____syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static RegionData AddFillerScenery(this RegionData region, params FillerSceneryEntry[] fillerScenery)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">RegionData</span>
+          </div>
+          <div class="parametername">
+          region
+          </div>
+        </td>
+        <td><p>The <span class="xref">DiskCardGame.RegionData</span> to access.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">FillerSceneryEntry</span>[]
+          </div>
+          <div class="parametername">
+          fillerScenery
+          </div>
+        </td>
+        <td><p>The data for determining what objects are used to fill the map's filler scenery.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><span class="xref">RegionData</span></td>
+        <td><p>The same <span class="xref">DiskCardGame.RegionData</span> so a chain can continue.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Regions_RegionExtensions_AddLikelyCards_" data-uid="InscryptionAPI.Regions.RegionExtensions.AddLikelyCards*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Regions_RegionExtensions_AddLikelyCards_DiskCardGame_RegionData_System_String___" data-uid="InscryptionAPI.Regions.RegionExtensions.AddLikelyCards(DiskCardGame.RegionData,System.String[])">
+  AddLikelyCards(RegionData, params string[])
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Regions/RegionExtensions.cs/#L82"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Adds cards that are more likely to appear in this region's choice nodes.<br>
+Likely cards still require the <span class="xref">DiskCardGame.CardMetaCategory.ChoiceNode</span> metacategory.<br>
+One of three normal card choices is guaranteed to contain a card from the region's likely cards.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Regions_RegionExtensions_AddLikelyCards_DiskCardGame_RegionData_System_String____syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static RegionData AddLikelyCards(this RegionData region, params string[] cards)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">RegionData</span>
+          </div>
+          <div class="parametername">
+          region
+          </div>
+        </td>
+        <td><p>The <span class="xref">DiskCardGame.RegionData</span> to access.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>[]
+          </div>
+          <div class="parametername">
+          cards
+          </div>
+        </td>
+        <td><p>The likely cards to add.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><span class="xref">RegionData</span></td>
+        <td><p>The same <span class="xref">DiskCardGame.RegionData</span> so a chain can continue.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Regions_RegionExtensions_AddScarceScenery_" data-uid="InscryptionAPI.Regions.RegionExtensions.AddScarceScenery*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Regions_RegionExtensions_AddScarceScenery_DiskCardGame_RegionData_DiskCardGame_ScarceSceneryEntry___" data-uid="InscryptionAPI.Regions.RegionExtensions.AddScarceScenery(DiskCardGame.RegionData,DiskCardGame.ScarceSceneryEntry[])">
+  AddScarceScenery(RegionData, params ScarceSceneryEntry[])
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Regions/RegionExtensions.cs/#L379"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Sets the data used for this region's map's scarce scenery objects.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Regions_RegionExtensions_AddScarceScenery_DiskCardGame_RegionData_DiskCardGame_ScarceSceneryEntry____syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static RegionData AddScarceScenery(this RegionData region, params ScarceSceneryEntry[] scarceScenery)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">RegionData</span>
+          </div>
+          <div class="parametername">
+          region
+          </div>
+        </td>
+        <td><p>The <span class="xref">DiskCardGame.RegionData</span> to access.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">ScarceSceneryEntry</span>[]
+          </div>
+          <div class="parametername">
+          scarceScenery
+          </div>
+        </td>
+        <td><p>The data for determining what objects are used to fill the map's scarce scenery.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><span class="xref">RegionData</span></td>
+        <td><p>The same <span class="xref">DiskCardGame.RegionData</span> so a chain can continue.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Regions_RegionExtensions_AddTerrainCards_" data-uid="InscryptionAPI.Regions.RegionExtensions.AddTerrainCards*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Regions_RegionExtensions_AddTerrainCards_DiskCardGame_RegionData_System_String___" data-uid="InscryptionAPI.Regions.RegionExtensions.AddTerrainCards(DiskCardGame.RegionData,System.String[])">
+  AddTerrainCards(RegionData, params string[])
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Regions/RegionExtensions.cs/#L60"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Adds terrain cards to this region.<br>
+Terrain cards require the <a class="xref" href="https://docs.unity3d.com/2019.4/Documentation/ScriptReference/Terrain.html">Terrain</a> trait to appear.<br>
+Every region must have at least one valid terrain card.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Regions_RegionExtensions_AddTerrainCards_DiskCardGame_RegionData_System_String____syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static RegionData AddTerrainCards(this RegionData region, params string[] cards)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">RegionData</span>
+          </div>
+          <div class="parametername">
+          region
+          </div>
+        </td>
+        <td><p>The <span class="xref">DiskCardGame.RegionData</span> to access.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>[]
+          </div>
+          <div class="parametername">
+          cards
+          </div>
+        </td>
+        <td><p>The terrain cards to add.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><span class="xref">RegionData</span></td>
+        <td><p>The same <span class="xref">DiskCardGame.RegionData</span> so a chain can continue.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Regions_RegionExtensions_Build_" data-uid="InscryptionAPI.Regions.RegionExtensions.Build*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Regions_RegionExtensions_Build_DiskCardGame_RegionData_System_Boolean_System_Boolean_System_Boolean_System_Boolean_" data-uid="InscryptionAPI.Regions.RegionExtensions.Build(DiskCardGame.RegionData,System.Boolean,System.Boolean,System.Boolean,System.Boolean)">
+  Build(RegionData, bool, bool, bool, bool)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Regions/RegionExtensions.cs/#L438"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Validates the region and outputs console warnings if it's missing any important data.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Regions_RegionExtensions_Build_DiskCardGame_RegionData_System_Boolean_System_Boolean_System_Boolean_System_Boolean__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static RegionData Build(this RegionData region, bool ignoreTerrainWarning = false, bool ignoreTribesWarning = false, bool ignoreEncountersWarning = false, bool ignoreBossesWarning = false)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">RegionData</span>
+          </div>
+          <div class="parametername">
+          region
+          </div>
+        </td>
+        <td><p>The <span class="xref">DiskCardGame.RegionData</span> to access.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>
+          </div>
+          <div class="parametername">
+          ignoreTerrainWarning
+          </div>
+        </td>
+        <td><p>Whether or not the API should output a console warning when this region has no terrain cards.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>
+          </div>
+          <div class="parametername">
+          ignoreTribesWarning
+          </div>
+        </td>
+        <td><p>Whether or not the API should output a console warning when this region has no dominant tribes.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>
+          </div>
+          <div class="parametername">
+          ignoreEncountersWarning
+          </div>
+        </td>
+        <td><p>Whether or not the API should output a console warning when this region has no encounters.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>
+          </div>
+          <div class="parametername">
+          ignoreBossesWarning
+          </div>
+        </td>
+        <td><p>Whether or not the API should output a console warning when this region has no bosses.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><span class="xref">RegionData</span></td>
+        <td><p>The same <span class="xref">DiskCardGame.RegionData</span> so a chain can continue.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Regions_RegionExtensions_CreateEncounter_" data-uid="InscryptionAPI.Regions.RegionExtensions.CreateEncounter*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Regions_RegionExtensions_CreateEncounter_DiskCardGame_RegionData_System_String_" data-uid="InscryptionAPI.Regions.RegionExtensions.CreateEncounter(DiskCardGame.RegionData,System.String)">
+  CreateEncounter(RegionData, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Regions/RegionExtensions.cs/#L181"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Creates a new encounter for this region and returns the builder.<br>
+Every region with battles needs at least one encounter.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Regions_RegionExtensions_CreateEncounter_DiskCardGame_RegionData_System_String__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static EncounterBuilderBlueprintData CreateEncounter(this RegionData region, string name = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">RegionData</span>
+          </div>
+          <div class="parametername">
+          region
+          </div>
+        </td>
+        <td><p>The <span class="xref">DiskCardGame.RegionData</span> to access.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>
+          </div>
+          <div class="parametername">
+          name
+          </div>
+        </td>
+        <td><p>The name for the encounter.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><a class="xref" href="InscryptionAPI.Encounters.EncounterBuilderBlueprintData.html">EncounterBuilderBlueprintData</a></td>
+        <td><p>The created encounter data.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Regions_RegionExtensions_RegionByName_" data-uid="InscryptionAPI.Regions.RegionExtensions.RegionByName*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Regions_RegionExtensions_RegionByName_System_Collections_Generic_IEnumerable_DiskCardGame_RegionData__System_String_" data-uid="InscryptionAPI.Regions.RegionExtensions.RegionByName(System.Collections.Generic.IEnumerable{DiskCardGame.RegionData},System.String)">
+  RegionByName(IEnumerable&lt;RegionData&gt;, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Regions/RegionExtensions.cs/#L38"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Retrieves the <span class="xref">DiskCardGame.RegionData</span> with the given name.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Regions_RegionExtensions_RegionByName_System_Collections_Generic_IEnumerable_DiskCardGame_RegionData__System_String__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static RegionData RegionByName(this IEnumerable&lt;RegionData&gt; regions, string name)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<span class="xref">RegionData</span>&gt;
+          </div>
+          <div class="parametername">
+          regions
+          </div>
+        </td>
+        <td><p>Collection of <span class="xref">DiskCardGame.RegionData</span> objects to search for.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>
+          </div>
+          <div class="parametername">
+          name
+          </div>
+        </td>
+        <td><p>Region name to look for.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><span class="xref">RegionData</span></td>
+        <td><p>The <span class="xref">DiskCardGame.RegionData</span> with the given name, or null if one couldn't be found.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Regions_RegionExtensions_SetAmbientLoopId_" data-uid="InscryptionAPI.Regions.RegionExtensions.SetAmbientLoopId*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Regions_RegionExtensions_SetAmbientLoopId_DiskCardGame_RegionData_System_String_" data-uid="InscryptionAPI.Regions.RegionExtensions.SetAmbientLoopId(DiskCardGame.RegionData,System.String)">
+  SetAmbientLoopId(RegionData, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Regions/RegionExtensions.cs/#L351"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Sets the music loop ID for this region.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Regions_RegionExtensions_SetAmbientLoopId_DiskCardGame_RegionData_System_String__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static RegionData SetAmbientLoopId(this RegionData region, string id)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">RegionData</span>
+          </div>
+          <div class="parametername">
+          region
+          </div>
+        </td>
+        <td><p>The <span class="xref">DiskCardGame.RegionData</span> to access.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>
+          </div>
+          <div class="parametername">
+          id
+          </div>
+        </td>
+        <td><p>The music ID to use.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><span class="xref">RegionData</span></td>
+        <td><p>The same <span class="xref">DiskCardGame.RegionData</span> so a chain can continue.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Regions_RegionExtensions_SetBoardColor_" data-uid="InscryptionAPI.Regions.RegionExtensions.SetBoardColor*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Regions_RegionExtensions_SetBoardColor_DiskCardGame_RegionData_UnityEngine_Color_" data-uid="InscryptionAPI.Regions.RegionExtensions.SetBoardColor(DiskCardGame.RegionData,UnityEngine.Color)">
+  SetBoardColor(RegionData, Color)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Regions/RegionExtensions.cs/#L156"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Sets this region's board lighting colour.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Regions_RegionExtensions_SetBoardColor_DiskCardGame_RegionData_UnityEngine_Color__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static RegionData SetBoardColor(this RegionData region, Color color)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">RegionData</span>
+          </div>
+          <div class="parametername">
+          region
+          </div>
+        </td>
+        <td><p>The <span class="xref">DiskCardGame.RegionData</span> to access.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://docs.unity3d.com/2019.4/Documentation/ScriptReference/Color.html">Color</a>
+          </div>
+          <div class="parametername">
+          color
+          </div>
+        </td>
+        <td><p>The colour to set the board lighting to.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><span class="xref">RegionData</span></td>
+        <td><p>The same <span class="xref">DiskCardGame.RegionData</span> so a chain can continue.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Regions_RegionExtensions_SetBossPrepCondition_" data-uid="InscryptionAPI.Regions.RegionExtensions.SetBossPrepCondition*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Regions_RegionExtensions_SetBossPrepCondition_DiskCardGame_RegionData_DiskCardGame_StoryEventCondition_" data-uid="InscryptionAPI.Regions.RegionExtensions.SetBossPrepCondition(DiskCardGame.RegionData,DiskCardGame.StoryEventCondition)">
+  SetBossPrepCondition(RegionData, StoryEventCondition)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Regions/RegionExtensions.cs/#L224"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Sets the boss prep encounter condition for this region.
+If this condition is not met, the 'boss prep encounter' will not appear.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Regions_RegionExtensions_SetBossPrepCondition_DiskCardGame_RegionData_DiskCardGame_StoryEventCondition__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static RegionData SetBossPrepCondition(this RegionData region, StoryEventCondition condition)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">RegionData</span>
+          </div>
+          <div class="parametername">
+          region
+          </div>
+        </td>
+        <td><p>The <span class="xref">DiskCardGame.RegionData</span> to access.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">StoryEventCondition</span>
+          </div>
+          <div class="parametername">
+          condition
+          </div>
+        </td>
+        <td><p>The condition that needs to be fulfilled.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><span class="xref">RegionData</span></td>
+        <td><p>The same <span class="xref">DiskCardGame.RegionData</span> so a chain can continue.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Regions_RegionExtensions_SetBossPrepEncounter_" data-uid="InscryptionAPI.Regions.RegionExtensions.SetBossPrepEncounter*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Regions_RegionExtensions_SetBossPrepEncounter_DiskCardGame_RegionData_DiskCardGame_EncounterBlueprintData_" data-uid="InscryptionAPI.Regions.RegionExtensions.SetBossPrepEncounter(DiskCardGame.RegionData,DiskCardGame.EncounterBlueprintData)">
+  SetBossPrepEncounter(RegionData, EncounterBlueprintData)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Regions/RegionExtensions.cs/#L237"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Sets the boss prep encounter for this region.
+The boss prep encounter is the final battle node in the region, before the boss.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Regions_RegionExtensions_SetBossPrepEncounter_DiskCardGame_RegionData_DiskCardGame_EncounterBlueprintData__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static RegionData SetBossPrepEncounter(this RegionData region, EncounterBlueprintData encounter)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">RegionData</span>
+          </div>
+          <div class="parametername">
+          region
+          </div>
+        </td>
+        <td><p>The <span class="xref">DiskCardGame.RegionData</span> to access.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">EncounterBlueprintData</span>
+          </div>
+          <div class="parametername">
+          encounter
+          </div>
+        </td>
+        <td><p>The encounter to set.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><span class="xref">RegionData</span></td>
+        <td><p>The same <span class="xref">DiskCardGame.RegionData</span> so a chain can continue.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Regions_RegionExtensions_SetCanAppearRandomly_" data-uid="InscryptionAPI.Regions.RegionExtensions.SetCanAppearRandomly*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Regions_RegionExtensions_SetCanAppearRandomly_DiskCardGame_RegionData_System_Boolean_" data-uid="InscryptionAPI.Regions.RegionExtensions.SetCanAppearRandomly(DiskCardGame.RegionData,System.Boolean)">
+  SetCanAppearRandomly(RegionData, bool)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Regions/RegionExtensions.cs/#L21"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>If the created region will be added to the pool of regions that can appear in a run.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Regions_RegionExtensions_SetCanAppearRandomly_DiskCardGame_RegionData_System_Boolean__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static RegionData SetCanAppearRandomly(this RegionData data, bool canAppear)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">RegionData</span>
+          </div>
+          <div class="parametername">
+          data
+          </div>
+        </td>
+        <td><p>The <span class="xref">DiskCardGame.RegionData</span> for the region we are modifying.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>
+          </div>
+          <div class="parametername">
+          canAppear
+          </div>
+        </td>
+        <td><p>If the created region will be added to the pool of regions that can appear in a run.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><span class="xref">RegionData</span></td>
+        <td><p>The same <span class="xref">DiskCardGame.RegionData</span> so a chain can continue.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Regions_RegionExtensions_SetCardsColor_" data-uid="InscryptionAPI.Regions.RegionExtensions.SetCardsColor*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Regions_RegionExtensions_SetCardsColor_DiskCardGame_RegionData_UnityEngine_Color_" data-uid="InscryptionAPI.Regions.RegionExtensions.SetCardsColor(DiskCardGame.RegionData,UnityEngine.Color)">
+  SetCardsColor(RegionData, Color)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Regions/RegionExtensions.cs/#L168"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Sets this region's card lighting colour.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Regions_RegionExtensions_SetCardsColor_DiskCardGame_RegionData_UnityEngine_Color__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static RegionData SetCardsColor(this RegionData region, Color color)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">RegionData</span>
+          </div>
+          <div class="parametername">
+          region
+          </div>
+        </td>
+        <td><p>The <span class="xref">DiskCardGame.RegionData</span> to access.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://docs.unity3d.com/2019.4/Documentation/ScriptReference/Color.html">Color</a>
+          </div>
+          <div class="parametername">
+          color
+          </div>
+        </td>
+        <td><p>The colour to set the card lighting to.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><span class="xref">RegionData</span></td>
+        <td><p>The same <span class="xref">DiskCardGame.RegionData</span> so a chain can continue.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Regions_RegionExtensions_SetDustParticlesEnabled_" data-uid="InscryptionAPI.Regions.RegionExtensions.SetDustParticlesEnabled*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Regions_RegionExtensions_SetDustParticlesEnabled_DiskCardGame_RegionData_System_Boolean_" data-uid="InscryptionAPI.Regions.RegionExtensions.SetDustParticlesEnabled(DiskCardGame.RegionData,System.Boolean)">
+  SetDustParticlesEnabled(RegionData, bool)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Regions/RegionExtensions.cs/#L268"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Sets whether or not dust particles should appear on the map while in this region.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Regions_RegionExtensions_SetDustParticlesEnabled_DiskCardGame_RegionData_System_Boolean__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static RegionData SetDustParticlesEnabled(this RegionData region, bool enabled)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">RegionData</span>
+          </div>
+          <div class="parametername">
+          region
+          </div>
+        </td>
+        <td><p>The <span class="xref">DiskCardGame.RegionData</span> to access.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>
+          </div>
+          <div class="parametername">
+          enabled
+          </div>
+        </td>
+        <td><p>If dust particles should appear while in this region.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><span class="xref">RegionData</span></td>
+        <td><p>The same <span class="xref">DiskCardGame.RegionData</span> so a chain can continue.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Regions_RegionExtensions_SetFogAlpha_" data-uid="InscryptionAPI.Regions.RegionExtensions.SetFogAlpha*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Regions_RegionExtensions_SetFogAlpha_DiskCardGame_RegionData_System_Single_" data-uid="InscryptionAPI.Regions.RegionExtensions.SetFogAlpha(DiskCardGame.RegionData,System.Single)">
+  SetFogAlpha(RegionData, float)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Regions/RegionExtensions.cs/#L292"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Sets the fog's alpha value.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Regions_RegionExtensions_SetFogAlpha_DiskCardGame_RegionData_System_Single__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static RegionData SetFogAlpha(this RegionData region, float alpha)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">RegionData</span>
+          </div>
+          <div class="parametername">
+          region
+          </div>
+        </td>
+        <td><p>The <span class="xref">DiskCardGame.RegionData</span> to access.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>
+          </div>
+          <div class="parametername">
+          alpha
+          </div>
+        </td>
+        <td><p>How opaque/transparent the fog should be. Value ranges from [0.0, 1.0]</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><span class="xref">RegionData</span></td>
+        <td><p>The same <span class="xref">DiskCardGame.RegionData</span> so a chain can continue.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Regions_RegionExtensions_SetFogEnabled_" data-uid="InscryptionAPI.Regions.RegionExtensions.SetFogEnabled*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Regions_RegionExtensions_SetFogEnabled_DiskCardGame_RegionData_System_Boolean_" data-uid="InscryptionAPI.Regions.RegionExtensions.SetFogEnabled(DiskCardGame.RegionData,System.Boolean)">
+  SetFogEnabled(RegionData, bool)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Regions/RegionExtensions.cs/#L280"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Sets whether or not fog should appear on the map while in this region.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Regions_RegionExtensions_SetFogEnabled_DiskCardGame_RegionData_System_Boolean__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static RegionData SetFogEnabled(this RegionData region, bool enabled)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">RegionData</span>
+          </div>
+          <div class="parametername">
+          region
+          </div>
+        </td>
+        <td><p>The <span class="xref">DiskCardGame.RegionData</span> to access.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>
+          </div>
+          <div class="parametername">
+          enabled
+          </div>
+        </td>
+        <td><p>If fog should appear while in this region.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><span class="xref">RegionData</span></td>
+        <td><p>The same <span class="xref">DiskCardGame.RegionData</span> so a chain can continue.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Regions_RegionExtensions_SetFogProfile_" data-uid="InscryptionAPI.Regions.RegionExtensions.SetFogProfile*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Regions_RegionExtensions_SetFogProfile_DiskCardGame_RegionData_VolumetricFogAndMist_VolumetricFogProfile_" data-uid="InscryptionAPI.Regions.RegionExtensions.SetFogProfile(DiskCardGame.RegionData,VolumetricFogAndMist.VolumetricFogProfile)">
+  SetFogProfile(RegionData, VolumetricFogProfile)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Regions/RegionExtensions.cs/#L395"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Sets the data used for how map fog should appear in this region.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Regions_RegionExtensions_SetFogProfile_DiskCardGame_RegionData_VolumetricFogAndMist_VolumetricFogProfile__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static RegionData SetFogProfile(this RegionData region, VolumetricFogProfile fogProfile)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">RegionData</span>
+          </div>
+          <div class="parametername">
+          region
+          </div>
+        </td>
+        <td><p>The <span class="xref">DiskCardGame.RegionData</span> to access.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">VolumetricFogProfile</span>
+          </div>
+          <div class="parametername">
+          fogProfile
+          </div>
+        </td>
+        <td><p>The description object that controls how the fog appears.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><span class="xref">RegionData</span></td>
+        <td><p>The same <span class="xref">DiskCardGame.RegionData</span> so a chain can continue.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Regions_RegionExtensions_SetMapAlbedo_" data-uid="InscryptionAPI.Regions.RegionExtensions.SetMapAlbedo*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Regions_RegionExtensions_SetMapAlbedo_DiskCardGame_RegionData_UnityEngine_Texture_" data-uid="InscryptionAPI.Regions.RegionExtensions.SetMapAlbedo(DiskCardGame.RegionData,UnityEngine.Texture)">
+  SetMapAlbedo(RegionData, Texture)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Regions/RegionExtensions.cs/#L407"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Sets the albedo texture for this region's map.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Regions_RegionExtensions_SetMapAlbedo_DiskCardGame_RegionData_UnityEngine_Texture__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static RegionData SetMapAlbedo(this RegionData region, Texture mapAlbedo)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">RegionData</span>
+          </div>
+          <div class="parametername">
+          region
+          </div>
+        </td>
+        <td><p>The <span class="xref">DiskCardGame.RegionData</span> to access.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://docs.unity3d.com/2019.4/Documentation/ScriptReference/Texture.html">Texture</a>
+          </div>
+          <div class="parametername">
+          mapAlbedo
+          </div>
+        </td>
+        <td><p>The texture used for the map's albedo..</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><span class="xref">RegionData</span></td>
+        <td><p>The same <span class="xref">DiskCardGame.RegionData</span> so a chain can continue.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Regions_RegionExtensions_SetMapEmission_" data-uid="InscryptionAPI.Regions.RegionExtensions.SetMapEmission*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Regions_RegionExtensions_SetMapEmission_DiskCardGame_RegionData_UnityEngine_Texture_" data-uid="InscryptionAPI.Regions.RegionExtensions.SetMapEmission(DiskCardGame.RegionData,UnityEngine.Texture)">
+  SetMapEmission(RegionData, Texture)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Regions/RegionExtensions.cs/#L304"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Sets the emission texture for this region's map object.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Regions_RegionExtensions_SetMapEmission_DiskCardGame_RegionData_UnityEngine_Texture__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static RegionData SetMapEmission(this RegionData region, Texture texture)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">RegionData</span>
+          </div>
+          <div class="parametername">
+          region
+          </div>
+        </td>
+        <td><p>The <span class="xref">DiskCardGame.RegionData</span> to access.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://docs.unity3d.com/2019.4/Documentation/ScriptReference/Texture.html">Texture</a>
+          </div>
+          <div class="parametername">
+          texture
+          </div>
+        </td>
+        <td><p>The <a class="xref" href="https://docs.unity3d.com/2019.4/Documentation/ScriptReference/Texture.html">Texture</a> to use for the map emission.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><span class="xref">RegionData</span></td>
+        <td><p>The same <span class="xref">DiskCardGame.RegionData</span> so a chain can continue.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Regions_RegionExtensions_SetMapEmission_" data-uid="InscryptionAPI.Regions.RegionExtensions.SetMapEmission*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Regions_RegionExtensions_SetMapEmission_DiskCardGame_RegionData_UnityEngine_Texture2D_" data-uid="InscryptionAPI.Regions.RegionExtensions.SetMapEmission(DiskCardGame.RegionData,UnityEngine.Texture2D)">
+  SetMapEmission(RegionData, Texture2D)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Regions/RegionExtensions.cs/#L315"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Sets the emission texture for this region's map object.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Regions_RegionExtensions_SetMapEmission_DiskCardGame_RegionData_UnityEngine_Texture2D__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static RegionData SetMapEmission(this RegionData region, Texture2D texture)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">RegionData</span>
+          </div>
+          <div class="parametername">
+          region
+          </div>
+        </td>
+        <td><p>The <span class="xref">DiskCardGame.RegionData</span> to access.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://docs.unity3d.com/2019.4/Documentation/ScriptReference/Texture2D.html">Texture2D</a>
+          </div>
+          <div class="parametername">
+          texture
+          </div>
+        </td>
+        <td><p>The <a class="xref" href="https://docs.unity3d.com/2019.4/Documentation/ScriptReference/Texture2D.html">Texture2D</a> to use for the map emission.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><span class="xref">RegionData</span></td>
+        <td><p>The same <span class="xref">DiskCardGame.RegionData</span> so a chain can continue.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Regions_RegionExtensions_SetMapEmissionColor_" data-uid="InscryptionAPI.Regions.RegionExtensions.SetMapEmissionColor*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Regions_RegionExtensions_SetMapEmissionColor_DiskCardGame_RegionData_UnityEngine_Color_" data-uid="InscryptionAPI.Regions.RegionExtensions.SetMapEmissionColor(DiskCardGame.RegionData,UnityEngine.Color)">
+  SetMapEmissionColor(RegionData, Color)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Regions/RegionExtensions.cs/#L327"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Sets the map emission's colour.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Regions_RegionExtensions_SetMapEmissionColor_DiskCardGame_RegionData_UnityEngine_Color__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static RegionData SetMapEmissionColor(this RegionData region, Color color)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">RegionData</span>
+          </div>
+          <div class="parametername">
+          region
+          </div>
+        </td>
+        <td><p>The <span class="xref">DiskCardGame.RegionData</span> to access.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://docs.unity3d.com/2019.4/Documentation/ScriptReference/Color.html">Color</a>
+          </div>
+          <div class="parametername">
+          color
+          </div>
+        </td>
+        <td><p>The colour to use for the map emission.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><span class="xref">RegionData</span></td>
+        <td><p>The same <span class="xref">DiskCardGame.RegionData</span> so a chain can continue.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Regions_RegionExtensions_SetMapParticlesPrefabs_" data-uid="InscryptionAPI.Regions.RegionExtensions.SetMapParticlesPrefabs*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Regions_RegionExtensions_SetMapParticlesPrefabs_DiskCardGame_RegionData_UnityEngine_GameObject___" data-uid="InscryptionAPI.Regions.RegionExtensions.SetMapParticlesPrefabs(DiskCardGame.RegionData,UnityEngine.GameObject[])">
+  SetMapParticlesPrefabs(RegionData, params GameObject[])
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Regions/RegionExtensions.cs/#L419"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Sets the prefab objects for this particles on this region's map.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Regions_RegionExtensions_SetMapParticlesPrefabs_DiskCardGame_RegionData_UnityEngine_GameObject____syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static RegionData SetMapParticlesPrefabs(this RegionData region, params GameObject[] particles)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">RegionData</span>
+          </div>
+          <div class="parametername">
+          region
+          </div>
+        </td>
+        <td><p>The <span class="xref">DiskCardGame.RegionData</span> to access.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://docs.unity3d.com/2019.4/Documentation/ScriptReference/GameObject.html">GameObject</a>[]
+          </div>
+          <div class="parametername">
+          particles
+          </div>
+        </td>
+        <td><p>The objects used for the particles on the map.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><span class="xref">RegionData</span></td>
+        <td><p>The same <span class="xref">DiskCardGame.RegionData</span> so a chain can continue.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Regions_RegionExtensions_SetName_" data-uid="InscryptionAPI.Regions.RegionExtensions.SetName*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Regions_RegionExtensions_SetName_DiskCardGame_RegionData_System_String_" data-uid="InscryptionAPI.Regions.RegionExtensions.SetName(DiskCardGame.RegionData,System.String)">
+  SetName(RegionData, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Regions/RegionExtensions.cs/#L46"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Sets the given <span class="xref">DiskCardGame.RegionData</span>'s internal name.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Regions_RegionExtensions_SetName_DiskCardGame_RegionData_System_String__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static RegionData SetName(this RegionData region, string name)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">RegionData</span>
+          </div>
+          <div class="parametername">
+          region
+          </div>
+        </td>
+        <td><p>The <span class="xref">DiskCardGame.RegionData</span> to access.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>
+          </div>
+          <div class="parametername">
+          name
+          </div>
+        </td>
+        <td><p>The name of the region.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><span class="xref">RegionData</span></td>
+        <td><p>The same <span class="xref">DiskCardGame.RegionData</span> so a chain can continue.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Regions_RegionExtensions_SetSilenceCabinAmbience_" data-uid="InscryptionAPI.Regions.RegionExtensions.SetSilenceCabinAmbience*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Regions_RegionExtensions_SetSilenceCabinAmbience_DiskCardGame_RegionData_System_Boolean_" data-uid="InscryptionAPI.Regions.RegionExtensions.SetSilenceCabinAmbience(DiskCardGame.RegionData,System.Boolean)">
+  SetSilenceCabinAmbience(RegionData, bool)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Regions/RegionExtensions.cs/#L339"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Sets if this region should have no ambience.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Regions_RegionExtensions_SetSilenceCabinAmbience_DiskCardGame_RegionData_System_Boolean__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static RegionData SetSilenceCabinAmbience(this RegionData region, bool enabled)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">RegionData</span>
+          </div>
+          <div class="parametername">
+          region
+          </div>
+        </td>
+        <td><p>The <span class="xref">DiskCardGame.RegionData</span> to access.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>
+          </div>
+          <div class="parametername">
+          enabled
+          </div>
+        </td>
+        <td><p>If the ambient music should be replaced with silence.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><span class="xref">RegionData</span></td>
+        <td><p>The same <span class="xref">DiskCardGame.RegionData</span> so a chain can continue.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+        </div>
+
+        <div class="affix">
+            <nav id="affix"></nav>
+        </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+        <div class="container-xxl">
+            <div class="flex-fill">
+                
+                <span>
+                    Made with <a href="https://dotnet.github.io/docfx">docfx</a>
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const fontSettings = [
+            {
+                type: 'document',
+                selector: document.getElementById('document-font-selector'),
+                input: document.getElementById('document-font-custom')
+            },
+            {
+                type: 'code',
+                selector: document.getElementById('code-font-selector'),
+                input: document.getElementById('code-font-custom')
+            }
+        ];
+
+        const fontRoot = document.documentElement;
+
+        function applyFont(type, font) {
+            const storageKey = `docfx-${type}-font`;
+
+            localStorage.setItem(storageKey, font);
+            fontRoot.setAttribute(`data-${type}-font`, font);
+
+            if (font !== 'custom') {
+                fontRoot.style.removeProperty(`--${type}-font`);
+                return;
+            }
+
+            const setting = fontSettings.find(setting => setting.type === type);
+            const customFont = setting?.input.value.trim() || '';
+
+            if (customFont && CSS.supports('font-family', JSON.stringify(customFont))) {
+                fontRoot.style.setProperty(
+                    `--${type}-font`,
+                    `${JSON.stringify(customFont)}, system-ui, sans-serif`
+                );
+
+                localStorage.setItem(`docfx-${type}-font-custom`, customFont);
+            } else {
+                fontRoot.style.setProperty(`--${type}-font`, 'system-ui, sans-serif');
+            }
+        }
+
+        fontSettings.forEach(setting => {
+            const { type, selector, input } = setting;
+
+            if (!selector || !input) return;
+
+            const storageKey = `docfx-${type}-font`;
+            const customStorageKey = `docfx-${type}-font-custom`;
+
+            const currentFont = localStorage.getItem(storageKey) || 'dpcomic';
+            const customFont = localStorage.getItem(customStorageKey) || '';
+
+            selector.value = currentFont;
+            input.value = customFont;
+
+            input.hidden = currentFont !== 'custom';
+
+            selector.addEventListener('change', () => {
+                const font = selector.value;
+
+                input.hidden = font !== 'custom';
+
+                applyFont(type, font);
+
+                if (font === 'custom') {
+                    input.focus();
+                }
+            });
+
+            input.addEventListener('input', () => {
+                const customFont = input.value.trim();
+
+                localStorage.setItem(customStorageKey, customFont);
+
+                if (selector.value === 'custom') {
+                    applyFont(type, 'custom');
+                }
+            });
+        });
+    </script>
+
+    <script>
+        (() => {
+            const fontSizeAndHeightRoot = document.documentElement;
+
+            const sizeSettings = [
+                {
+                    id: 'document-font-size',
+                    output: 'document-font-size-value',
+                    storage: 'docfx-document-font-size',
+                    property: '--document-font-size',
+                    unit: 'px',
+                    defaultValue: 20,
+                    min: 12,
+                    max: 32
+                },
+                {
+                    id: 'document-line-height',
+                    output: 'document-line-height-value',
+                    storage: 'docfx-document-line-height',
+                    property: '--document-line-height',
+                    unit: '',
+                    defaultValue: 1.2,
+                    min: 1,
+                    max: 2.5
+                },
+                {
+                    id: 'document-letter-spacing',
+                    output: 'document-letter-spacing-value',
+                    storage: 'docfx-document-letter-spacing',
+                    property: '--document-letter-spacing',
+                    unit: 'px',
+                    defaultValue: 1,
+                    min: -5,
+                    max: 10
+                },
+                {
+                    id: 'document-word-spacing',
+                    output: 'document-word-spacing-value',
+                    storage: 'docfx-document-word-spacing',
+                    property: '--document-word-spacing',
+                    unit: 'px',
+                    defaultValue: 0.9,
+                    min: -5,
+                    max: 20
+                },
+                {
+                    id: 'code-font-size',
+                    output: 'code-font-size-value',
+                    storage: 'docfx-code-font-size',
+                    property: '--code-font-size',
+                    unit: 'px',
+                    defaultValue: 18,
+                    min: 10,
+                    max: 28
+                },
+                {
+                    id: 'code-line-height',
+                    output: 'code-line-height-value',
+                    storage: 'docfx-code-line-height',
+                    property: '--code-line-height',
+                    unit: '',
+                    defaultValue: 1.2,
+                    min: 1,
+                    max: 2.5
+                },
+                {
+                    id: 'code-letter-spacing',
+                    output: 'code-letter-spacing-value',
+                    storage: 'docfx-code-letter-spacing',
+                    property: '--code-letter-spacing',
+                    unit: 'px',
+                    defaultValue: 1,
+                    min: -5,
+                    max: 10
+                },
+                {
+                    id: 'code-word-spacing',
+                    output: 'code-word-spacing-value',
+                    storage: 'docfx-code-word-spacing',
+                    property: '--code-word-spacing',
+                    unit: 'px',
+                    defaultValue: 0.9,
+                    min: -5,
+                    max: 20
+                },
+                {
+                    id: 'heading-line-height',
+                    output: 'heading-line-height-value',
+                    storage: 'docfx-heading-line-height',
+                    property: '--heading-line-height',
+                    unit: '',
+                    defaultValue: 1.0,
+                    min: 1,
+                    max: 2
+                },
+                {
+                    id: 'heading-letter-spacing',
+                    output: 'heading-letter-spacing-value',
+                    storage: 'docfx-heading-letter-spacing',
+                    property: '--heading-letter-spacing',
+                    unit: 'px',
+                    defaultValue: 1,
+                    min: -5,
+                    max: 10
+                },
+                {
+                    id: 'heading-word-spacing',
+                    output: 'heading-word-spacing-value',
+                    storage: 'docfx-heading-word-spacing',
+                    property: '--heading-word-spacing',
+                    unit: 'px',
+                    defaultValue: 0.9,
+                    min: -5,
+                    max: 20
+                }
+            ];
+
+            sizeSettings.forEach(setting => {
+                const input = document.getElementById(setting.id);
+                const output = document.getElementById(setting.output);
+
+                if (!input || !output) return;
+
+                const savedValue = localStorage.getItem(setting.storage);
+                const parsedValue = savedValue === null
+                    ? setting.defaultValue
+                    : Number(savedValue);
+
+                const value = Number.isFinite(parsedValue)
+                    ? Math.min(setting.max, Math.max(setting.min, parsedValue))
+                    : setting.defaultValue;
+
+                function applyValue(value) {
+                    const formattedValue = setting.unit
+                        ? `${value}${setting.unit}`
+                        : Number(value).toFixed(1);
+
+                    input.value = value;
+                    output.textContent = formattedValue;
+
+                    fontSizeAndHeightRoot.style.setProperty(
+                        setting.property,
+                        setting.unit ? formattedValue : value
+                    );
+
+                    localStorage.setItem(setting.storage, value);
+                }
+
+                applyValue(value);
+
+                input.addEventListener('input', () => {
+                    applyValue(Number(input.value));
+                });
+            });
+        })();
+    </script>
+
+    <script>
+        (() => {
+            const navbar = document.getElementById('navbar');
+
+            if (!navbar) return;
+
+            function moveFontSettings() {
+                const fontSettings = navbar.querySelector('.font-settings-menu');
+                const themeSwitcher = navbar.querySelector('form.icons');
+
+                if (!fontSettings || !themeSwitcher) return false;
+
+                if (fontSettings.parentElement !== themeSwitcher) {
+                    themeSwitcher.appendChild(fontSettings);
+                }
+
+                return true;
+            }
+
+            if (moveFontSettings()) return;
+
+            const observer = new MutationObserver(() => {
+                if (moveFontSettings()) {
+                    observer.disconnect();
+                }
+            });
+
+            observer.observe(navbar, {
+                childList: true,
+                subtree: true
+            });
+        })();
+    </script>
+
+    <script>
+        (() => {
+            const navPanel = document.getElementById('navpanel');
+            const toggleButton = document.querySelector('[data-bs-target="#navpanel"]');
+            const toggleLabel = toggleButton?.querySelector('.navbar-toggle-label');
+
+            if (!navPanel || !toggleButton || !toggleLabel) return;
+
+            navPanel.addEventListener('shown.bs.collapse', () => {
+                toggleLabel.textContent = 'Hide Expanded Navbar';
+                toggleButton.setAttribute('aria-label', 'Hide expanded navbar');
+            });
+
+            navPanel.addEventListener('hidden.bs.collapse', () => {
+                toggleLabel.textContent = 'Show Expanded Navbar';
+                toggleButton.setAttribute('aria-label', 'Show expanded navbar');
+            });
+        })();
+    </script>
+
+    <script>
+        (() => {
+            const resetButton = document.getElementById('reset-settings');
+    
+            if (!resetButton) return;
+    
+            resetButton.addEventListener('click', () => {
+                const keys = [
+                    'docfx-document-font',
+                    'docfx-document-font-custom',
+                    'docfx-code-font',
+                    'docfx-code-font-custom',
+                    'docfx-document-font-size',
+                    'docfx-code-font-size',
+                    'docfx-document-line-height',
+                    'docfx-code-line-height',
+                    'docfx-document-letter-spacing',
+                    'docfx-document-word-spacing',
+                    'docfx-code-letter-spacing',
+                    'docfx-code-word-spacing',
+                    'docfx-heading-line-height',
+                    'docfx-heading-letter-spacing',
+                    'docfx-heading-word-spacing'
+                ];
+    
+                keys.forEach(key => localStorage.removeItem(key));
+    
+                window.location.reload();
+            });
+        })();
+    </script>
+</body>
+</html>
