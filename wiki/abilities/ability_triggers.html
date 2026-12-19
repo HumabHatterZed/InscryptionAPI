@@ -350,7 +350,159 @@
 
             <article data-uid="">
 
-<p>TRIGGERS</p>
+<p># Custom Triggers</p>
+<p>To give modders finer control over when abilities activate, the API adds a large number of custom triggers that you can add to your abilities or other trigger receivers via interfaces.</p>
+<p>It also adds a new class: <code>ExtendedAbilityBehaviour</code>, which has several of these interfaces already implemented.</p>
+<p>For comprehensive information on all custom triggers added by the API, refer to the documentation. If you want to understand the order all these triggers are called, look at the article</p>
+<p>## Passive Stat Buffs</p>
+<p>Stat icons are a unique type of ability that modify a card's attack or health. Ants are the quintessential example of stat icons in use, and with the API you can add your very own.</p>
+<p>To do this, implement the <code>IPassiveAttackBuff</code> or <code>IPassiveHealthBuff</code> and implement the required methods. <code>GetPassiveAttackBuff(PlayableCard target)</code> or <code>GetPassiveAttackBuff(PlayableCard target)</code> are the methods you will use to calculate attack and health buffs respectively.</p>
+<p>In battle, the game will iterate across all cards on the board and check whether they should receive the buffs; this is what <code>target</code> refers to: the current card being checked, and NOT just the card with the custom sigil.</p>
+<p>You will need to write the logic for determining what cards should get the buff, as well as what buff they should receive. For example, if you want the buff to only be given to the card with the custom sigil, you will need to check that <code>target</code> equals the base card.</p>
+<p>Note: you need to be very careful about how complicated the logic is in <code>GetPassiveAttackBuffs</code> and <code>GetPassiveHealthBuffs</code>.</p>
+<p>These methods will be called *every frame* for *every instance of the ability!!*</p>
+<p>If you're not careful, you could bog the game down substantially!</p>
+<p>## <code>TriggerWhenFaceDown</code></p>
+<p>The API allows you to add custom properties to an ability, using the same methods as for adding custom properties to cards.</p>
+<p>The API also allows you to control whether the ability's triggers will activate when the card is face down.</p>
+<p>You will need to override <code>TriggerWhenFaceDown</code> to return true.</p>
+<p>There are also 2 other bools you can override for more control over what triggers should activate: <code>ShouldTriggerWhenFaceDown</code>, which controls whether vanilla triggers will activate; and <code>ShouldTriggerCustomWhenFaceDown</code>, which control whether custom triggers will activate.</p>
+<p>## Modifying What Card Slots to Attack</p>
+<p>To do this, you need to override <code>RespondsToGetOpposingSlots</code> to return true (like all <code>RespondsToXXX</code> overrides, you can make this conditional), and then override <code>GetOpposingSlots</code> to return the list of card slots that your ability wants the card to attack.</p>
+<p>If you want to override the default slot (the one directly across from the card) instead of adding an additional card slot, you will need to override <code>RemoveDefaultAttackSlot</code> to return true.</p>
+<p>## Modify What Card Slots Attack</p>
+<p>Don't let the similar names confuse you, this is in fact a different section from the above one.</p>
+<p>Using the <code>IGetAttackingSlots</code> interface, you can modify what card slots will attack each turn.</p>
+<p>For example, if you wanted to make a sigil that prevents a card from attacking at all:</p>
+<pre><code class="lang-csharp">
+public class DontAttack : AbilityBehaviour, IGetAttackingSlots
+
+{
+
+&amp;#x20;   public bool RespondsToGetAttackingSlots(bool playerIsAttacker, List&lt;CardSlot&gt; originalSlots, List&lt;CardSlot&gt; currentSlots)
+
+&amp;#x20;   {
+
+&amp;#x20;       return true;
+
+&amp;#x20;   }
+
+&amp;#x20;   // returns a list of card slots TO BE ADDED to the list of attacking slots
+
+&amp;#x20;   public List&lt;CardSlot&gt; GetAttackingSlots(bool playerIsAttacker, List&lt;CardSlot&gt; originalSlots, List&lt;CardSlot&gt; currentSlots)
+
+&amp;#x20;   {
+
+&amp;#x20;       // you can modify the currentSlots directly like this
+
+&amp;#x20;       currentSlots.Remove(base.Card.Slot);
+
+
+
+&amp;#x20;       // if you don't want to add new slots, return new() or null
+
+&amp;#x20;       return new();
+
+&amp;#x20;   }
+
+
+
+&amp;#x20;   // used to determine when to trigger this sigil, for when multiple sigils are modifying the attacking slots (e.g., other mods)
+
+&amp;#x20;   // triggers are sorted from highest to lowest priority
+
+&amp;#x20;   public int TriggerPriority(bool playerIsAttacker, List&lt;CardSlot&gt; originalSlots)
+
+&amp;#x20;   {
+
+&amp;#x20;       // in this example, we don't particularly care if other sigils re-add this slot
+
+&amp;#x20;       // if we did, we'd return a lower number like -1000 or something
+
+&amp;#x20;       return 0;
+
+&amp;#x20;   }
+
+}
+
+</code></pre>
+<p>Importantly, the list of card slots is UNFILTERED, meaning that some card slots may not actually end up in the final list of slots.</p>
+<p>The game will automatically remove card slots that are unoccupied, as well as card slots occupied by cards with 0 Power;</p>
+<p>if you add any such slots they will be removed.</p>
+<p>What this also means is that when checking card slots, you cannot assume that it has a card.</p>
+<pre><code class="lang-csharp">
+public List&lt;CardSlot&gt; GetAttackingSlots(bool playerIsAttacker, List&lt;CardSlot&gt; originalSlots, List&lt;CardSlot&gt; currentSlots)
+
+{
+
+&amp;#x20;   // this will cause an error
+
+&amp;#x20;   currentSlots.RemoveAll(slot =&gt; slot.Card.HasAbility(Ability.Sharp));
+
+
+
+&amp;#x20;   // this will not
+
+&amp;#x20;   currentSlots.RemoveAll(slot =&gt; slot.Card != null \&amp;\&amp; slot.Card.HasAbility(Ability.Sharp));
+
+
+
+&amp;#x20;   return new();
+
+}
+
+
+
+</code></pre>
+<p>## Modify Damage Taken</p>
+<p>Using <code>IModifyDamageTaken</code>, you can increase or reduce the damage cards take when they're attacked.</p>
+<p>Damage cannot go below 0; if it is, the API sets it to 0 after all calculations are done.</p>
+<pre><code class="lang-csharp">
+public class ReduceDamageByOne : AbilityBehaviour, IModifyDamageTaken
+
+{
+
+&amp;#x20;   public static Ability ability;
+
+&amp;#x20;   public override Ability Ability =&gt; ability;
+
+
+
+&amp;#x20;   public bool RespondsToModifyDamageTaken(PlayableCard target, int damage, PlayableCard attacker, int originalDamage)
+
+&amp;#x20;   {
+
+&amp;#x20;       // reduce damage this card takes by 1
+
+&amp;#x20;       if (base.Card == target \&amp;\&amp; damage &gt; 0)
+
+&amp;#x20;           return attacker == null;
+
+
+
+&amp;#x20;       return false;
+
+&amp;#x20;   }
+
+
+
+&amp;#x20;   public int OnModifyDamageTaken(PlayableCard target, int damage, PlayableCard attacker, int originalDamage)
+
+&amp;#x20;   {
+
+&amp;#x20;       damage--;
+
+&amp;#x20;       return damage; // could also return damage - 1 if you want it all on one line
+
+&amp;#x20;   }
+
+
+
+&amp;#x20;   public int TriggerPriority(PlayableCard target, int damage, PlayableCard attacker) =&gt; 0;
+
+}
+
+</code></pre>
 
 </article>
 

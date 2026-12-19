@@ -350,7 +350,134 @@
 
             <article data-uid="">
 
-<p>TALKING CARDS</p>
+<p># Talking Cards</p>
+<p>This API supports creating new talking cards from scratch, without the need to load up your own Unity prefabs or anything of the sort!</p>
+<p>All you have to do is create a class that implements the <code>ITalkingCard</code> interface, which contains the following fields:</p>
+<p>| Field           | Type                    | Description                                                     |</p>
+<p>|-----------------|-------------------------|-----------------------------------------------------------------|</p>
+<p>| <code>CardName</code>        | <code>string</code>                  | The name of an existing card.                                   |</p>
+<p>| <code>Emotions</code>        | <code>List&lt;EmotionData&gt;</code>      | Your talking card's emotions.                                   |</p>
+<p>| <code>FaceInfo</code>        | <code>FaceInfo</code>                | A bit of info about your talking card: blink rate and voice.    |</p>
+<p>| <code>DialogueAbility</code> | <code>SpecialTriggeredAbility</code> | The special ability that controls your talking card's dialogue. |</p>
+<p>And after that, all you need to do is register your talking card with the <code>TalkingCardManager.New&lt;T&gt;()</code> method as such:</p>
+<pre><code class="lang-csharp">
+TalkingCardManager.New&lt;ExampleClass&gt;();
+
+</code></pre>
+<p>Additionally, as you can see from the last item in the table above, you're gonna need to create a new <code>SpecialTriggeredAbility</code> that controls your talking card's dialogue.</p>
+<p>Don't worry, I'll explain exactly what you need to do!</p>
+<p>Fortunately for you, this API already supports creating new special abilities. Additionally, you won't have to do all the work: the base game already defines abstract classes you should inherit from when creating a special ability for your talking card:</p>
+<p>| Act   | Class To Inherit From |</p>
+<p>|-------|-----------------------|</p>
+<p>| Act 1 | <code>PaperTalkingCard</code>      |</p>
+<p>| Act 3 | <code>DiskTalkingCard</code>       |</p>
+<p>**Additionally**, to make the task of creating Act 1 talking cards even easier for you, I've defined an abstract class that inherits from <code>PaperTalkingCard</code>, includes the <code>ITalkingCard</code> interface and adds a few small tweaks behind the scenes! It's called <code>CustomPaperTalkingCard</code>.</p>
+<p>All you have to do is create a class that inherits from <code>CustomPaperTalkingCard</code> and implement its abstract fields as such:</p>
+<pre><code class="lang-csharp">
+public class ExampleTalkingCard : CustomPaperTalkingCard
+
+{
+
+&amp;#x20;   public override string CardName =&gt; &quot;example\_ExampleCard&quot;;
+
+&amp;#x20;   public override List&lt;EmotionData&gt; Emotions =&gt; new List&lt;EmotionData&gt;()
+
+&amp;#x20;   {
+
+&amp;#x20;       new EmotionData(emotion: Emotion.Neutral,
+
+&amp;#x20;           face: &quot;Example\_Face.png&quot;,
+
+&amp;#x20;           eyes: (&quot;Example\_EyesOpen.png&quot;, &quot;Example\_EyesClosed.png&quot;),
+
+&amp;#x20;           mouth: (&quot;Example\_MouthOpen.png&quot;, &quot;Example\_MouthClosed.png&quot;),
+
+&amp;#x20;           emission: (&quot;Example\_EyesOpenEmission.png&quot;, &quot;\_&quot;))
+
+&amp;#x20;   };
+
+&amp;#x20;   public override FaceInfo FaceInfo =&gt; new FaceInfo(blinkRate: 1.5f, voiceSoundPitch: 1.1f);
+
+&amp;#x20;   
+
+&amp;#x20;   public override SpecialTriggeredAbility DialogueAbility =&gt; dialogueAbility;
+
+&amp;#x20;   
+
+&amp;#x20;   private SpecialTriggeredAbility dialogueAbility = SpecialTriggeredAbilityManager.Add(
+
+&amp;#x20;           guid: Plugin.PluginGuid,
+
+&amp;#x20;           abilityName: &quot;ExampleDialogueAbility&quot;,
+
+&amp;#x20;           behavior: typeof(ExampleTalkingCard)).Id;
+
+
+
+&amp;#x20;   public override string OnDrawnDialogueId =&gt; &quot;Example\_OnDrawn&quot;;
+
+
+
+&amp;#x20;   public override string OnPlayFromHandDialogueId =&gt; &quot;Example\_OnPlayFromHand&quot;;
+
+
+
+&amp;#x20;   public override string OnAttackedDialogueId =&gt; &quot;Example\_OnAttacked&quot;;
+
+
+
+&amp;#x20;   public override string OnBecomeSelectablePositiveDialogueId =&gt; &quot;Example\_OnSelectedPositive&quot;;
+
+
+
+&amp;#x20;   public override string OnBecomeSelectableNegativeDialogueId =&gt; &quot;Example\_OnSelectedNegative&quot;;
+
+
+
+&amp;#x20;   public override Dictionary&lt;Opponent.Type, string&gt; OnDrawnSpecialOpponentDialogueIds =&gt; new Dictionary&lt;Opponent.Type, string&gt;();
+
+}
+
+</code></pre>
+<p>And, after that, all you need to do is register your new talking card with the <code>TalkingCardManager.New&lt;T&gt;()</code> method as such:</p>
+<pre><code class="lang-csharp">
+TalkingCardManager.New&lt;ExampleTalkingCard&gt;();
+
+</code></pre>
+<p>**Note**: <code>CustomPaperTalkingCard</code> can only be used for Act 1 talking cards. If you want to make an Act 3 talking card, you're gonna have to inherit from <code>DiskTalkingCard</code> directly!</p>
+<p>Below I'm going to explain a few important things about talking cards in-depth!</p>
+<p>## Emotion Data</p>
+<p>The <code>EmotionData</code> class is a container for the sprites for one of your character's emotions. It has a constructor that takes Unity Sprites as parameters, and another constructor that takes the path to your image as a string for each image.</p>
+<p>The constructors take the following parameters:</p>
+<p>| Parameter | Description                                                             |</p>
+<p>|-----------|-------------------------------------------------------------------------|</p>
+<p>| <code>emotion</code>   | The chosen emotion.                                                     |</p>
+<p>| <code>face</code>      | A sprite for your character's face.                                     |</p>
+<p>| <code>eyes</code>      | A pair of sprites for your character's eyes: open and closed.           |</p>
+<p>| <code>mouth</code>     | A pair of sprites for your character's mouth: open and closed.          |</p>
+<p>| <code>emission</code>  | A pair of sprites for your character's eyes' emission: open and closed. |</p>
+<p>If you ever need to use an empty portrait texture, you can use <code>TalkingCardManager.EmptyPortrait</code>!</p>
+<p>The string constructor also contains shorthand for an empty texture, if you need it: Just add an &quot;\_&quot; as your string for that given parameter.</p>
+<p>A guide on how to **use emotions** in your card's dialogue can be found [in this section of the Dialouge Events Page](dialouge_events.md#using-emotions-in-dialogue).</p>
+<p>## Face Info</p>
+<p>The <code>FaceInfo</code> class contains a bit of info about your talking card: namely, blink rate, voice pitch, and the sound used for your character's voice in general.</p>
+<p>The constructor takes the following parameters:</p>
+<p>| Parameter       | Type   | Description                                                 |</p>
+<p>|-----------------|--------|-------------------------------------------------------------|</p>
+<p>| <code>blinkRate</code>       | float  | How often your character blinks.                            |</p>
+<p>| <code>voiceId</code>         | string | Your character's &quot;voice&quot;. Will explain more below.          |</p>
+<p>| <code>voiceSoundPitch</code> | float  | Your character's voice's pitch.                             |</p>
+<p>| <code>customVoice</code>     | string | A custom voice for your character. Will be explained below. |</p>
+<p><code>voiceId</code> can only be one of these three strings:</p>
+<p>1. <code>female1\_voice</code></p>
+<p>2. <code>cat\_voice</code></p>
+<p>3. <code>kobold\_voice</code></p>
+<p>Most talking cards in the game use the first and simply change the pitch.</p>
+<p>## Custom Voices</p>
+<p>You can add a custom voice to your character instead of using one of the default voices. For that, all you need to is pass the path to your audio file as the <code>customVoice</code> parameter.</p>
+<p>The supported audio formats are MP3, WAV, OGG and AIFF!</p>
+<p>Please use a very short audio file for your voice. Typically, you want only a very short 'vowel' sound for this, since it's going to be played in rapid repetition.</p>
+<p>If you pass anything as <code>customVoice</code>, then the contents of the <code>voiceId</code> parameter will not matter.</p>
 
 </article>
 

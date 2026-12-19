@@ -350,7 +350,159 @@
 
             <article data-uid="">
 
-<p>STUB</p>
+<p># Abilities</p>
+<p>## Ability Management</p>
+<p>Abilities are unfortunately a little more difficult to manage than cards.</p>
+<p>First of all, they have an attached <code>AbilityBehaviour</code> type which you must implement.</p>
+<p>Second, the texture for the ability is not actually stored on the <code>AbilityInfo</code> object itself; it is managed separately (bizarrely, the pixel ability icon *is* on the <code>AbilityInfo</code> object, but we won't get into all that).</p>
+<p>Regardless, the API will help you manage all of this with the helpful <code>AbilityManager</code> class. Simply create an <code>AbilityInfo</code> object, and then call <code>AbilityManager.Add</code> with that info object, the texture for the icon, and the type that implements the ability.</p>
+<p>Abilities inherit from <code>DiskCardGame.AbilityBehaviour</code></p>
+<pre><code class="lang-c#">
+AbilityInfo myinfo = ...;
+
+Texture2D myTexture = ...;
+
+AbilityManager.Add(MyPlugin.guid, myInfo, typeof(MyAbilityType), myTexture);
+
+</code></pre>
+<p>You can also use the <code>AbilityManager.New</code> method to simplify some of this process:</p>
+<pre><code class="lang-c#">
+AbilityInfo myInfo = AbilityManager.New(MyPlugin.guid, &quot;Ability Name&quot;, &quot;Ability Description&quot;, typeof(MyAbilityType), &quot;/art/my\_icon.png&quot;);
+
+</code></pre>
+<p>And there are also extension methods to help you here as well:</p>
+<pre><code class="lang-c#">
+AbilityManager.New(MyPlugin.guid, &quot;Ability Name&quot;, &quot;Ability Description&quot;, typeof(MyAbilityType), &quot;/art/my\_icon.png&quot;)
+
+&amp;#x20;   .SetDefaultPart1Ability()
+
+&amp;#x20;   .SetPixelIcon(&quot;/art/my\_pixel\_icon.png&quot;);
+
+</code></pre>
+<p>### Ability Extensions</p>
+<p>---</p>
+<p>- **<code>SetCustomFlippedTexture</code>:** Use this to give the ability a custom texture when it belongs to the opponent.</p>
+<p>- **<code>SetPixelIcon</code>:** Use this to set the texture used when rendered as a GBC card.</p>
+<p>- **<code>AddMetaCategories</code>:** Adds any number of metacategories to the ability. Will not duplicate.</p>
+<p>- **<code>SetDefaultPart1Ability</code>:** Makes this appear in the part 1 rulebook and randomly appear on mid-tier trader cards and totems.</p>
+<p>- **<code>SetDefaultPart3Ability</code>:** Makes this appear in the part 3 rulebook and be valid for create-a-card (make sure your power level is accurate here!)</p>
+<p>- **<code>SetActivated</code>:** Sets whether or not the ability is an activated ability. Activated abilities can be clicked to trigger an effect.</p>
+<p>- **<code>SetPassive</code>:** Sets whether or not the ability is a passive ability. Passive abilities don't do anything.</p>
+<p>- **<code>SetOpponentUsable</code>:** Sets whether or not the ability can be used by the opponent (such as in a Totem battle).</p>
+<p>- **<code>SetConduit</code>:** Sets whether or not the ability can be used to complete Circuits.</p>
+<p>- **<code>SetConduitCell</code>:** Sets whether or not the ability is a conduit cell. Unsure of what this does.</p>
+<p>- **<code>SetCanStack</code>:** Sets whether multiple copies of the ability will stack, activating once per copy. Optionally controls stack behaviour should a card with the ability evolve (see below).</p>
+<p>- **<code>SetTriggersOncePerStack</code>:** Sets whether the ability (if it stacks) will only ever trigger once per stack. There's a...'feature' where stackable abilities will trigger twice per stack after a card evolves.</p>
+<p>## Programming Abilities</p>
+<p>Abilities require an instance of <code>AbilityInfo</code> that contains the information about the ability, but they also require you to write your own class that inherits from <code>AbilityBehaviour</code> and describes how the ability functions.</p>
+<p><code>AbilityBehaviour</code> contains a *lot* of virtual methods. For each event that can happen during a battle, there will be a <code>RespondsToXXX</code> and an <code>OnXXX</code> method that you need to override. The purpose of the <code>RespondsToXXX</code> is to indicate if your ability cares about that event - you must return True in that method for the ability to fire. Then, to actually make the ability function, you need to implement your custom behavior in the <code>OnXXX</code> method.</p>
+<p>See this example from the base game:</p>
+<pre><code class="lang-c#">
+public class Sharp : AbilityBehaviour
+
+{
+
+&amp;#x20;   public override Ability Ability =&gt; Ability.Sharp;
+
+
+
+&amp;#x20;   public override bool RespondsToTakeDamage(PlayableCard source) =&gt; source != null \&amp;\&amp; source.Health &gt; 0;
+
+
+
+&amp;#x20;   public override IEnumerator OnTakeDamage(PlayableCard source)
+
+&amp;#x20;   {
+
+&amp;#x20;       yield return base.PreSuccessfulTriggerSequence();
+
+&amp;#x20;       base.Card.Anim.StrongNegationEffect();
+
+&amp;#x20;       yield return new WaitForSeconds(0.55f);
+
+&amp;#x20;       yield return source.TakeDamage(1, base.Card);
+
+&amp;#x20;       yield return base.LearnAbility(0.4f);
+
+&amp;#x20;       yield break;
+
+&amp;#x20;   }
+
+}
+
+</code></pre>
+<p>## Stat Icons</p>
+<p>Stat icons are unique abilities that apply specifically to a card's Health and/or Attack stats.</p>
+<p>Stat icons require an instance of <code>StatIconInfo</code> that contains the information about the ability, but they also require you to write your own class that inherits from <code>VariableStatBehaviour</code> and describes how the ability functions.</p>
+<p>When you implement a variable stat behavior, you need to implement the abstract method <code>GetStateValues</code>. This method returns an array of integers: the value at index 0 is the variable attack power, and the value at index 1 is the variable health.</p>
+<p>Here is an example from the base game:</p>
+<pre><code class="lang-c#">
+public class BellProximity : VariableStatBehaviour
+
+{
+
+&amp;#x20;   protected override SpecialStatIcon IconType =&gt; SpecialStatIcon.Bell;
+
+
+
+&amp;#x20;   protected override int\[] GetStatValues()
+
+&amp;#x20;   {
+
+&amp;#x20;       int num = BoardManager.Instance.PlayerSlotsCopy.Count - base.PlayableCard.Slot.Index;
+
+&amp;#x20;       int\[] array = new int\[2];
+
+&amp;#x20;       array\[0] = num;
+
+&amp;#x20;       return array;
+
+&amp;#x20;   }
+
+}
+
+</code></pre>
+<p>NOTE: you need to be very careful about how complicated the logic is in <code>GetStatValues</code>. This will be called *every frame!!* If you're not careful, you could bog the game down substantially.</p>
+<p>## Special Triggered Abilities</p>
+<p>Special triggered abilities are a lot like regular abilities; however, they are 'invisible' to the player (that is, they do not have icons or rulebook entries).</p>
+<p>As such, the API for these is very simple.</p>
+<p>You simply need to provide your plugin guid, the name of the ability, and the type implementing the ability, and you will be given back a wrapper containing the ID of your newly created special triggered ability.</p>
+<p>Special triggered abilities inherit from <code>DiskCardGame.SpecialCardBehaviour</code>.</p>
+<pre><code class="lang-c#">
+public readonly static SpecialTriggeredAbility MyAbilityID = SpecialTriggeredAbilityManager.Add(MyPlugin.guid, &quot;Special Ability&quot;, typeof(MySpecialTriggeredAbility)).Id;
+
+</code></pre>
+<p>And now <code>MyAbilityID</code> can be added to <code>CardInfo</code> objects.</p>
+<p>Special abilities are programmed the same as regular abilities, except they do not have a metadata object associated with them (because they are not described or documented for the player) and they inherit from <code>SpecialCardBehaviour</code> instead of <code>AbilityBehaviour</code>.</p>
+<p>Here is an example from the base game:</p>
+<pre><code class="lang-c#">
+public class TrapSpawner : SpecialCardBehaviour
+
+{
+
+&amp;#x20;   public override bool RespondsToDie(bool wasSacrifice, PlayableCard killer) =&gt; base.PlayableCard.OnBoard;
+
+
+
+&amp;#x20;   public override IEnumerator OnDie(bool wasSacrifice, PlayableCard killer)
+
+&amp;#x20;   {
+
+&amp;#x20;       yield return new WaitForSeconds(0.35f);
+
+&amp;#x20;       yield return BoardManager.Instance.CreateCardInSlot(CardLoader.GetCardByName(&quot;Trap&quot;), base.PlayableCard.Slot, 0.1f, true);
+
+&amp;#x20;       yield return new WaitForSeconds(0.35f);
+
+&amp;#x20;       yield break;
+
+&amp;#x20;   }
+
+}
+
+</code></pre>
+<p>Note how the code uses <code>base.PlayableCard</code> instead of <code>base.Card</code>.</p>
+<p>Keep this in mind when making special abilities.</p>
 
 </article>
 

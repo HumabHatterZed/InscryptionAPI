@@ -350,7 +350,94 @@
 
             <article data-uid="">
 
-<p>BOSS MASKS</p>
+<p># Boss Masks</p>
+<p>When creating a custom boss opponent, you may feel the urge to change what mask Leshy adorns during the fight.</p>
+<p>Fortunately, the API's got you covered.</p>
+<p>## Changing an Existing Mask</p>
+<p>This allows you to change a mask already added to Inscyrption. Can be any Vanilla masks or one someone else has added.</p>
+<pre><code class="lang-csharp">
+MaskManager.Override(&quot;guid&quot;, &quot;nameOfNewMask&quot;, LeshyAnimationController.Mask.Angler, &quot;pathToTexture&quot;);
+
+</code></pre>
+<p>This example shows changing the mask the Angler uses to have a custom texture we are using.</p>
+<p>NOTE: This also changes the model so we can use a texture without the fuss of UV mapping the Anglers actual mask.</p>
+<p>If you still want to use the Anglers model then use <code>.SetModelType(MaskManager.ModelType.Angler)</code></p>
+<p>## Adding a Random Mask</p>
+<p>If you want to add a new mask that will be randomly chosen when Leshy goes to put on a mask use this.</p>
+<pre><code class="lang-csharp">
+MaskManager.AddRandom(&quot;guid&quot;, &quot;nameOfNewMask&quot;, LeshyAnimationController.Mask.Prospector, &quot;pathToTexture&quot;);
+
+</code></pre>
+<p>This example shows adding a new mask that when going to the Prospector boss fight, Leshy will choose between the default Prospector mask and this new one.</p>
+<p>You can add as many random masks as you want. There is no limit.</p>
+<p>## Adding a Custom Mask</p>
+<pre><code class="lang-csharp">
+MaskManager.Add(&quot;guid&quot;, &quot;nameOfNewMask&quot;, &quot;pathToTexture&quot;);
+
+</code></pre>
+<p>## Adding a Custom Model</p>
+<pre><code class="lang-csharp">
+ResourceLookup resourceLookup = new ResourceLookup();
+
+resourceLookup.FromAssetBundle(&quot;pathToAssetBundle&quot;, &quot;prefabNameInsideBundle&quot;);
+
+MaskManager.ModelType modelType = MaskManager.RegisterPrefab(&quot;guid&quot;, &quot;nameOfModel&quot;, resourceLookup);
+
+
+
+var mask = MaskManager.Add(&quot;guid&quot;, &quot;nameOfMask&quot;);
+
+mask.SetModelType(modelType);
+
+</code></pre>
+<p>## Putting on a Mask</p>
+<p>This will tell Leshy to push a mask on his face.</p>
+<p>Useful for when you have your own boss sequence and you want to tell Leshy to put on your new mask!</p>
+<pre><code class="lang-csharp">
+LeshyAnimationController.Instance.PutOnMask(LeshyAnimationController.Mask.Woodcarver, false);
+
+</code></pre>
+<p>## Adding Custom Mask Behaviour</p>
+<pre><code class="lang-csharp">
+public class Plugin : BaseUnityPlugin
+
+{
+
+&amp;#x20;   private void Awake()
+
+&amp;#x20;   {
+
+&amp;#x20;       MyCustomMask.Setup();        
+
+&amp;#x20;   }
+
+}
+
+</code></pre>
+<pre><code class="lang-csharp">
+public class MyCustomMask : MaskBehaviour
+
+{
+
+&amp;#x20;   public static LeshyAnimationController.Mask ID;
+
+&amp;#x20;   
+
+&amp;#x20;   public static void Setup()
+
+&amp;#x20;   {
+
+&amp;#x20;       var mask = MaskManager.Add(&quot;guid&quot;, &quot;nameOfNewMask&quot;, &quot;pathToTexture&quot;);
+
+&amp;#x20;       mask.SetMaskBehaviour(typeof(MyCustomMask));
+
+&amp;#x20;       ID = mask.ID;
+
+&amp;#x20;   }
+
+}
+
+</code></pre>
 
 </article>
 

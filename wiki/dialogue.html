@@ -350,7 +350,145 @@
 
             <article data-uid="">
 
-<p>DIALOGUE</p>
+<p># Dialogue Events</p>
+<p>After looking at the example above, you might be wondering *&quot;What's all of that <code>DialogueId</code> stuff about? How do I make my own dialogue events?&quot;*.</p>
+<p>I'm gonna explain everything to you in detail now!</p>
+<p>## Dialogue Triggers</p>
+<p>Talking cards can respond to a variety of game events. If you want your card to respond to a given event, you can override that property and return the ID of your new dialogue event.</p>
+<p>Some properties are abstract and *must* be implemented: namely, <code>OnDrawnDialogueId</code>, <code>OnPlayFromHandDialogueId</code>, <code>OnAttackedDialogueId</code>, <code>OnBecomeSelectablePositiveDialogueId</code> and  <code>OnBecomeSelectableNegativeDialogueId</code>.</p>
+<p>And here's a full list of triggers you can override, and a small explanation of each.</p>
+<p>**Note**: All of these names end in <code>DialogueId</code>, so I've omitted that last part of the name to be concise.</p>
+<p>| Trigger                    | Description                                                    |</p>
+<p>|----------------------------|----------------------------------------------------------------|</p>
+<p>| <code>OnDrawn</code>                    | Plays when your card is drawn.                                 |</p>
+<p>| <code>OnPlayFromHand</code>             | Plays when your card is played.                                |</p>
+<p>| <code>OnAttacked</code>                 | Plays when your card is attacked.                              |</p>
+<p>| <code>OnBecomeSelectablePositive</code> | Plays when your card becomes selectable for a positive effect. |</p>
+<p>| <code>OnBecomeSelectableNegative</code> | Plays when your card becomes selectable for a negative effect. |</p>
+<p>| <code>OnSacrificed</code>               | Plays when your card is sacrificed.                            |</p>
+<p>| <code>OnSelectedForDeckTrial</code>     | Plays when your card is selected in the deck trial node.       |</p>
+<p>| <code>OnSelectedForCardMerge</code>     | Plays before your card receives the sigil in the sigil node.   |</p>
+<p>| <code>OnSelectedForCardRemove</code>    | Plays when your card is selected for removal.                  |</p>
+<p>Additionally, the <code>OnDrawnSpecialOpponentDialogueIds</code> dictionary lets you add special dialogue when your card is drawn in a specific boss battle, like this:</p>
+<pre><code class="lang-csharp">
+public override Dictionary&lt;Opponent.Type, string&gt; OnDrawnSpecialOpponentDialogueIds =&gt; new Dictionary&lt;Opponent.Type, string&gt;()
+
+{
+
+&amp;#x20;   { Opponent.Type.ProspectorBoss, &quot;Example\_TalkAboutProspector&quot; }
+
+};
+
+</code></pre>
+<p>## Creating a Dialogue Event</p>
+<p>You can create your own dialogue events with this API's <code>DialogueManager.GenerateEvent()</code> method, like this:</p>
+<pre><code class="lang-csharp">
+DialogueManager.GenerateEvent(
+
+&amp;#x20;   pluginGUID: Plugin.PluginGuid,
+
+&amp;#x20;   name: &quot;Example\_OnPlayFromHand&quot;,
+
+&amp;#x20;   mainLines: new List&lt;CustomLine&gt;() { &quot;This is a main line.&quot; },
+
+&amp;#x20;   repeatLines: new List&lt;List&lt;CustomLine&gt;&gt;()
+
+&amp;#x20;   {
+
+&amp;#x20;        new List&lt;CustomLine&gt;() { &quot;This is a repeat line!&quot; },
+
+&amp;#x20;        new List&lt;CustomLine&gt;() { &quot;This is another repeat line!&quot; }
+
+&amp;#x20;   }
+
+);
+
+</code></pre>
+<p>A brief explanation of each parameter:</p>
+<p>| Field       | Description                                                                     |</p>
+<p>|-------------|---------------------------------------------------------------------------------|</p>
+<p>| <code>pluginGUID</code>  | Your mod's GUID.                                                                |</p>
+<p>| <code>name</code>        | The name for your dialogue event; this is what you'll use to refer to it!       |</p>
+<p>| <code>mainLines</code>   | A set of lines that plays in the very first time this event runs.               |</p>
+<p>| <code>repeatLines</code> | Multiple sets of lines that are played after the first time this event has run. |</p>
+<p>## Dialogue Codes</p>
+<p>A really neat feature of Inscryption's dialogue events are dialogue codes. They add a lot of life to dialogue!</p>
+<p>The dialogue codes most relevant to talking cards will be explained below. All of these work with talking cards.</p>
+<p>## Wait (<code>\[w:]</code>)</p>
+<p>This is by far the dialogue code you'll wanna use the most. It's also the one the game itself uses the most in all of its dialogue.</p>
+<p>The <code>\[w:x]</code> dialogue code adds a pause of x seconds before the rest of a sentence plays.</p>
+<p>You can use it like this:</p>
+<pre><code>
+&quot;Hello.\[w:1] How are you?&quot;
+
+</code></pre>
+<p>In this example, after saying &quot;Hello.&quot;, the character waits 1 second before saying &quot;How are you?&quot;.</p>
+<p>The number of seconds does not have to be an integer. Using <code>\[w:0.2]</code> to wait only 0.2 seconds is valid, for example, and used often throughout the base game's dialogue.</p>
+<p>This being said, I'd advise you not to go below <code>\[w:0.1]</code>, as I don't know how small the number can go before issues arise. (And there's no point in going below that, anyhow.)</p>
+<p>## Color (<code>\[c:]</code>)</p>
+<p>The <code>\[c:]</code> dialogue code changes the color of a portion of your text.</p>
+<p>You can use it like this:</p>
+<pre><code>
+&quot;\[c:R]This text is red.\[c:] This text is not.&quot;
+
+</code></pre>
+<p>In this example, the part after <code>\[c:R]</code> is colored in the color that matches the code <code>R</code>, which is the color red, and the part after <code>\[c:]</code> has the default text color. You can think of this as &quot;switching on&quot; the colorful text mode and then switching it off.</p>
+<p>*&quot;But how do I know the codes for each color?&quot;*</p>
+<p>Fear not! Here's a comprehensive table of all available colors and their respective codes:</p>
+<p>| Code   | Color             |</p>
+<p>|--------|-------------------|</p>
+<p>| <code>B</code>    | Blue              |</p>
+<p>| <code>bB</code>   | Bright Blue       |</p>
+<p>| <code>bG</code>   | Bright Gold       |</p>
+<p>| <code>blGr</code> | Bright Lime Green |</p>
+<p>| <code>bR</code>   | Bright Red        |</p>
+<p>| <code>brnO</code> | Brown Orange      |</p>
+<p>| <code>dB</code>   | Dark Blue         |</p>
+<p>| <code>dlGr</code> | Dark Lime Green   |</p>
+<p>| <code>dSG</code>  | Dark Seafoam      |</p>
+<p>| <code>bSG</code>  | Glow Seafoam      |</p>
+<p>| <code>G</code>    | Gold              |</p>
+<p>| <code>gray</code> | Gray              |</p>
+<p>| <code>lGr</code>  | Lime Green        |</p>
+<p>| <code>O</code>    | Orange            |</p>
+<p>| <code>R</code>    | Red               |</p>
+<p>(For the record: These are the colors the game has available, built-in. I did not choose them. Yes, it's a very odd selection of colors.)</p>
+<p>### Custom Colors</p>
+<p>I have added a way to use custom colors with dialogue codes. In place of one of the color codes in the table above, you can instead use a [hex color code](<a href="https://htmlcolorcodes.com/color-picker/">https://htmlcolorcodes.com/color-picker/</a>), and this mod will parse the code into an usable Color for the text.</p>
+<p>Here's an example:</p>
+<pre><code>
+&quot;You must be... \[w:0.4]\[c:#7f35e6]confused\[c:]\[w:1].&quot;,
+
+</code></pre>
+<p>In this example, the word &quot;confused&quot; is colored in the color #7f35e6. Which, if you don't wanna look it up, it's [this color!](<a href="https://g.co/kgs/JPHV5v">https://g.co/kgs/JPHV5v</a>)</p>
+<p>Please note that for compatibility reasons, your hex color code **should include the '#'**.</p>
+<p>## Making Leshy Talk</p>
+<p>The <code>\[leshy:x]</code> dialogue code makes Leshy say <code>x</code>. This color code is very useful for making Leshy and your card talk a bit between each other!</p>
+<p>You can use it like this:</p>
+<pre><code>
+&quot;We're all doomed.\[leshy:Quiet now.]\[w:2]&quot;,
+
+</code></pre>
+<p>In this example, the character says &quot;We're all doomed.&quot; and then Leshy says &quot;Quiet now.&quot; right after. The text remains on the screen for 2 seconds.</p>
+<p>There are a few things to note from that example:</p>
+<p>1. You don't need to put quotation marks around the line Leshy is going to say.</p>
+<p>2. The &quot;Wait&quot; dialogue code is still usable with Leshy's lines.</p>
+<p>## Using Emotions in Dialogue</p>
+<p>You can change your character's emotion in their dialogue lines with the dialogue code <code>\[e:x]</code>, where <code>x</code> is the name of an emotion. You can look at the table above for the names of all the available emotions.</p>
+<p>This mod adds patches to make the emotion names not case-sensitive, which means the following lines are all equally valid:</p>
+<pre><code>
+&quot;\[e:Anger]I'm angry.&quot;
+
+&quot;\[e:anger]I'm angry.&quot;
+
+&quot;\[e:AnGeR]I'm angry and my keyboard is acting up.&quot;
+
+</code></pre>
+<p>If you prefer, you can use the numeric value associated with an emotion instead of its name! This is perfectly valid, for example:</p>
+<pre><code>
+&quot;\[e:2]I'm angry.&quot;
+
+</code></pre>
 
 </article>
 

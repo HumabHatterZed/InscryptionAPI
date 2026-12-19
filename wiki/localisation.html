@@ -350,7 +350,45 @@
 
             <article data-uid="">
 
-<p>LOCALISE</p>
+<p># Localization</p>
+<p>While Inscryption already provides translations for a number of languages, these only apply to the base game's text, meaning any modded content is stuck in the language it was written in.</p>
+<p>To alleviate this problem, the API provides support for adding new translations and even new languages.</p>
+<p>## Adding New Translations</p>
+<p>If you want to add your own translations to Inscryption you can use the API's localization system.</p>
+<pre><code class="lang-csharp">
+LocalizationManager.Translate(&quot;MyModGUID&quot;, null, &quot;Hello&quot;, &quot;안녕하세요&quot;, Language.Korean);
+
+</code></pre>
+<p>## Default Languages</p>
+<p>The default supported languages are listed in the table below.</p>
+<p>| Suffix | Language    |</p>
+<p>|--------|-------------|</p>
+<p>| <code>fr</code>     | French      |</p>
+<p>| <code>it</code>     | Italian     |</p>
+<p>| <code>de</code>     | German      |</p>
+<p>| <code>es</code>     | Spanish     |</p>
+<p>| <code>pt</code>     | Portuguese  |</p>
+<p>| <code>tr</code>     | Turkish     |</p>
+<p>| <code>ru</code>     | Russian     |</p>
+<p>| <code>ja</code>     | Japanese    |</p>
+<p>| <code>ko</code>     | Korean      |</p>
+<p>| <code>zhcn</code>   | Chinese (Simplified) |</p>
+<p>| <code>zhtw</code>   | Chinese (Traditional)|</p>
+<p>## Adding New Languages</p>
+<p>If you want to translate into an unsupported language, you can add a new language and translation like so:</p>
+<pre><code class="lang-csharp">
+LocalizationManager.NewLanguage(&quot;MyModGUID&quot;, &quot;Polish&quot;, &quot;PL&quot;, &quot;Reset With Polish&quot;, pathToCSV);
+
+</code></pre>
+<p>Your language file must be a <code>.csv</code>, and formatted in the following way so the API can read it properly:</p>
+<pre><code>
+Column1,Column10,PL
+
+TALKING\_STOAT\_DIALOGUE\_STOATSACRIFICE\_REPEAT\_#2\_852\_M,Again...,Ponownie...
+
+\_OPPONENTSKIPTURN\_REPEAT\_#1\_558\_M,Pass.,Przechodzić.
+
+</code></pre>
 
 </article>
 

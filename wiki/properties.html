@@ -350,7 +350,39 @@
 
             <article data-uid="">
 
-<p>PROPERTIES</p>
+<p># Extended Properties</p>
+<p>The API implements a system of custom properties that you can add to <code>CardInfo</code>'s, <code>AbilityInfo</code>'s, and <code>CardModificationInfo</code>'s, and then retrieve them as needed.</p>
+<p>In the same way that you can use <code>Evolve</code> parameters to make the evolve ability work, or the Ice Cube parameters to make the <code>IceCube</code> ability work, this can allow you to set custom parameters to make your custom abilities work.</p>
+<pre><code class="lang-c#">
+
+
+// adding a custom property to a CardInfo
+
+CardInfo sample = CardLoader.CardByName(&quot;MyCustomCard&quot;);
+
+sample.SetExtendedProperty(&quot;CustomPropertyName&quot;, &quot;CustomPropertyValue&quot;);
+
+
+
+string propValue = sample.GetExtendedProperty(&quot;CustomPropertyName&quot;);
+
+</code></pre>
+<p>## Reserved Properties</p>
+<p>Some extended properties are reserved by the API for certain uses.</p>
+<p>The following are some extension properties you can use for your cards.</p>
+<p>If you're using C# you can set these properties using their respective setter method, and can retrieve these properties with the appropriate getter method.</p>
+<p>For JSONLoader users, these properties can be accessed using the same method as accessing any other extended property.</p>
+<p>**NOTE THAT THE NAMES ARE CASE-SENSITIVE.**</p>
+<p>|Property Name          |Affected Type  |Value Type |Description                                                                            |Extension Method       |</p>
+<p>|-----------------------|---------------|-----------|---------------------------------------------------------------------------------------|-----------------------|</p>
+<p>|<code>TriggersOncePerStack</code>   |<code>AbilityInfo</code>    |<code>Boolean</code>    |If the ability should trigger twice when the card evolves.                             |<code>SetTriggersOncePerStack</code>|</p>
+<p>|<code>HideSingleStacks</code>       |<code>AbilityInfo</code>    |<code>Boolean</code>    |If making an ability hidden should hide all of an ability's stacks or only one per.    |<code>SetHideSingleStacks</code>    |</p>
+<p>|<code>AffectedByTidalLock</code>    |<code>CardInfo</code>       |<code>Boolean</code>    |If the card should be killed by the effect of Tidal Lock.                              |<code>SetAffectedByTidalLock</code> |</p>
+<p>|<code>TransformerCardId</code>		|<code>CardInfo</code>		|<code>String</code>		|The name of the card this card will transform into when it has the Transformer sigil.  |<code>SetTransformerCardId</code>   |</p>
+<p>|<code>RemoveGreenGem</code>         |<code>CardModificationInfo</code>|<code>Boolean</code>    |Removes the Green Mox from the card.                                              |<code>RemoveGreenGemCost</code>*    |</p>
+<p>|<code>RemoveOrangeGem</code>        |<code>CardModificationInfo</code>|<code>Boolean</code>    |Removes the Green Mox from the card.                                              |<code>RemoveOrangeGemCost</code>*   |</p>
+<p>|<code>RemoveBlueGem</code>          |<code>CardModificationInfo</code>|<code>Boolean</code>    |Removes the Green Mox from the card.                                              |<code>RemoveBlueGemCost</code>*     |</p>
+<p>* You can also use <code>RemoveGemsCost</code> to remove multiple gems at once</p>
 
 </article>
 

@@ -350,7 +350,109 @@
 
             <article data-uid="">
 
-<p>PRIORITY</p>
+<p># Triggers and Order of Operations</p>
+<p>This article is for modders looking for specific information on the order triggers are called in various contexts.</p>
+<p>The information presented here is fairly technical and dry, and assumes you have an understanding of how Inscryption's code works.</p>
+<p>Triggers are listed in the order they are called, with the first entry being the first trigger called and the last entry being the last trigger called.</p>
+<p>Custom triggers start with the letter <code>I</code> and are implemented via interfaces, and the rest are vanilla triggers.</p>
+<p>## Card Damage</p>
+<p>Handled by <code>PlayableCard.TakeDamage</code>, <code>ShieldManager.TriggerBreakShield</code>, and <code>ShieldManager.BreakShield</code>.</p>
+<p>Cards with shields only call the first four triggers listed.</p>
+<p>|Trigger|Additional information|</p>
+<p>|:-|:-|</p>
+<p>|<code>IModifyDamageTaken</code>|Sets the damage amount to the returned value|</p>
+<p>|<code>IPreTakeDamage</code>|Called before shields are checked|</p>
+<p>|<code>IShieldPreventedDamage</code>|Only called when a card has a shield|</p>
+<p>|<code>IShieldPreventedDamageInHand</code>|Only called when a card has a shield <br><br> Called on cards in the player's hand|</p>
+<p>|<code>OnTakeDamage</code>|Called for cards without shields|</p>
+<p>|<code>OtherCardDealtDamage</code>|Called after <code>PlayableCard.Die</code>|</p>
+<p>|<code>IOnOtherCardDealtDamageInHand</code>|Called on card's in the player's hand|</p>
+<p>## Card Death</p>
+<p>Handled by <code>PlayableCard.Die</code>.</p>
+<p>|Trigger|Additional information|</p>
+<p>|:-|:-|</p>
+<p>|<code>OnPreDeathAnimation</code>||</p>
+<p>|<code>OnOtherCardPreDeath</code>||</p>
+<p>|<code>IOnOtherCardPreDeathInHand</code>|Called on cards in the player's hand|</p>
+<p>|<code>OnOtherCardDie</code>||</p>
+<p>|<code>IOnOtherCardDieInHand</code>|Called on cards in the player's hand|</p>
+<p>## Card Drawing</p>
+<p>Handled by <code>PlayerHand.AddCardToHand</code>.</p>
+<p>|Trigger|Additional information|</p>
+<p>|:-|:-|</p>
+<p>|<code>OnDrawn</code>|Called before a card is added to <code>cardsInHand</code>|</p>
+<p>|<code>OnOtherCardDrawn</code>|Called before a card is added to <code>cardsInHand</code>|</p>
+<p>|<code>IOnAddedToHand</code>|Called after a card is added to <code>cardsInHand</code>|</p>
+<p>|<code>IOtherCardAddedToHand</code>|Called after a card is added to <code>cardsInHand</code>|</p>
+<p>## Card Playing</p>
+<p>Handled by <code>BoardManager.TransitionAndResolveCreatedCard</code>, <code>BoardManager.ResolveCardOnBoard</code>, and <code>BoardManager.AssignCardToSlot</code>.</p>
+<p>|Trigger|Additional information|</p>
+<p>|:-|:-|</p>
+<p>|<code>OnOtherCardAssignedToSlot</code>||</p>
+<p>|<code>IOnCardAssignedToSlotContext</code>|Provides information on new and old slot|</p>
+<p>|<code>IOnOtherCardAssignedToSlotInHand</code>|Called on cards in the player's hand|</p>
+<p>|<code>IOnCardAssignedToSlotNoResolve</code>|Only called if assigned card was already resolved|</p>
+<p>|<code>OnResolveOnBoard</code>|Called when a card is played from the hand or queue|</p>
+<p>|<code>OnOtherCardResolve</code>|Called when a card is played from the hand or queue|</p>
+<p>|<code>IOnOtherCardResolveInHand</code>|Called on cards in the player's hand <br><br> Called when a card is played from the hand or queue|</p>
+<p>## Combat Phase</p>
+<p>Handled by <code>CombatPhaseManager.DoCombatPhase</code>, <code>CombatPhaseManager.SlotAttackSequence</code>, and <code>CombatPhaseManager.SlotAttackSlot</code>.</p>
+<p><code>SlotAttackSequence</code> is called for every attacking card, then <code>SlotAttackSlot</code> is called for every time a card attacks.</p>
+<p>|Trigger|Additional information|</p>
+<p>|:-|:-|</p>
+<p>|<code>IOnBellRun</code>|Called before <code>DoCombatPhase</code>|</p>
+<p>|<code>IOnPreSlotAttackSequence</code>|Called before <code>SlotAttackSequence</code>|</p>
+<p>|<code>IGetAttackingSlots</code>|Adds return value to current list of attacking slots, can modify current list within the method|</p>
+<p>|<code>ISetupAttackSequence</code>|Replaces current list of targeted slots with return value<br><br>Called with priority <code>ReplacesDefaultOpposingSlot</code>|</p>
+<p>|<code>IGetOpposingSlots</code>|Adds return value to current list of targeted slots, can modify current list within the method|</p>
+<p>|<code>ISetupAttackSequence</code>|Replaces current list of targeted slots with return value<br><br>Called with priority <code>Normal</code>|</p>
+<p>|<code>ISetupAttackSequence</code>|Replaces current list of targeted slots with return value<br><br>Called with priority <code>BringsBackOpposingSlot</code>|</p>
+<p>|<code>ISetupAttackSequence</code>|Replaces current list of targeted slots with return value<br><br>Called with priority <code>PostAdditionModification</code>|</p>
+<p>|<code>OnSlotTargetedForAttack</code>||</p>
+<p>|<code>IModifyDirectDamage</code>|Called only if direct damage is being dealt<br><br>Sets the damage being dealt to the returned value|</p>
+<p>|<code>OnDealDamageDirectly</code>||</p>
+<p>|<code>IOnCardDealtDamageDirectly</code>|Called for every card on the board|</p>
+<p>|<code>OnCardGettingAttacked</code>|Called only if a card is being attacked|</p>
+<p>|<code>IPostCardGettingAttacked</code>||</p>
+<p>|<code>IOnPostSingularSlotAttackSlot</code>|Called after <code>SlotAttackSlot</code>|</p>
+<p>|<code>OnAttackEnded</code>|Called after all cards have finished attacking|</p>
+<p>|<code>IOnPostSlotAttackSequence</code>|Called after <code>SlotAttackSequence</code>|</p>
+<p>## Consumable Items</p>
+<p>Handled by <code>ConsumableItemSlot.ConsumeItem</code> and each <code>ConsumableItem</code>'s <code>ActivateSequence</code>.</p>
+<p>|Trigger|Additional information|</p>
+<p>|:-|:-|</p>
+<p>|<code>IItemCanBeUsed</code>|Can stop items from being used|</p>
+<p>|<code>IOnItemPreventedFromUse</code>|Called if <code>IItemCanBeUsed</code> stopped an item from being used|</p>
+<p>|<code>IOnPreItemUsed</code>|Called before <code>ConsumeItem</code> and <code>ActivateSequence</code>|</p>
+<p>|<code>IOnPostItemUsed</code>|Called after <code>ConsumeItem</code> and <code>ActivateSequence</code>|</p>
+<p>## Passive Stat Buffs</p>
+<p>Handled by <code>PlayableCard.GetPassiveAttackBuffs</code> and <code>PlayableCard.GetPassiveHealthBuffs</code>.</p>
+<p>These patches are called every frame.</p>
+<p>|Trigger|Additional information|</p>
+<p>|:-|:-|</p>
+<p>|<code>IOnCardPassiveAttackBuffs</code>|Sets attack buff to returned value|</p>
+<p>|<code>IPassiveAttackBuffs</code>|Adds to attack buff with returned value|</p>
+<p>|Trigger|Additional information|</p>
+<p>|:-|:-|</p>
+<p>|<code>IOnCardPassiveHealthBuffs</code>|Sets health buff to returned value|</p>
+<p>|<code>IPassiveHealthBuffs</code>|Adds to health buff with returned value|</p>
+<p>## Scale Damage</p>
+<p>Handled by <code>LifeManager.ShowDamageSequence</code>.</p>
+<p>|Trigger|Additional information|</p>
+<p>|:-|:-|</p>
+<p>|<code>IOnPreScalesChangedRef</code>|Modifies the damage being dealt and weights being added to the physical scale|</p>
+<p>|<code>IOnPreScalesChanged</code>|Called before <code>ShowDamageSequence</code>|</p>
+<p>|<code>IOnPostScalesChanged</code>|Called after <code>ShowDamageSequence</code>|</p>
+<p>## Turn Sequence</p>
+<p>Handled by <code>TurnManager.GameSequence</code>, <code>TurnManager.PlayerTurn</code>, <code>TurnManager.OpponentTurn</code>, <code>TurnManager.DoUpkeepPhase</code>.</p>
+<p>Triggers for the opponent's turn are not called if their turn is skipped.</p>
+<p>|Trigger|Additional information|</p>
+<p>|:-|:-|</p>
+<p>|<code>OnUpkeep</code>||</p>
+<p>|<code>IOnUpkeepInHand</code>|Called on cards in the player's hand|</p>
+<p>|<code>OnTurnEnd</code>|Called after <code>DoCombatPhase</code>|</p>
+<p>|<code>IOnTurnEndInQueue</code>|Called on cards in the opponent's queue|</p>
+<p>|<code>IOnTurnEndInHand</code>|Called on cards in the player's hand|</p>
 
 </article>
 

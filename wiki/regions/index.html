@@ -350,7 +350,94 @@
 
             <article data-uid="">
 
-<p>REGIONS</p>
+<p># Custom Maps and Encounters</p>
+<p>Unlike abilities, encounters are encoded into the game's data through a combination of enumerations and strings. For example, Opponents are enumerated by the enumeration Opponent.Type, but special sequencers and unique AI rules are represented as strings buried in each encounters data.</p>
+<p>To create a custom encounter (for example, a custom boss fight), you will need some combination of opponents, special sequencers, and AI.</p>
+<p>## Encounter Turn Plans</p>
+<p>When you're creating an encounter, you'll want to also create a turn plan that determines what cards are played during the encounter.</p>
+<p>The API adds a number of methods to make this process easier for you.</p>
+<p>In this example, we will create a turn plan that is 14 turns long with the following card sequence:</p>
+<pre><code>
+Turn 1 - Play 2 Bonehounds; the slots they spawn in are chosen by the game; you have no control of it when making a turn plan
+
+Turn 2 - Play nothing
+
+Turn 3 - Play nothing
+
+Turn 4 - Play 1 Bonepile
+
+Turn 5 - Play 1 Bonepile that is replaced with a Bonehound at difficulties &gt;= 10
+
+Turn 6 - Play nothing
+
+Turn 7 - Play 1 Bonepile
+
+Repeat turns 1-7 one time.
+
+</code></pre>
+<pre><code class="lang-c#">
+using static InscryptionAPI.Encounters.EncounterManager;
+
+
+
+private void AddEncounters()
+
+{
+
+&amp;#x20;   CardBlueprint bonePile\_rp = NewCardBlueprint(&quot;Bonepile&quot;).SetReplacement(&quot;Bonehound&quot;, 10);
+
+&amp;#x20;   
+
+&amp;#x20;   List&lt;List&lt;CardBlueprint&gt;&gt; turnPlan = new()
+
+&amp;#x20;   {
+
+&amp;#x20;       CreateTurn(&quot;Bonehound&quot;, &quot;Bonehound&quot;),
+
+&amp;#x20;       CreateTurn(),
+
+&amp;#x20;       CreateTurn(),
+
+&amp;#x20;       CreateTurn(&quot;Bonepile&quot;),
+
+&amp;#x20;       CreateTurn(bonePile\_rp),
+
+&amp;#x20;       CreateTurn(),
+
+&amp;#x20;       CreateTurn(&quot;Bonepile&quot;)
+
+&amp;#x20;   };
+
+&amp;#x20;   
+
+&amp;#x20;   New(&quot;ExampleEncounter&quot;).AddTurns(turnPlan).DuplicateTurns(1);
+
+}
+
+</code></pre>
+<p>The following methods are provided for convenience:</p>
+<p>- **<code>New</code>:** Creates a new instance of <code>EncounterBlueprintData</code> and adds it to the API (does not add the <code>EBD</code> to any regions).</p>
+<p>- **<code>NewCardBlueprint</code>:** Creates a new <code>CardBlueprint</code>.</p>
+<p>- **<code>CreateTurn</code>:** Creates a new <code>List&lt;CardBlueprint&gt;</code> that represents a single turn in an encounter's turn plan. Can pass card names through or <code>CardBlueprints</code>, or nothing if you want an empty turn.</p>
+<p>The following extensions are available for making turn plans, sorted by what class they affect:</p>
+<p>- <code>EncounterBlueprintData</code></p>
+<p>    - **<code>SetDifficulty</code>:** Sets the minimum and maximum difficulties at which the encounter can be used.</p>
+<p>    - **<code>AddDominantTribes</code>:** Used in Totem battles to determine the potential Totem top that will be used.</p>
+<p>    - **<code>SetRegionSpecific</code>:** Unused by the game, just here for posterity (unless you want to use it for something yourself).</p>
+<p>    - **<code>AddRandomReplacementCards</code>:** When making a card blueprint, you can set whether the card can be randomly replaced. This field determines the cards that can potentially replace that card.</p>
+<p>    - **<code>SetRedundantAbilities</code>:** Sets what abilities can't be chosen by Leshy to be used for his totem during Totem battles.</p>
+<p>    - **<code>SetUnlockedCardPrerequisites</code>:** Sets what cards have to be unlocked in order to be used in this encounter.</p>
+<p>    - **<code>AddTurnMods</code>:** Used in Part 3 to overclock played cards above the specified difficulty on the specified turn.</p>
+<p>    - **<code>AddTurn</code>:** Adds a turn to the turn plan.</p>
+<p>    - **<code>AddTurns</code>:** Adds turns to the turn plan.</p>
+<p>    - **<code>DuplicateTurns</code>:** Duplicates all turns currently in the turn plan by the specified amount.</p>
+<p>    - **<code>SyncDifficulties</code>:** Sets the minimum and maximum difficulties of all cards in the turn plan.</p>
+<p>-  <code>CardBlueprint</code></p>
+<p>    - **<code>SetDifficulty</code>:** Sets the minimum and maximum difficulties at which this card can be played.</p>
+<p>    - **<code>SetReplacement</code>:** Sets the card that will replace the base card at and above the specified difficulty.</p>
+<p>- <code>List&lt;CardBlueprint&gt;</code></p>
+<p>    - **<code>SetTurnDifficulty</code>:** Sets the minimum and maximum difficulties of each card in the list.</p>
+<p>    - **<code>DuplicateTurn</code>:** Duplicates the list the specified number of times. Designed to be used with <code>EncounterBlueprintData.AddTurns()</code>.</p>
 
 </article>
 

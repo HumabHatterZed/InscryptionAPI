@@ -8391,6 +8391,16 @@
     },
     {
       "type": "Conceptual",
+      "source_relative_path": "wiki/other/asset_bundles.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/other/asset_bundles.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
       "source_relative_path": "wiki/other/index.md",
       "output": {
         ".html": {

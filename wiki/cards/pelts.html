@@ -350,7 +350,54 @@
 
             <article data-uid="">
 
-<p>PELTS</p>
+<p># Custom Pelts</p>
+<p>The pelts bought and sold by the Trapper and Tradder are comprised of two components: the CardInfo and the PeltData.</p>
+<p>The CardInfo represents the actual card that you can obtain and sell, and is created using the CardManager the same way as any regular card.  The PeltData on the other hand is created using the API's PeltManager.</p>
+<p>The PeltData determines how the CardInfo is handled by the Trapper and Trader.  This includes how much it costs to buy, how much the price increases over a run,and what and how many cards the Trader will offer for the pelt.</p>
+<p>## Adding a Custom Pelt</p>
+<p>The first step is making the card.</p>
+<pre><code class="lang-csharp">
+CardInfo bonePeltInfo = CardManager.New(PluginGuid, &quot;Bone Pelt&quot;, &quot;Bone Pelt&quot;, 0, 2);
+
+bonePeltInfo.portraitTex = TextureHelper.GetImageAsTexture(Path.Combine(PluginDirectory, &quot;Art/portrait\_skin\_bone.png&quot;)).ConvertTexture();
+
+bonePeltInfo.cardComplexity = CardComplexity.Simple;
+
+bonePeltInfo.temple = CardTemple.Nature;
+
+bonePeltInfo.SetPelt();
+
+</code></pre>
+<p>You MUST create the card before creating the pelt data.</p>
+<p>Once that's done, it's time to create the pelt data.</p>
+<p>The most important complicated part of this is creating the Function that will be used to determine the cards the Trader will offer.</p>
+<p>For this example, the Trader will only offer cards that cost Bones and are part of the Nature temple (meaning Act 1 cards only).</p>
+<pre><code class="lang-csharp">
+Func&lt;List&lt;CardInfo&gt;&gt; cardChoices = ()
+
+{
+
+&amp;#x20;   return CardManager.AllCardsCopy.FindAll((CardInfo x) =&gt; x.BonesCost &gt; 0 \&amp;\&amp; x.temple == CardTemple.Nature);
+
+};
+
+
+
+PeltManager.CustomPeltData bonePelt = PeltManager.New(yourPluginGuid, bonePeltInfo, baseBuyPrice: 3, extraAbilitiesToAdd: 0, choicesOfferedByTrader: 8, cardChoices);
+
+</code></pre>
+<p>This pelt will now cost 3 Teeth to buy from the Trapper, and the Trader will offer you 8 cards to choose from for it; the offered cards will have 0 extra abilities added onto them as well.</p>
+<p>## Pelt Extensions</p>
+<p>The following extensions are provided for further customisation:</p>
+<p>- **SetPluginGuid:** Sets the Guid of the plugin that's adding the pelt. Useful if you aren't using PeltManager.New() to create your pelt.</p>
+<p>- **SetBuyPrice:** Sets the base buy price of the pelt, meaning how much it costs initially before modifiers are added. Optionally sets the max buy price for the pelt as well (default price is 20).</p>
+<p>- **SetMaxBuyPrice:** A separate extension for only setting the max buy price of the pelt. Useful if you've already set the buy price using PeltManager.New(), for instance.</p>
+<p>- **SetBuyPriceModifiers:** Sets the values used to determine how the price is affected by in-game events, such as the Trapper and Trader being defeated, or the Expensive Pelts challenge being active.</p>
+<p>- **SetBuyPriceAdjustment:** Sets the Function used to determine how the price changes across a run. You can get really fancy with it, but by default it increases by 1 Tooth.</p>
+<p>- **SetModifyCardChoiceAtTrader:** Lets you modify the cards offered by the Trader further, such as adding a decal or changing their cost.</p>
+<p>- **SetIsSoldByTrapper:** Determines whether the pelt will be sold by the Trapper.</p>
+<p>- **SetNumberOfCardChoices:** Sets how many cards you will able to choose from when trading the pelt.</p>
+<p>- **SetCardChoices:** Sets the Function used to determine what potential cards the Trader will offer for the pelt.</p>
 
 </article>
 

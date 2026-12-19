@@ -350,7 +350,82 @@
 
             <article data-uid="">
 
-<p>TOTEMS</p>
+<p># Custom Totem Tops</p>
+<p>When creating custom Tribes, mostly likely you'll want it to be usable with Totems as well.</p>
+<p>There is a default model for custom Totem Tops, but if you have a custom-made model you want to use, the API's got you covered.</p>
+<p>If you want to add your own model for your top then you can use the example below.</p>
+<pre><code class="lang-csharp">
+TotemManager.NewTopPiece&lt;CustomIconTotemTopPiece&gt;(&quot;NameOfTotem&quot;, Plugin.PluginGuid, Tribe, prefab);
+
+</code></pre>
+<p>If you are using a model that you have created then here is an example of how to use asset bundles to include it.</p>
+<pre><code class="lang-csharp">
+if (AssetBundleHelper.TryGet(&quot;pathToAssetBundle&quot;, &quot;nameOfPrefabInAssetBundle&quot;, out GameObject prefab))
+
+{
+
+&amp;#x20;   TotemManager.NewTopPiece&lt;CustomIconTotemTopPiece&gt;(&quot;NameOfTotem&quot;, Plugin.PluginGuid, Tribe, prefab);
+
+}
+
+</code></pre>
+<p>## &quot;I Don't Have an Icon to Show on My Totem Top!&quot;</p>
+<p>You will need a new class for your totem top so it doesn't look for an icon to populate from a tribe.</p>
+<pre><code class="lang-csharp">
+public class MyCustomTotemTopPiece : CompositeTotemPiece
+
+{
+
+&amp;#x20;   protected virtual string EmissionGameObjectName =&gt; &quot;GameObjectName&quot;;
+
+&amp;#x20;   
+
+&amp;#x20;   public override void SetData(ItemData data)
+
+&amp;#x20;   {
+
+&amp;#x20;       base.SetData(data);
+
+
+
+&amp;#x20;       // Set emissiveRenderer so the game knows what to highlight when hovering their mouse over the totem top
+
+&amp;#x20;       emissiveRenderer = this.gameObject.FindChild(EmissionGameObjectName);
+
+&amp;#x20;       if (emissiveRenderer != null)
+
+&amp;#x20;       {
+
+&amp;#x20;           emissiveRenderer = icon.GetComponent&lt;Renderer&gt;();
+
+&amp;#x20;       }
+
+&amp;#x20;       
+
+&amp;#x20;       if (emissiveRenderer == null)
+
+&amp;#x20;       {
+
+&amp;#x20;           InscryptionAPIPlugin.Logger.LogError($&quot;emissiveRenderer not assigned to totem top!&quot;);
+
+&amp;#x20;       }
+
+&amp;#x20;   }
+
+}
+
+</code></pre>
+<p>Then add your totem with your new class:</p>
+<pre><code class="lang-csharp">
+if (AssetBundleHelper.TryGet(&quot;pathToAssetBundle&quot;, &quot;nameOfPrefabInAssetBundle&quot;, out GameObject prefab))
+
+{
+
+&amp;#x20;   TotemManager.NewTopPiece&lt;MyCustomTotemTopPiece&gt;(&quot;NameOfTotem&quot;, Plugin.PluginGuid, Tribe, prefab);
+
+}
+
+</code></pre>
 
 </article>
 

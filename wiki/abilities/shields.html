@@ -350,7 +350,84 @@
 
             <article data-uid="">
 
-<p>SHIELDS</p>
+<p># DamageShieldBehaviour</p>
+<p>Ever wanted to create your own version of the Armoured sigil, but were frustrated by the game's simplistic boolean logic for shields?</p>
+<p>Worry not! Using the API, you can now easily create your own!</p>
+<p>Simply create a class that inherits from DamageShieldBehaviour (or ActivatedDamageShieldBehaviour) and you're good to go.</p>
+<p>Abilities using either of these classes must specify a starting number of shields the sigil will provide to a card.</p>
+<p>A basic example can be found here:</p>
+<pre><code class="lang-csharp">
+public class APIDeathShield : DamageShieldBehaviour
+
+{
+
+&amp;#x20;   public override Ability Ability =&gt; Ability.DeathShield;
+
+&amp;#x20;   
+
+&amp;#x20;   // for stackable sigils, you'll want to set StartingNumShields to something like this if you want the stacks to be counted
+
+&amp;#x20;   public override int StartingNumShields =&gt; base.Card.GetAbilityStacks(Ability);
+
+
+
+&amp;#x20;   // For non-stackable sigils (or perhaps special cases) just setting it to a number will suffice.
+
+&amp;#x20;   // public override int StartingNumShields =&gt; 1;
+
+}
+
+</code></pre>
+<p>You can continue to modify the shield count during battle:</p>
+<pre><code class="lang-csharp">
+public void RegainShields
+
+{
+
+&amp;#x20;   // NumShield tracks the current shield amount for the ability instance; it cannot be negative
+
+&amp;#x20;   if (NumShield == 0)
+
+&amp;#x20;   {
+
+&amp;#x20;       ResetShields(true); // Resets NumShield to the starting amount and updates the card display
+
+&amp;#x20;   }
+
+}
+
+public void ChangeShieldCount()
+
+{
+
+&amp;#x20;   // to modify shield count you need to use numShield NOT NumShield
+
+&amp;#x20;   // NumShield cannot be modified directly
+
+&amp;#x20;   if (addShield == true)
+
+&amp;#x20;   {
+
+&amp;#x20;       numShield++;
+
+&amp;#x20;   }
+
+&amp;#x20;   else
+
+&amp;#x20;   {
+
+&amp;#x20;       numShield--;
+
+&amp;#x20;   }
+
+&amp;#x20;   base.Card.RenderCard(); // update the card display if we need to
+
+}
+
+</code></pre>
+<p>You can check how many shields a card has using card.GetTotalShields().</p>
+<p>For stacking shields sigils, one stack is hidden whenever the card is damaged IF the ability has been set to behave that way using SetHideSingleStacks().</p>
+<p>Otherwise, the sigil is hidden only when that specific ability's internal shield count hits 0.</p>
 
 </article>
 

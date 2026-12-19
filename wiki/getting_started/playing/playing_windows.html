@@ -4,16 +4,16 @@
     <meta charset="utf-8">
 
 
-    <title> | InscryptionAPI </title>
+    <title>Installing Manually on Windows (X64) | InscryptionAPI </title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="title" content=" | InscryptionAPI ">
+    <meta name="title" content="Installing Manually on Windows (X64) | InscryptionAPI ">
 
 
 
     <!-- Open Graph / Discord Embeds -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="InscryptionAPI">
-    <meta property="og:title" content="">
+    <meta property="og:title" content="Installing Manually on Windows (X64)">
 
 
 
@@ -21,7 +21,7 @@
 
     <!-- Twitter / Large Preview -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="">
+    <meta name="twitter:title" content="Installing Manually on Windows (X64)">
 
 
 
@@ -349,8 +349,74 @@
             </div>
 
             <article data-uid="">
+<h1 id="installing-manually-on-windows-x64">Installing Manually on Windows (X64)</h1>
 
-<p>PLAYING INWDOWS</p>
+<ol>
+<li>Install <a href="https://thunderstore.io/package/download/BepInEx/BepInExPack_Inscryption/5.4.2305/">BepInEx</a> by pressing <code>Manual Download</code> and extract the contents into a folder. <strong>Do not extract into the game folder!</strong></li>
+<li>Move the contents of the <code>BepInExPack_Inscryption</code> folder into the game folder (where the game executable is; usually found here: <code>C:\XboxGames\Inscryption\Content</code>).</li>
+<li>Install the following package: <a href="https://thunderstore.io/c/inscryption/p/CORE_API_TEAM/GamepassSilencio/">XboxSilencio</a>, this is a package which aims to solve frictions with XBOX Gamepass specific installations, such as HueyFS related errors.</li>
+<li>Run the game. If everything was done correctly, you will see the BepInEx console appear on your desktop. Close the game after it finishes loading.</li>
+<li>Install <a href="https://inscryption.thunderstore.io/package/BepInEx/MonoMod_Loader_Inscryption/">MonoModLoader</a> and extract the contents into a folder.</li>
+<li>Move the contents of the <code>patchers</code> folder into <code>BepInEx/patchers</code> (If any of the mentioned BepInEx folders don't exist, just create them).</li>
+<li>Install <a href="https://inscryption.thunderstore.io/package/API_dev/API/">Inscryption API</a> and extract the contents into a folder.</li>
+<li>Move the contents of the <code>plugins</code> folder into <code>BepInEx/plugins</code> and the contents of the <code>monomod</code> folder into the <code>BepInEx/monomod</code> folder.</li>
+<li>Run the game again. If everything runs correctly, a message will appear in the console telling you that the API was loaded.</li>
+<li>For any additional mods create a new subfolder. It can be called anything. Then, extract the zips archive into it. If there is a <code>BepInEx</code> folder within the zip instead drop the contents of that folder into the <code>BepInEx</code> root for the modding instance. EX;
+<pre><code>BepInEx // These go within the BepInEx root folder
+|-- config
+|-- patchers
+|-- plugins
+|-- monomod
+|-- core
+plugins // Files within go into the created plugin subfolder that was created for the mod
+|-- Art
+|-- Scripts
+|-- MyMod.dll
+manifest.json // Ignorable, but if kept, goes in plugin subfolder
+README.md // Ignorable, but if kept, goes in plugin subfolder
+CHANGELOG.md // Ignorable, but if kept, goes in plugin subfolder
+icon.png // Ignorable, but if kept, goes in plugin subfolder
+</code></pre>
+</li>
+<li>Run the game once more and everything should be correct and working.</li>
+</ol>
+<p>If you have any issues with Steam Deck head over to the discord for this game:</p>
+<ul>
+<li><strong>Inscryption Modding Discord:</strong> <a href="https://discord.gg/ZQPvfKEpwM">Here</a></li>
+</ul>
+<h1 id="installing-manually-on-windows-x86">Installing Manually on Windows (X86)</h1>
+<ol>
+<li>Install <a href="https://thunderstore.io/package/download/BepInEx/BepInExPack_Inscryption/5.4.2305/">BepInEx</a> by pressing <code>Manual Download</code> and extract the contents into a folder. <strong>Do not extract into the game folder!</strong></li>
+<li>Move the contents of the <code>BepInExPack_Inscryption</code> folder into the game folder (where the game executable is; usually found here: <code>C:\Program Files (x86)\Steam\steamapps\common\Inscryption</code>).</li>
+<li>Run the game. If everything was done correctly, you will see the BepInEx console appear on your desktop. Close the game after it finishes loading.</li>
+<li>Install <a href="https://inscryption.thunderstore.io/package/BepInEx/MonoMod_Loader_Inscryption/">MonoModLoader</a> and extract the contents into a folder.</li>
+<li>Move the contents of the <code>patchers</code> folder into <code>BepInEx/patchers</code> (If any of the mentioned BepInEx folders don't exist, just create them).</li>
+<li>Install <a href="https://inscryption.thunderstore.io/package/API_dev/API/">Inscryption API</a> and extract the contents into a folder.</li>
+<li>Move the contents of the <code>plugins</code> folder into <code>BepInEx/plugins</code> and the contents of the <code>monomod</code> folder into the <code>BepInEx/monomod</code> folder.</li>
+<li>Run the game again. If everything runs correctly, a message will appear in the console telling you that the API was loaded.</li>
+<li>For any additional mods create a new subfolder. It can be called anything. Then, extract the zips archive into it. If there is a <code>BepInEx</code> folder within the zip instead drop the contents of that folder into the <code>BepInEx</code> root for the modding instance. EX;
+<pre><code>BepInEx // These go within the BepInEx root folder
+|-- config
+|-- patchers
+|-- plugins
+|-- monomod
+|-- core
+plugins // Files within go into the created plugin subfolder that was created for the mod
+|-- Art
+|-- Scripts
+|-- MyMod.dll
+manifest.json // Ignorable, but if kept, goes in plugin subfolder
+README.md // Ignorable, but if kept, goes in plugin subfolder
+CHANGELOG.md // Ignorable, but if kept, goes in plugin subfolder
+icon.png // Ignorable, but if kept, goes in plugin subfolder
+</code></pre>
+</li>
+<li>Run the game once more and everything should be correct and working.</li>
+</ol>
+<p>If you have any issues with Manual head over to the discord for this game:</p>
+<ul>
+<li><strong>Inscryption Modding Discord:</strong> <a href="https://discord.gg/ZQPvfKEpwM">Here</a></li>
+</ul>
 
 </article>
 

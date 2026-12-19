@@ -350,7 +350,136 @@
 
             <article data-uid="">
 
-<p>SLOT MODS</p>
+<p># Slot Modifications</p>
+<p>The API now supports adding abilities and behaviors to card slots! These &quot;slot modifications&quot; are implemented very similarly to how you would implement sigils; you just need to code your modification logic as a subclass of <code>SlotModificationBehaviour</code> and make some custom artwork for what the new slot should look like.</p>
+<p>## Creating Slot Textures and Sprites</p>
+<p>Slot textures in 3D game zones are <code>154x226</code> pixels. You can either create a single slot texture for all zones, or create a separate texture for Leshy, P03, Grimora, and Magnificus.</p>
+<p>Slot textures in 2D game zones are <code>44x58</code> pixels. There are five different themes for 2D battles (<code>Nature</code>, <code>Tech</code>, <code>Undead</code>, <code>Wizard</code>, and <code>Finale</code>), and slots change their appearance when you hover over them. Additionally, you may wish to have a different texture for the opponent than for the player (this is most likely to happen in the Nature theme as the claw icons faces down for the opponent and up for the player). In order to accomodate all of these different combinations, you are given a number of options when supplying textures to the <code>SlotModificationManager</code>:</p>
+<p>- If you provide a <code>44x58</code> texture, the manager will create 10 variations of it automatically, recoloring it to fit the color (standard and highlighted/mouse-over) of each theme. All black and transparent pixels will be left as-is; all remaining pixels will be replaced with the appropriate color for the theme.</p>
+<p>- If you provide a <code>220x116</code> texture, the manager will slice this into 10 sprites - two rows, five columns. The first row will be the standard slot, and the second row will be the slot when hovering. In order, the columns will be <code>Nature</code>, <code>Undead</code>, <code>Tech</code>, <code>Wizard</code>, <code>Finale</code>.</p>
+<p>- If you provide a <code>220x232</code> texture, it behaves the same as above, except rows 3 and 4 are used for the opponent slots.</p>
+<p>## Creating a Slot Modification Behaviour</p>
+<p>You need to create a subclass of <code>SlotModificationBehaviour</code> to implement your slot's logic. You can also add on API interface triggers as part of this.</p>
+<p>For example, this slot deals one damage to the card in it every end step:</p>
+<pre><code class="lang-csharp">
+class SharpSlotBehaviour : SlotModificationBehaviour
+
+{
+
+&amp;#x20;   public override bool RespondsToTurnEnd(bool playerTurnEnd) =&gt; playerTurnEnd == Slot.IsPlayerSlot;
+
+
+
+&amp;#x20;   public override IEnumerator OnTurnEnd(bool playerTurnEnd)
+
+&amp;#x20;   {
+
+&amp;#x20;       if (Slot.Card != null)
+
+&amp;#x20;           yield return Slot.Card.TakeDamage(1, null);
+
+&amp;#x20;   }
+
+}
+
+</code></pre>
+<p>...and this slot adds 1 passive attack to the card in it...</p>
+<pre><code class="lang-csharp">
+public class BuffSlot : SlotModificationBehaviour, IPassiveAttackBuff
+
+{
+
+&amp;#x20;   public int GetPassiveAttackBuff(PlayableCard target)
+
+&amp;#x20;   {
+
+&amp;#x20;       return Slot.Card == target ? 1 : 0;
+
+&amp;#x20;   }
+
+}
+
+</code></pre>
+<p>If you want your slot to grant another ability to the card in it, there's a helper for that: <code>SlotModificationGainAbilityBehaviour</code>:</p>
+<pre><code class="lang-csharp">
+public class SharpQuillsSlot : SlotModificationGainAbilityBehaviour
+
+{ 
+
+&amp;#x20;   protected override Ability AbilityToGain =&gt; Ability.Sharp;
+
+}
+
+</code></pre>
+<p>If you want your slot to take an action when it is first created or when it is removed, override <code>Setup</code> and <code>Cleanup</code> respectively. Often these could be used to add additional visual flair to your slot:</p>
+<pre><code class="lang-csharp">
+public class AwesomeLookingSlot : SlotModificationBehaviour
+
+{
+
+&amp;#x20;   public override IEnumerator Setup()
+
+&amp;#x20;   {
+
+&amp;#x20;       yield return ShowSomeAwesomeVisuals();
+
+&amp;#x20;   }
+
+
+
+&amp;#x20;   public override IEnumerator Cleanup(SlotModificationManager.ModificationType replacement)
+
+&amp;#x20;   {
+
+&amp;#x20;       yield return DestroyMyAwesomeVisuals();
+
+&amp;#x20;   }
+
+}
+
+</code></pre>
+<p>## Registering a Slot Modification</p>
+<p>The pattern is very similar to creating a new sigil; you need to call the <code>SlotModificationManager</code> to register your slot mod and then store the result you get back:</p>
+<pre><code class="lang-csharp">
+public static readonly SlotModificationManager.ModificationType SharpQuillsSlot = SlotModificationManager.New(
+
+&amp;#x20;   &quot;MyPluginGuid&quot;,
+
+&amp;#x20;   &quot;SharpQuillsSlot&quot;,
+
+&amp;#x20;   typeof(SharpQuillsSlot),
+
+&amp;#x20;   TextureHelper.GetImageAsTexture(&quot;my\_3d\_card\_slot.png&quot;, typeof(SharpQuillsSlot).Assembly),
+
+&amp;#x20;   TextureHelper.GetImageAsTexture(&quot;my\_2d\_card\_slot.png&quot;, typeof(SharpQuillsSlot).Assembly)
+
+)
+
+</code></pre>
+<p>## Activating a Slot Modification</p>
+<p>You'll almost always end up creating a slot modification as part of another sigil. Here, we have an example custom sigil that activates the slot when the card dies. You do this by using the extension method <code>SetSlotModification</code>.</p>
+<pre><code class="lang-csharp">
+public class LeaveSharpBehindBehaviour : AbilityBehaviour
+
+{
+
+&amp;#x20;   public override bool RespondsToPreDeathAnimation(bool wasSacrifice) =&gt; Card.OnBoard;
+
+
+
+&amp;#x20;   public override IEnumerator OnPreDeathAnimation(bool wasSacrifice)
+
+&amp;#x20;   {
+
+&amp;#x20;       // SharpQuillSlot is the ID that was returned by the SlotModificationManager
+
+&amp;#x20;       yield return Card.Slot.SetSlotModification(SharpQuillsSlot);
+
+&amp;#x20;   }
+
+}
+
+</code></pre>
 
 </article>
 
