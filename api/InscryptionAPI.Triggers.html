@@ -4,26 +4,29 @@
     <meta charset="utf-8">
 
 
-    <title> | InscryptionAPI </title>
+    <title>Namespace InscryptionAPI.Triggers | InscryptionAPI </title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="title" content=" | InscryptionAPI ">
+    <meta name="title" content="Namespace InscryptionAPI.Triggers | InscryptionAPI ">
 
 
+    <meta name="description" content="Maintains the various custom interface and ability triggers added by the API.">
 
     <!-- Open Graph / Discord Embeds -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="InscryptionAPI">
-    <meta property="og:title" content="">
+    <meta property="og:title" content="Namespace InscryptionAPI.Triggers">
 
 
+        <meta property="og:description" content="Maintains the various custom interface and ability triggers added by the API.">
 
     <meta property="og:image" content="https://HumabHatterZed.github.io/InscryptionAPI/DiscordIcon.png">
 
     <!-- Twitter / Large Preview -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="">
+    <meta name="twitter:title" content="Namespace InscryptionAPI.Triggers">
 
 
+        <meta name="twitter:description" content="Maintains the various custom interface and ability triggers added by the API.">
 
     <meta name="twitter:image" content="https://HumabHatterZed.github.io/InscryptionAPI/DiscordIcon.png">
 
@@ -31,27 +34,28 @@
     <link rel="stylesheet" href="../public/docfx.min.css">
     <link rel="stylesheet" href="../public/main.css">
 
-    <meta name="docfx:navrel" content="../toc.yml">
-    <meta name="docfx:tocrel" content="toc.yml">
+    <meta name="docfx:navrel" content="../toc.html">
+    <meta name="docfx:tocrel" content="toc.html">
 
 
     <meta name="docfx:rel" content="../">
 
 
 
+    <meta name="docfx:docurl" content="https://github.com/InscryptionModding/InscryptionAPI/blob/main/docs/namespace/InscryptionAPI.Triggers.md/#L2">
 
-    <meta name="loc:inThisArticle" content="">
-    <meta name="loc:searchResultsCount" content="">
-    <meta name="loc:searchNoResults" content="">
-    <meta name="loc:tocFilter" content="">
-    <meta name="loc:nextArticle" content="">
-    <meta name="loc:prevArticle" content="">
-    <meta name="loc:themeLight" content="">
-    <meta name="loc:themeDark" content="">
-    <meta name="loc:themeAuto" content="">
-    <meta name="loc:changeTheme" content="">
-    <meta name="loc:copy" content="">
-    <meta name="loc:downloadPdf" content="">
+    <meta name="loc:inThisArticle" content="In this article">
+    <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+    <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+    <meta name="loc:tocFilter" content="Filter by title">
+    <meta name="loc:nextArticle" content="Next">
+    <meta name="loc:prevArticle" content="Previous">
+    <meta name="loc:themeLight" content="Light">
+    <meta name="loc:themeDark" content="Dark">
+    <meta name="loc:themeAuto" content="Auto">
+    <meta name="loc:changeTheme" content="Change theme">
+    <meta name="loc:copy" content="Copy">
+    <meta name="loc:downloadPdf" content="Download PDF">
 
     <script type="module" src="./../public/docfx.min.js"></script>
 
@@ -123,7 +127,7 @@
 
 </head>
 
-<body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
     <header class="bg-body border-bottom">
         <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
             <div class="container-xxl flex-nowrap">
@@ -140,7 +144,7 @@
                     <div id="navbar">
                         <form class="search" role="search" id="search">
                             <i class="bi bi-search"></i>
-                            <input class="form-control" id="search-query" type="search" disabled placeholder="" autocomplete="off" aria-label="Search">
+                            <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
                         </form>
 
                         <div class="navbar-settings">
@@ -349,13 +353,245 @@
 
             <article data-uid="InscryptionAPI.Triggers">
 
+  <h1 id="InscryptionAPI_Triggers" data-uid="InscryptionAPI.Triggers" class="text-break">Namespace InscryptionAPI.Triggers</h1>
+  <div class="markdown level0 summary">
+<p>Maintains the various custom interface and ability triggers added by the API.</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="markdown level0 remarks"></div>
+
+    <h3 id="classes">
+Classes
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="InscryptionAPI.Triggers.CustomTriggerFinder.html">CustomTriggerFinder</a></dt>
+      <dd><p>Finds custom trigger recievers that exists on the board/in the hand
+Always excludes facedowns by default, use <a class="xref" href="InscryptionAPI.Card.IActivateWhenFacedown.html">IActivateWhenFacedown</a> to alter this default</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="InscryptionAPI.Triggers.DoCombatPhasePatches.html">DoCombatPhasePatches</a></dt>
+      <dd><p>Patches to <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">DoCombatPhase(bool, SpecialBattleSequencer)</a> that add negative damage support and modifying attack slots support.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="InscryptionAPI.Triggers.SlotAttackSlotPatches.html">SlotAttackSlotPatches</a></dt>
+      <dd><p>Inserts a null check for <code>opposingSlot.Card</code> after <span class="xref">DiskCardGame.Trigger.CardGettingAttacked</span> is triggered.
+<br>
+Tweaks the direct damage logic to subtract from <span class="xref">DiskCardGame.CombatPhaseManager.DamageDealtThisPhase</span> if the opposing and attacking are on the same side.</p>
+</dd>
+    </dl>
+    <h3 id="interfaces">
+Interfaces
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="InscryptionAPI.Triggers.ICardTakenDamageModifier.html">ICardTakenDamageModifier</a></dt>
+      <dd><p>Data collection trigger that modifies the damage taken by any card.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="InscryptionAPI.Triggers.IGetAttackingSlots.html">IGetAttackingSlots</a></dt>
+      <dd><p>Used when changing what CardSlots are queued for attacking.
+Triggers before null and Powerless cards are removed, so no making empty slots attack and no making Attack-less cards attack.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="InscryptionAPI.Triggers.IGetOpposingSlots.html">IGetOpposingSlots</a></dt>
+      <dd><p>Run whenever a card is asked what its opposing slots are as part of the attack sequence</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="InscryptionAPI.Triggers.IItemCanBeUsed.html">IItemCanBeUsed</a></dt>
+      <dd><p>Data collection trigger that collects data about the usability of an item.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="InscryptionAPI.Triggers.IModifyDamageTaken.html">IModifyDamageTaken</a></dt>
+      <dd><p>Data collection trigger that modifies the damage taken by any card.
+Should be used instead of ICardTakenDamageModifier.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="InscryptionAPI.Triggers.IModifyDirectDamage.html">IModifyDirectDamage</a></dt>
+      <dd><p>Data collection trigger that modifies the damage taken when directly attacked.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="InscryptionAPI.Triggers.IOnAddedToHand.html">IOnAddedToHand</a></dt>
+      <dd><p>Trigger that is triggered when the card is drawn, but after it has been added to the list of cards in hand.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="InscryptionAPI.Triggers.IOnBellRung.html">IOnBellRung</a></dt>
+      <dd><p>Trigger that is triggered after the combat phase starts.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="InscryptionAPI.Triggers.IOnCardAssignedToSlotContext.html">IOnCardAssignedToSlotContext</a></dt>
+      <dd><p>Trigger that is triggered after any card is assigned to a slot. The difference between this and normal OnOtherCardAssignedToSlot is that this trigger also provides information about the new and old slot.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="InscryptionAPI.Triggers.IOnCardAssignedToSlotNoResolve.html">IOnCardAssignedToSlotNoResolve</a></dt>
+      <dd><p>Trigger that is triggered after any card is assigned to a slot, but only if it was assigned to a slot before.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="InscryptionAPI.Triggers.IOnCardDealtDamageDirectly.html">IOnCardDealtDamageDirectly</a></dt>
+      <dd><p>Trigger that is triggered when a card deals direct damage.
+This is a replacement for the vanilla DealDamageDirectly trigger, which unlike the base-game trigger, triggers for all cards on the board and supplies more information.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="InscryptionAPI.Triggers.IOnCardPassiveAttackBuffs.html">IOnCardPassiveAttackBuffs</a></dt>
+      <dd><p>Data collection trigger that modifies the passive attack buffs of any card.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="InscryptionAPI.Triggers.IOnCardPassiveHealthBuffs.html">IOnCardPassiveHealthBuffs</a></dt>
+      <dd><p>Data collection trigger that modifies the passive health buffs of any card.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="InscryptionAPI.Triggers.IOnItemPreventedFromUse.html">IOnItemPreventedFromUse</a></dt>
+      <dd><p>Trigger that is triggered when an item is prevented from use using IItemCanBeUsed.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="InscryptionAPI.Triggers.IOnOtherCardAddedToHand.html">IOnOtherCardAddedToHand</a></dt>
+      <dd><p>Trigger that is triggered when any card is drawn, but after it has been added to the list of cards in hand.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="InscryptionAPI.Triggers.IOnOtherCardAssignedToSlotInHand.html">IOnOtherCardAssignedToSlotInHand</a></dt>
+      <dd><p>Trigger that is triggered when any card is assigned to a slot, but unlike normal OnOtherCardAssignedToSlotInHand this one only works in hand.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="InscryptionAPI.Triggers.IOnOtherCardDealtDamageInHand.html">IOnOtherCardDealtDamageInHand</a></dt>
+      <dd><p>Trigger that is triggered when any card deals damage to another card, but unlike normal OnOtherCardDealtDamage this one only works in hand.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="InscryptionAPI.Triggers.IOnOtherCardDieInHand.html">IOnOtherCardDieInHand</a></dt>
+      <dd><p>Trigger that is triggered after any card dies, but unlike normal OnOtherCardDie this one only works in hand.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="InscryptionAPI.Triggers.IOnOtherCardPreDeathInHand.html">IOnOtherCardPreDeathInHand</a></dt>
+      <dd><p>Trigger that is triggered before any card dies, but unlike normal OnOtherCardPreDeath this one only works in hand.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="InscryptionAPI.Triggers.IOnOtherCardResolveInHand.html">IOnOtherCardResolveInHand</a></dt>
+      <dd><p>Trigger that is triggered when any card gets played, but unlike normal OnOtherCardResolveOnBoard this one only works in hand.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="InscryptionAPI.Triggers.IOnPostItemUsed.html">IOnPostItemUsed</a></dt>
+      <dd><p>Trigger that is triggered after any item is used.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="InscryptionAPI.Triggers.IOnPostScalesChanged.html">IOnPostScalesChanged</a></dt>
+      <dd><p>Trigger that is triggered after the scales are changed. Also includes information about the original damage and side that the damage is added at, before those values potentially get changed by IOnPreScalesChangedRef.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="InscryptionAPI.Triggers.IOnPostSingularSlotAttackSlot.html">IOnPostSingularSlotAttackSlot</a></dt>
+      <dd><p>Trigger that is triggered after a slot does an individual attack.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="InscryptionAPI.Triggers.IOnPostSlotAttackSequence.html">IOnPostSlotAttackSequence</a></dt>
+      <dd><p>Trigger that is triggered after a slot does its attacks.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="InscryptionAPI.Triggers.IOnPreItemUsed.html">IOnPreItemUsed</a></dt>
+      <dd><p>Trigger that is triggered before any item is used.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="InscryptionAPI.Triggers.IOnPreScalesChanged.html">IOnPreScalesChanged</a></dt>
+      <dd><p>Trigger that is triggered before the scales are changed, after IOnPreScalesChangedRef. Also includes information about the original damage and side that the damage is added at, before those values potentially get changed by IOnPreScalesChangedRef.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="InscryptionAPI.Triggers.IOnPreScalesChangedRef.html">IOnPreScalesChangedRef</a></dt>
+      <dd><p>Data collection trigger that is triggered before the scales are changed, can be used to change the amount of damage added and to which side it's added.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="InscryptionAPI.Triggers.IOnPreSlotAttackSequence.html">IOnPreSlotAttackSequence</a></dt>
+      <dd><p>Trigger that is triggered before a slot does its attacks.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="InscryptionAPI.Triggers.IOnTurnEndInHand.html">IOnTurnEndInHand</a></dt>
+      <dd><p>Trigger that is triggered when the turn ends, but unlike normal OnTurnEnd this one only works in hand.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="InscryptionAPI.Triggers.IOnTurnEndInQueue.html">IOnTurnEndInQueue</a></dt>
+      <dd><p>Trigger that is triggered when the turn ends, but unlike normal OnTurnEnd this one only works on cards in the opponent's queue.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="InscryptionAPI.Triggers.IOnUpkeepInHand.html">IOnUpkeepInHand</a></dt>
+      <dd><p>Trigger that is triggered each turn, but unlike normal OnUpkeep this one only works in hand.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="InscryptionAPI.Triggers.IPassiveAttackBuff.html">IPassiveAttackBuff</a></dt>
+      <dd><p>Used when a card wants to provide a passive buff to other cards on the board</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="InscryptionAPI.Triggers.IPassiveHealthBuff.html">IPassiveHealthBuff</a></dt>
+      <dd><p>Used when a card wants to provide a passive buff to other cards on the board</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="InscryptionAPI.Triggers.IPostCardGettingAttacked.html">IPostCardGettingAttacked</a></dt>
+      <dd><p>Expanded version of CardGettingAttacked trigger, executed after it, that includes the attacker as an argument.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="InscryptionAPI.Triggers.IPreTakeDamage.html">IPreTakeDamage</a></dt>
+      <dd><p>Trigger that is triggered right before a card takes damage.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="InscryptionAPI.Triggers.ISetupAttackSequence.html">ISetupAttackSequence</a></dt>
+      <dd><p>Data collection trigger that collects data related to attacked slots.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="InscryptionAPI.Triggers.IShieldPreventedDamage.html">IShieldPreventedDamage</a></dt>
+      <dd><p>Trigger that is called after a shielded card was attacked and lost a shield.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="InscryptionAPI.Triggers.IShieldPreventedDamageInHand.html">IShieldPreventedDamageInHand</a></dt>
+      <dd><p>Variant of IShieldPreventDamage that triggers for cards in the hand.</p>
+</dd>
+    </dl>
+    <h3 id="enums">
+Enums
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="InscryptionAPI.Triggers.OpposingSlotTriggerPriority.html">OpposingSlotTriggerPriority</a></dt>
+      <dd><p>Flag that tells IGetOpposingSlots when to trigger.</p>
+</dd>
+    </dl>
+
 
 
 
 </article>
 
 
-            <div class="next-article d-print-none border-top" id="nextArticle"></div>
         </div>
 
         <div class="affix">

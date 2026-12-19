@@ -4,26 +4,29 @@
     <meta charset="utf-8">
 
 
-    <title> | InscryptionAPI </title>
+    <title>Class EncounterManager | InscryptionAPI </title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="title" content=" | InscryptionAPI ">
+    <meta name="title" content="Class EncounterManager | InscryptionAPI ">
 
 
+    <meta name="description" content="Manager class that handles the creation and management of mod-added encounters.">
 
     <!-- Open Graph / Discord Embeds -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="InscryptionAPI">
-    <meta property="og:title" content="">
+    <meta property="og:title" content="Class EncounterManager">
 
 
+        <meta property="og:description" content="Manager class that handles the creation and management of mod-added encounters.">
 
     <meta property="og:image" content="https://HumabHatterZed.github.io/InscryptionAPI/DiscordIcon.png">
 
     <!-- Twitter / Large Preview -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="">
+    <meta name="twitter:title" content="Class EncounterManager">
 
 
+        <meta name="twitter:description" content="Manager class that handles the creation and management of mod-added encounters.">
 
     <meta name="twitter:image" content="https://HumabHatterZed.github.io/InscryptionAPI/DiscordIcon.png">
 
@@ -31,27 +34,28 @@
     <link rel="stylesheet" href="../public/docfx.min.css">
     <link rel="stylesheet" href="../public/main.css">
 
-    <meta name="docfx:navrel" content="../toc.yml">
-    <meta name="docfx:tocrel" content="toc.yml">
+    <meta name="docfx:navrel" content="../toc.html">
+    <meta name="docfx:tocrel" content="toc.html">
 
 
     <meta name="docfx:rel" content="../">
 
 
 
+    <meta name="docfx:docurl" content="https://github.com/InscryptionModding/InscryptionAPI/new/main/docs/apiSpec/new?filename=InscryptionAPI_Encounters_EncounterManager.md&amp;value=---%0Auid%3A%20InscryptionAPI.Encounters.EncounterManager%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
 
-    <meta name="loc:inThisArticle" content="">
-    <meta name="loc:searchResultsCount" content="">
-    <meta name="loc:searchNoResults" content="">
-    <meta name="loc:tocFilter" content="">
-    <meta name="loc:nextArticle" content="">
-    <meta name="loc:prevArticle" content="">
-    <meta name="loc:themeLight" content="">
-    <meta name="loc:themeDark" content="">
-    <meta name="loc:themeAuto" content="">
-    <meta name="loc:changeTheme" content="">
-    <meta name="loc:copy" content="">
-    <meta name="loc:downloadPdf" content="">
+    <meta name="loc:inThisArticle" content="In this article">
+    <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+    <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+    <meta name="loc:tocFilter" content="Filter by title">
+    <meta name="loc:nextArticle" content="Next">
+    <meta name="loc:prevArticle" content="Previous">
+    <meta name="loc:themeLight" content="Light">
+    <meta name="loc:themeDark" content="Dark">
+    <meta name="loc:themeAuto" content="Auto">
+    <meta name="loc:changeTheme" content="Change theme">
+    <meta name="loc:copy" content="Copy">
+    <meta name="loc:downloadPdf" content="Download PDF">
 
     <script type="module" src="./../public/docfx.min.js"></script>
 
@@ -123,7 +127,7 @@
 
 </head>
 
-<body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
     <header class="bg-body border-bottom">
         <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
             <div class="container-xxl flex-nowrap">
@@ -140,7 +144,7 @@
                     <div id="navbar">
                         <form class="search" role="search" id="search">
                             <i class="bi bi-search"></i>
-                            <input class="form-control" id="search-query" type="search" disabled placeholder="" autocomplete="off" aria-label="Search">
+                            <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
                         </form>
 
                         <div class="navbar-settings">
@@ -352,10 +356,1060 @@
 
 
 
+  <h1 id="InscryptionAPI_Encounters_EncounterManager" data-uid="InscryptionAPI.Encounters.EncounterManager" class="text-break">
+Class EncounterManager  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Encounters/EncounterManager.cs/#L13"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+      <dl>
+          <dt>Namespace</dt>
+          <dd><code><a class="xref" href="InscryptionAPI.html">InscryptionAPI</a>.<a class="xref" href="InscryptionAPI.Encounters.html">Encounters</a></code></dd>
+      </dl>
+      <dl>
+          <dt>Assembly</dt>
+          <dd><code>InscryptionAPI.dll</code></dd>
+      </dl>
+  </div>
+
+  <div class="markdown summary">
+    <h2>Summary</h2>
+    <p>The following is a brief description of what this type does, and what it is meant for: </p>
+  <p>Manager class that handles the creation and management of mod-added encounters.</p>
+
+  </div>
+
+
+  <div class="inheritance">
+    <h2>Inheritance</h2>
+    <p>The following is the full inheritance tree for this type: </p>
+
+    <div class="inheritance-tree">
+      <div class="inheritance-level" style="--inheritance-level: 0">
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a>
+      </div>
+
+      <div class="inheritance-level" style="--inheritance-level: 1">
+        <span class="xref">EncounterManager</span>
+      </div>
+
+    </div>
+  </div>
+
+
+
+
+  <h2 id="InscryptionAPI_Encounters_EncounterManager_syntax">
+    Syntax
+  </h2>
+  <p>The following codeblock is the declaration syntax of this type found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static class EncounterManager</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+  <details class="typelist inheritedMembers">
+    <summary>
+      <h2 class="inheritedMembers">Inherited Members (Click me to Expand)</h2>
+    </summary>
+    <p>The following are inherited members derived from this type's inheritence: </p>
+    <div class="typelist-content">
+
+      <div>
+        <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+      </div>
+      <div>
+        <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+      </div>
+      <div>
+        <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+      </div>
+      <div>
+        <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+      </div>
+      <div>
+        <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+      </div>
+      <div>
+        <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+      </div>
+      <div>
+        <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+      </div>
+
+    </div>
+  </details>
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="fields">Fields
+</h2>
+
+
+
+  <h3 id="InscryptionAPI_Encounters_EncounterManager_BaseGameEncounters" data-uid="InscryptionAPI.Encounters.EncounterManager.BaseGameEncounters">
+  BaseGameEncounters
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Encounters/EncounterManager.cs/#L18"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>All of the vanilla game's encounters.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Encounters_EncounterManager_BaseGameEncounters_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static readonly ReadOnlyCollection&lt;EncounterBlueprintData&gt; BaseGameEncounters</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h3 id="InscryptionAPI_Encounters_EncounterManager_NewEncounters" data-uid="InscryptionAPI.Encounters.EncounterManager.NewEncounters">
+  NewEncounters
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Encounters/EncounterManager.cs/#L22"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>All of the mod-added encounters.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Encounters_EncounterManager_NewEncounters_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static readonly ObservableCollection&lt;EncounterBlueprintData&gt; NewEncounters</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="InscryptionAPI_Encounters_EncounterManager_AllEncountersCopy_" data-uid="InscryptionAPI.Encounters.EncounterManager.AllEncountersCopy*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Encounters_EncounterManager_AllEncountersCopy" data-uid="InscryptionAPI.Encounters.EncounterManager.AllEncountersCopy">
+  AllEncountersCopy
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Encounters/EncounterManager.cs/#L81"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>A copy of all encounters in the encounter pool.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Encounters_EncounterManager_AllEncountersCopy_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static List&lt;EncounterBlueprintData&gt; AllEncountersCopy { get; }</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="InscryptionAPI_Encounters_EncounterManager_Add_" data-uid="InscryptionAPI.Encounters.EncounterManager.Add*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Encounters_EncounterManager_Add_DiskCardGame_EncounterBlueprintData_" data-uid="InscryptionAPI.Encounters.EncounterManager.Add(DiskCardGame.EncounterBlueprintData)">
+  Add(EncounterBlueprintData)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Encounters/EncounterManager.cs/#L87"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Adds a new encounter to the encounter pool.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Encounters_EncounterManager_Add_DiskCardGame_EncounterBlueprintData__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static void Add(EncounterBlueprintData newEncounter)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">EncounterBlueprintData</span>
+          </div>
+          <div class="parametername">
+          newEncounter
+          </div>
+        </td>
+        <td><p>The encounter to add.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Encounters_EncounterManager_CreateTurn_" data-uid="InscryptionAPI.Encounters.EncounterManager.CreateTurn*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Encounters_EncounterManager_CreateTurn_DiskCardGame_EncounterBlueprintData_CardBlueprint_" data-uid="InscryptionAPI.Encounters.EncounterManager.CreateTurn(DiskCardGame.EncounterBlueprintData.CardBlueprint)">
+  CreateTurn(CardBlueprint)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Encounters/EncounterManager.cs/#L169"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Creates a new turn using the provided CardBlueprint.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Encounters_EncounterManager_CreateTurn_DiskCardGame_EncounterBlueprintData_CardBlueprint__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static List&lt;EncounterBlueprintData.CardBlueprint&gt; CreateTurn(EncounterBlueprintData.CardBlueprint card = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">EncounterBlueprintData</span>.<span class="xref">CardBlueprint</span>
+          </div>
+          <div class="parametername">
+          card
+          </div>
+        </td>
+        <td><p>The CardBlueprint that will be used this turn. If null, creates an empty turn.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<span class="xref">EncounterBlueprintData</span>.<span class="xref">CardBlueprint</span>&gt;</td>
+        <td><p>The newly created list so a chain can continue.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Encounters_EncounterManager_CreateTurn_" data-uid="InscryptionAPI.Encounters.EncounterManager.CreateTurn*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Encounters_EncounterManager_CreateTurn_DiskCardGame_EncounterBlueprintData_CardBlueprint___" data-uid="InscryptionAPI.Encounters.EncounterManager.CreateTurn(DiskCardGame.EncounterBlueprintData.CardBlueprint[])">
+  CreateTurn(params CardBlueprint[])
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Encounters/EncounterManager.cs/#L183"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Creates a new turn using the provided CardBlueprints.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Encounters_EncounterManager_CreateTurn_DiskCardGame_EncounterBlueprintData_CardBlueprint____syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static List&lt;EncounterBlueprintData.CardBlueprint&gt; CreateTurn(params EncounterBlueprintData.CardBlueprint[] cards)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">CardBlueprint</span>[]
+          </div>
+          <div class="parametername">
+          cards
+          </div>
+        </td>
+        <td><p>The CardBlueprints that will be used this turn.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<span class="xref">EncounterBlueprintData</span>.<span class="xref">CardBlueprint</span>&gt;</td>
+        <td><p>The newly created list so a chain can continue.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Encounters_EncounterManager_CreateTurn_" data-uid="InscryptionAPI.Encounters.EncounterManager.CreateTurn*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Encounters_EncounterManager_CreateTurn_System_String_" data-uid="InscryptionAPI.Encounters.EncounterManager.CreateTurn(System.String)">
+  CreateTurn(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Encounters/EncounterManager.cs/#L148"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Creates a new turn using the provided card name.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Encounters_EncounterManager_CreateTurn_System_String__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static List&lt;EncounterBlueprintData.CardBlueprint&gt; CreateTurn(string cardName)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>
+          </div>
+          <div class="parametername">
+          cardName
+          </div>
+        </td>
+        <td><p>The name of the card that will be played this turn.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<span class="xref">EncounterBlueprintData</span>.<span class="xref">CardBlueprint</span>&gt;</td>
+        <td><p>The newly created list so a chain can continue.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Encounters_EncounterManager_CreateTurn_" data-uid="InscryptionAPI.Encounters.EncounterManager.CreateTurn*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Encounters_EncounterManager_CreateTurn_System_String___" data-uid="InscryptionAPI.Encounters.EncounterManager.CreateTurn(System.String[])">
+  CreateTurn(params string[])
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Encounters/EncounterManager.cs/#L155"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Creates a new turn using the provided card names.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Encounters_EncounterManager_CreateTurn_System_String____syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static List&lt;EncounterBlueprintData.CardBlueprint&gt; CreateTurn(params string[] cardNames)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>[]
+          </div>
+          <div class="parametername">
+          cardNames
+          </div>
+        </td>
+        <td><p>The names of the cards that will be played this turn.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<span class="xref">EncounterBlueprintData</span>.<span class="xref">CardBlueprint</span>&gt;</td>
+        <td><p>The newly created list so a chain can continue.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Encounters_EncounterManager_New_" data-uid="InscryptionAPI.Encounters.EncounterManager.New*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Encounters_EncounterManager_New_System_String_System_Boolean_" data-uid="InscryptionAPI.Encounters.EncounterManager.New(System.String,System.Boolean)">
+  New(string, bool)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Encounters/EncounterManager.cs/#L105"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Creates a new instance of EncounterBlueprintData.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Encounters_EncounterManager_New_System_String_System_Boolean__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static EncounterBlueprintData New(string name, bool addToPool = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>
+          </div>
+          <div class="parametername">
+          name
+          </div>
+        </td>
+        <td><p>The internal name of your encounter - used to find and reference it.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>
+          </div>
+          <div class="parametername">
+          addToPool
+          </div>
+        </td>
+        <td><p>If true, the created instance will be added to the encounter pool.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><span class="xref">EncounterBlueprintData</span></td>
+        <td><p>The newly created card's CardInfo.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Encounters_EncounterManager_NewCardBlueprint_" data-uid="InscryptionAPI.Encounters.EncounterManager.NewCardBlueprint*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Encounters_EncounterManager_NewCardBlueprint_System_String_System_Int32_System_Boolean_System_Int32_System_String_System_Int32_System_Int32_" data-uid="InscryptionAPI.Encounters.EncounterManager.NewCardBlueprint(System.String,System.Int32,System.Boolean,System.Int32,System.String,System.Int32,System.Int32)">
+  NewCardBlueprint(string, int, bool, int, string, int, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Encounters/EncounterManager.cs/#L127"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Creates a new <span class="xref">DiskCardGame.EncounterBlueprintData.CardBlueprint</span>.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Encounters_EncounterManager_NewCardBlueprint_System_String_System_Int32_System_Boolean_System_Int32_System_String_System_Int32_System_Int32__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static EncounterBlueprintData.CardBlueprint NewCardBlueprint(string cardName, int randomReplaceChance = 0, bool difficultyReplace = false, int difficultyReplaceReq = 0, string replacement = null, int minDifficulty = 1, int maxDifficulty = 20)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>
+          </div>
+          <div class="parametername">
+          cardName
+          </div>
+        </td>
+        <td><p>The internal name of the card to use.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>
+          </div>
+          <div class="parametername">
+          randomReplaceChance
+          </div>
+        </td>
+        <td><p>The integer probability of this card getting replaced by a card from  <span class="xref">DiskCardGame.EncounterBlueprintData.randomReplacementCards</span>.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>
+          </div>
+          <div class="parametername">
+          difficultyReplace
+          </div>
+        </td>
+        <td><p>Whether to replace this card when a certain difficulty threshold is met.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>
+          </div>
+          <div class="parametername">
+          difficultyReplaceReq
+          </div>
+        </td>
+        <td><p>The difficulty threshold for the <code class="paramref">replacement</code> card to be used instead.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>
+          </div>
+          <div class="parametername">
+          replacement
+          </div>
+        </td>
+        <td><p>The name of the replacement card for the difficulty replacement.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>
+          </div>
+          <div class="parametername">
+          minDifficulty
+          </div>
+        </td>
+        <td><p>The minimum difficulty for this card to appear.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>
+          </div>
+          <div class="parametername">
+          maxDifficulty
+          </div>
+        </td>
+        <td><p>The maximum difficulty for this card to appear.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><span class="xref">EncounterBlueprintData</span>.<span class="xref">CardBlueprint</span></td>
+        <td><p>The newly created <span class="xref">DiskCardGame.EncounterBlueprintData.CardBlueprint</span>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Encounters_EncounterManager_Remove_" data-uid="InscryptionAPI.Encounters.EncounterManager.Remove*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Encounters_EncounterManager_Remove_DiskCardGame_EncounterBlueprintData_" data-uid="InscryptionAPI.Encounters.EncounterManager.Remove(DiskCardGame.EncounterBlueprintData)">
+  Remove(EncounterBlueprintData)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Encounters/EncounterManager.cs/#L97"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Removes a custom encounter from the encounter pool. Cannot be used to remove base encounters.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Encounters_EncounterManager_Remove_DiskCardGame_EncounterBlueprintData__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static void Remove(EncounterBlueprintData encounter)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">EncounterBlueprintData</span>
+          </div>
+          <div class="parametername">
+          encounter
+          </div>
+        </td>
+        <td><p>The encounter to remove.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Encounters_EncounterManager_SyncEncounterList_" data-uid="InscryptionAPI.Encounters.EncounterManager.SyncEncounterList*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Encounters_EncounterManager_SyncEncounterList" data-uid="InscryptionAPI.Encounters.EncounterManager.SyncEncounterList">
+  SyncEncounterList()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Encounters/EncounterManager.cs/#L57"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Re-executes events and rebuilds the encounter pool.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Encounters_EncounterManager_SyncEncounterList_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static void SyncEncounterList()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="events">Events
+</h2>
+
+
+
+  <h3 id="InscryptionAPI_Encounters_EncounterManager_ModifyEncountersList" data-uid="InscryptionAPI.Encounters.EncounterManager.ModifyEncountersList">
+  ModifyEncountersList
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Encounters/EncounterManager.cs/#L27"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>This event runs every time the encounters list is resynced. By adding listeners to this event, you can modify encounters that have been added to the list after your mod was loaded.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Encounters_EncounterManager_ModifyEncountersList_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static event Func&lt;List&lt;EncounterBlueprintData&gt;, List&lt;EncounterBlueprintData&gt;&gt; ModifyEncountersList</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 </article>
 
 
-            <div class="next-article d-print-none border-top" id="nextArticle"></div>
         </div>
 
         <div class="affix">

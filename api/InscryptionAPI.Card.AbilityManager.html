@@ -4,26 +4,29 @@
     <meta charset="utf-8">
 
 
-    <title> | InscryptionAPI </title>
+    <title>Class AbilityManager | InscryptionAPI </title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="title" content=" | InscryptionAPI ">
+    <meta name="title" content="Class AbilityManager | InscryptionAPI ">
 
 
+    <meta name="description" content="Manager class that handles the creation and management of mod-added abilities (sigils).">
 
     <!-- Open Graph / Discord Embeds -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="InscryptionAPI">
-    <meta property="og:title" content="">
+    <meta property="og:title" content="Class AbilityManager">
 
 
+        <meta property="og:description" content="Manager class that handles the creation and management of mod-added abilities (sigils).">
 
     <meta property="og:image" content="https://HumabHatterZed.github.io/InscryptionAPI/DiscordIcon.png">
 
     <!-- Twitter / Large Preview -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="">
+    <meta name="twitter:title" content="Class AbilityManager">
 
 
+        <meta name="twitter:description" content="Manager class that handles the creation and management of mod-added abilities (sigils).">
 
     <meta name="twitter:image" content="https://HumabHatterZed.github.io/InscryptionAPI/DiscordIcon.png">
 
@@ -31,27 +34,28 @@
     <link rel="stylesheet" href="../public/docfx.min.css">
     <link rel="stylesheet" href="../public/main.css">
 
-    <meta name="docfx:navrel" content="../toc.yml">
-    <meta name="docfx:tocrel" content="toc.yml">
+    <meta name="docfx:navrel" content="../toc.html">
+    <meta name="docfx:tocrel" content="toc.html">
 
 
     <meta name="docfx:rel" content="../">
 
 
 
+    <meta name="docfx:docurl" content="https://github.com/InscryptionModding/InscryptionAPI/new/main/docs/apiSpec/new?filename=InscryptionAPI_Card_AbilityManager.md&amp;value=---%0Auid%3A%20InscryptionAPI.Card.AbilityManager%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
 
-    <meta name="loc:inThisArticle" content="">
-    <meta name="loc:searchResultsCount" content="">
-    <meta name="loc:searchNoResults" content="">
-    <meta name="loc:tocFilter" content="">
-    <meta name="loc:nextArticle" content="">
-    <meta name="loc:prevArticle" content="">
-    <meta name="loc:themeLight" content="">
-    <meta name="loc:themeDark" content="">
-    <meta name="loc:themeAuto" content="">
-    <meta name="loc:changeTheme" content="">
-    <meta name="loc:copy" content="">
-    <meta name="loc:downloadPdf" content="">
+    <meta name="loc:inThisArticle" content="In this article">
+    <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+    <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+    <meta name="loc:tocFilter" content="Filter by title">
+    <meta name="loc:nextArticle" content="Next">
+    <meta name="loc:prevArticle" content="Previous">
+    <meta name="loc:themeLight" content="Light">
+    <meta name="loc:themeDark" content="Dark">
+    <meta name="loc:themeAuto" content="Auto">
+    <meta name="loc:changeTheme" content="Change theme">
+    <meta name="loc:copy" content="Copy">
+    <meta name="loc:downloadPdf" content="Download PDF">
 
     <script type="module" src="./../public/docfx.min.js"></script>
 
@@ -123,7 +127,7 @@
 
 </head>
 
-<body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
     <header class="bg-body border-bottom">
         <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
             <div class="container-xxl flex-nowrap">
@@ -140,7 +144,7 @@
                     <div id="navbar">
                         <form class="search" role="search" id="search">
                             <i class="bi bi-search"></i>
-                            <input class="form-control" id="search-query" type="search" disabled placeholder="" autocomplete="off" aria-label="Search">
+                            <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
                         </form>
 
                         <div class="navbar-settings">
@@ -352,10 +356,1105 @@
 
 
 
+  <h1 id="InscryptionAPI_Card_AbilityManager" data-uid="InscryptionAPI.Card.AbilityManager" class="text-break">
+Class AbilityManager  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/AbilityManager.cs/#L20"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+      <dl>
+          <dt>Namespace</dt>
+          <dd><code><a class="xref" href="InscryptionAPI.html">InscryptionAPI</a>.<a class="xref" href="InscryptionAPI.Card.html">Card</a></code></dd>
+      </dl>
+      <dl>
+          <dt>Assembly</dt>
+          <dd><code>InscryptionAPI.dll</code></dd>
+      </dl>
+  </div>
+
+  <div class="markdown summary">
+    <h2>Summary</h2>
+    <p>The following is a brief description of what this type does, and what it is meant for: </p>
+  <p>Manager class that handles the creation and management of mod-added abilities (sigils).</p>
+
+  </div>
+
+
+  <div class="inheritance">
+    <h2>Inheritance</h2>
+    <p>The following is the full inheritance tree for this type: </p>
+
+    <div class="inheritance-tree">
+      <div class="inheritance-level" style="--inheritance-level: 0">
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a>
+      </div>
+
+      <div class="inheritance-level" style="--inheritance-level: 1">
+        <span class="xref">AbilityManager</span>
+      </div>
+
+    </div>
+  </div>
+
+
+
+
+  <h2 id="InscryptionAPI_Card_AbilityManager_syntax">
+    Syntax
+  </h2>
+  <p>The following codeblock is the declaration syntax of this type found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">[HarmonyPatch]
+public static class AbilityManager</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+  <details class="typelist inheritedMembers">
+    <summary>
+      <h2 class="inheritedMembers">Inherited Members (Click me to Expand)</h2>
+    </summary>
+    <p>The following are inherited members derived from this type's inheritence: </p>
+    <div class="typelist-content">
+
+      <div>
+        <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+      </div>
+      <div>
+        <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+      </div>
+      <div>
+        <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+      </div>
+      <div>
+        <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+      </div>
+      <div>
+        <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+      </div>
+      <div>
+        <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+      </div>
+      <div>
+        <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+      </div>
+
+    </div>
+  </details>
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="fields">Fields
+</h2>
+
+
+
+  <h3 id="InscryptionAPI_Card_AbilityManager_BaseGameAbilities" data-uid="InscryptionAPI.Card.AbilityManager.BaseGameAbilities">
+  BaseGameAbilities
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/AbilityManager.cs/#L155"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>All of the vanilla game's abilities.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Card_AbilityManager_BaseGameAbilities_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static readonly ReadOnlyCollection&lt;AbilityManager.FullAbility&gt; BaseGameAbilities</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h3 id="InscryptionAPI_Card_AbilityManager_SIGILCOST" data-uid="InscryptionAPI.Card.AbilityManager.SIGILCOST">
+  SIGILCOST
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/AbilityManager.cs/#L431"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Prefix string for activated sigils with dynamic activation costs.
+Used by the API to determine what part of a sigil's description should be updated.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Card_AbilityManager_SIGILCOST_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public const string SIGILCOST = &quot;[sigilcost:&quot;</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="InscryptionAPI_Card_AbilityManager_AllAbilities_" data-uid="InscryptionAPI.Card.AbilityManager.AllAbilities*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Card_AbilityManager_AllAbilities" data-uid="InscryptionAPI.Card.AbilityManager.AllAbilities">
+  AllAbilities
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/AbilityManager.cs/#L161"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>The current processed list of all abilities in the game, including vanilla and mod-added abilities.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Card_AbilityManager_AllAbilities_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static List&lt;AbilityManager.FullAbility&gt; AllAbilities { get; }</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Card_AbilityManager_AllAbilityInfos_" data-uid="InscryptionAPI.Card.AbilityManager.AllAbilityInfos*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Card_AbilityManager_AllAbilityInfos" data-uid="InscryptionAPI.Card.AbilityManager.AllAbilityInfos">
+  AllAbilityInfos
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/AbilityManager.cs/#L166"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>The current processed list of all <span class="xref">DiskCardGame.AbilityInfo</span> objects in the game, including vanilla and mod-added abilities.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Card_AbilityManager_AllAbilityInfos_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static List&lt;AbilityInfo&gt; AllAbilityInfos { get; }</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Card_AbilityManager_Part2Modular_" data-uid="InscryptionAPI.Card.AbilityManager.Part2Modular*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Card_AbilityManager_Part2Modular" data-uid="InscryptionAPI.Card.AbilityManager.Part2Modular">
+  Part2Modular
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/AbilityManager.cs/#L206"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Custom <span class="xref">DiskCardGame.AbilityMetaCategory</span> enum for marking an ability as modular in Part 2.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Card_AbilityManager_Part2Modular_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static AbilityMetaCategory Part2Modular { get; }</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="InscryptionAPI_Card_AbilityManager_Add_" data-uid="InscryptionAPI.Card.AbilityManager.Add*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Card_AbilityManager_Add_System_String_DiskCardGame_AbilityInfo_System_Type_UnityEngine_Texture_" data-uid="InscryptionAPI.Card.AbilityManager.Add(System.String,DiskCardGame.AbilityInfo,System.Type,UnityEngine.Texture)">
+  Add(string, AbilityInfo, Type, Texture)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/AbilityManager.cs/#L301"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Creates a new ability and registers it to be able to be added to cards.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Card_AbilityManager_Add_System_String_DiskCardGame_AbilityInfo_System_Type_UnityEngine_Texture__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static AbilityManager.FullAbility Add(string guid, AbilityInfo info, Type behavior, Texture tex)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>
+          </div>
+          <div class="parametername">
+          guid
+          </div>
+        </td>
+        <td><p>The GUID of the mod adding the ability.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">AbilityInfo</span>
+          </div>
+          <div class="parametername">
+          info
+          </div>
+        </td>
+        <td><p>An instance of <span class="xref">DiskCardGame.AbilityInfo</span> describing the ability.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a>
+          </div>
+          <div class="parametername">
+          behavior
+          </div>
+        </td>
+        <td><p>A subclass of <span class="xref">DiskCardGame.AbilityBehaviour</span> that implements the logic for the ability.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://docs.unity3d.com/2019.4/Documentation/ScriptReference/Texture.html">Texture</a>
+          </div>
+          <div class="parametername">
+          tex
+          </div>
+        </td>
+        <td><p>The ability icon as a 49x49 texture.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><a class="xref" href="InscryptionAPI.Card.AbilityManager.html">AbilityManager</a>.<a class="xref" href="InscryptionAPI.Card.AbilityManager.FullAbility.html">FullAbility</a></td>
+        <td><p>An instance of <a class="xref" href="InscryptionAPI.Card.AbilityManager.FullAbility.html">AbilityManager.FullAbility</a> containing all this ability's data.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+  <h4 class="section" id="InscryptionAPI_Card_AbilityManager_Add_System_String_DiskCardGame_AbilityInfo_System_Type_UnityEngine_Texture__remarks">Remarks</h4>
+  <p>The following is additional information related to this member: </p>
+  <div class="markdown level1 remarks"><p>The actual unique identifier for the new ability will be found in the 'ability' field of
+the returned <span class="xref">DiskCardGame.AbilityInfo</span> object. There is no way for the modder to create a specific ability ID; it will
+always be assigned by the API.</p>
+<pre><code>**NOTE**: Even if you manually create an Ability identifier for your ability and attach it to the AbilityInfo 
+object before you pass it to the API, the API will *still* generate a unique ability ID for you, which may
+or may not be the same as the ID you created for yourself. As such, it is best practice to *not* set the 
+ablity ID yourself and leave it as its default value.
+</code></pre>
+</div>
+
+
+
+
+
+
+  <a id="InscryptionAPI_Card_AbilityManager_New_" data-uid="InscryptionAPI.Card.AbilityManager.New*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Card_AbilityManager_New_System_String_System_String_System_String_System_Type_System_String_" data-uid="InscryptionAPI.Card.AbilityManager.New(System.String,System.String,System.String,System.Type,System.String)">
+  New(string, string, string, Type, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/AbilityManager.cs/#L322"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Creates a new ability and registers it to be able to be added to cards</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Card_AbilityManager_New_System_String_System_String_System_String_System_Type_System_String__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static AbilityInfo New(string guid, string rulebookName, string rulebookDescription, Type behavior, string pathToArt)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>
+          </div>
+          <div class="parametername">
+          guid
+          </div>
+        </td>
+        <td><p>The GUID of the mod adding the ability.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>
+          </div>
+          <div class="parametername">
+          rulebookName
+          </div>
+        </td>
+        <td><p>The name of the ability.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>
+          </div>
+          <div class="parametername">
+          rulebookDescription
+          </div>
+        </td>
+        <td><p>The description as it appears in the game's rulebook.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a>
+          </div>
+          <div class="parametername">
+          behavior
+          </div>
+        </td>
+        <td><p>A subclass of <span class="xref">DiskCardGame.AbilityBehaviour</span> that implements the logic for the ability.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>
+          </div>
+          <div class="parametername">
+          pathToArt
+          </div>
+        </td>
+        <td><p>Path to the ability texture on disk.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><span class="xref">AbilityInfo</span></td>
+        <td><p>An instance of <span class="xref">DiskCardGame.AbilityInfo</span> describing the new ability.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+  <h4 class="section" id="InscryptionAPI_Card_AbilityManager_New_System_String_System_String_System_String_System_Type_System_String__remarks">Remarks</h4>
+  <p>The following is additional information related to this member: </p>
+  <div class="markdown level1 remarks"><p>The actual unique identifier for the new ability will be found in the 'ability' field of
+the returned <span class="xref">DiskCardGame.AbilityInfo</span> object. There is no way for the modder to create a specific ability ID; it will
+always be assigned by the API.</p>
+</div>
+
+
+
+
+
+
+  <a id="InscryptionAPI_Card_AbilityManager_New_" data-uid="InscryptionAPI.Card.AbilityManager.New*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Card_AbilityManager_New_System_String_System_String_System_String_System_Type_UnityEngine_Texture_" data-uid="InscryptionAPI.Card.AbilityManager.New(System.String,System.String,System.String,System.Type,UnityEngine.Texture)">
+  New(string, string, string, Type, Texture)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/AbilityManager.cs/#L339"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Creates a new ability and registers it to be able to be added to cards</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Card_AbilityManager_New_System_String_System_String_System_String_System_Type_UnityEngine_Texture__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static AbilityInfo New(string guid, string rulebookName, string rulebookDescription, Type behavior, Texture tex)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>
+          </div>
+          <div class="parametername">
+          guid
+          </div>
+        </td>
+        <td><p>The GUID of the mod adding the ability.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>
+          </div>
+          <div class="parametername">
+          rulebookName
+          </div>
+        </td>
+        <td><p>The name of the ability.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>
+          </div>
+          <div class="parametername">
+          rulebookDescription
+          </div>
+        </td>
+        <td><p>The description as it appears in the game's rulebook.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a>
+          </div>
+          <div class="parametername">
+          behavior
+          </div>
+        </td>
+        <td><p>A subclass of <span class="xref">DiskCardGame.AbilityBehaviour</span> that implements the logic for the ability.</p>
+</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://docs.unity3d.com/2019.4/Documentation/ScriptReference/Texture.html">Texture</a>
+          </div>
+          <div class="parametername">
+          tex
+          </div>
+        </td>
+        <td><p>The ability icon as a 49x49 texture.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><span class="xref">AbilityInfo</span></td>
+        <td><p>An instance of <span class="xref">DiskCardGame.AbilityInfo</span> describing the new ability.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+  <h4 class="section" id="InscryptionAPI_Card_AbilityManager_New_System_String_System_String_System_String_System_Type_UnityEngine_Texture__remarks">Remarks</h4>
+  <p>The following is additional information related to this member: </p>
+  <div class="markdown level1 remarks"><p>The actual unique identifier for the new ability will be found in the 'ability' field of
+the returned <span class="xref">DiskCardGame.AbilityInfo</span> object. There is no way for the modder to create a specific ability ID; it will
+always be assigned by the API.</p>
+</div>
+
+
+
+
+
+
+  <a id="InscryptionAPI_Card_AbilityManager_OriginalLoadAbilityIcon_" data-uid="InscryptionAPI.Card.AbilityManager.OriginalLoadAbilityIcon*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Card_AbilityManager_OriginalLoadAbilityIcon_System_String_System_Boolean_System_Boolean_" data-uid="InscryptionAPI.Card.AbilityManager.OriginalLoadAbilityIcon(System.String,System.Boolean,System.Boolean)">
+  OriginalLoadAbilityIcon(string, bool, bool)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/AbilityManager.cs/#L369"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Reverse patch that provides access to the original, unmodified <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">LoadAbilityIcon(string, bool, bool)</a> method.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Card_AbilityManager_OriginalLoadAbilityIcon_System_String_System_Boolean_System_Boolean__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">[HarmonyReversePatch(HarmonyReversePatchType.Original)]
+[HarmonyPatch(typeof(AbilitiesUtil), &quot;LoadAbilityIcon&quot;)]
+public static Texture OriginalLoadAbilityIcon(string abilityName, bool fillerAbility = false, bool something = false)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>
+          </div>
+          <div class="parametername">
+          abilityName
+          </div>
+        </td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>
+          </div>
+          <div class="parametername">
+          fillerAbility
+          </div>
+        </td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>
+          </div>
+          <div class="parametername">
+          something
+          </div>
+        </td>
+        <td></td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/2019.4/Documentation/ScriptReference/Texture.html">Texture</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Card_AbilityManager_Remove_" data-uid="InscryptionAPI.Card.AbilityManager.Remove*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Card_AbilityManager_Remove_DiskCardGame_Ability_" data-uid="InscryptionAPI.Card.AbilityManager.Remove(DiskCardGame.Ability)">
+  Remove(Ability)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/AbilityManager.cs/#L352"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Removes an ability from the game based on ability ID. Can only remove mod-added abilities, not vanilla abilities.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Card_AbilityManager_Remove_DiskCardGame_Ability__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static void Remove(Ability id)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">Ability</span>
+          </div>
+          <div class="parametername">
+          id
+          </div>
+        </td>
+        <td><p>The unique ID of the ability to remove.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Card_AbilityManager_Remove_" data-uid="InscryptionAPI.Card.AbilityManager.Remove*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Card_AbilityManager_Remove_InscryptionAPI_Card_AbilityManager_FullAbility_" data-uid="InscryptionAPI.Card.AbilityManager.Remove(InscryptionAPI.Card.AbilityManager.FullAbility)">
+  Remove(FullAbility)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/AbilityManager.cs/#L358"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Removes an ability from the game based on its <a class="xref" href="InscryptionAPI.Card.AbilityManager.FullAbility.html">AbilityManager.FullAbility</a>. Can only remove mod-added abilities, not vanilla abilities.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Card_AbilityManager_Remove_InscryptionAPI_Card_AbilityManager_FullAbility__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static void Remove(AbilityManager.FullAbility ability)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="InscryptionAPI.Card.AbilityManager.html">AbilityManager</a>.<a class="xref" href="InscryptionAPI.Card.AbilityManager.FullAbility.html">FullAbility</a>
+          </div>
+          <div class="parametername">
+          ability
+          </div>
+        </td>
+        <td><p>The instance of the ability to remove.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Card_AbilityManager_SyncAbilityList_" data-uid="InscryptionAPI.Card.AbilityManager.SyncAbilityList*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Card_AbilityManager_SyncAbilityList" data-uid="InscryptionAPI.Card.AbilityManager.SyncAbilityList">
+  SyncAbilityList()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/AbilityManager.cs/#L217"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Resynchronizes the ablity list.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Card_AbilityManager_SyncAbilityList_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static void SyncAbilityList()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h4 class="section" id="InscryptionAPI_Card_AbilityManager_SyncAbilityList_remarks">Remarks</h4>
+  <p>The following is additional information related to this member: </p>
+  <div class="markdown level1 remarks"><p>Most importantly, this re-executes all custom code that was added to the <a class="xref" href="InscryptionAPI.Card.AbilityManager.html#InscryptionAPI_Card_AbilityManager_ModifyAbilityList">ModifyAbilityList</a>
+event. If you are doing any sort of context-aware processing of the ability list, you may need to manually
+call this method in order to make sure that your code executes correctly. However, this automatically gets called
+every time that the game transitions from either the main menu into the base game, or whenever a new run is
+started inside of Kaycee's Mod. Only in extreme edge cases should you need to manually call this.</p>
+</div>
+
+
+
+
+
+
+  <h2 class="section" id="events">Events
+</h2>
+
+
+
+  <h3 id="InscryptionAPI_Card_AbilityManager_ModifyAbilityList" data-uid="InscryptionAPI.Card.AbilityManager.ModifyAbilityList">
+  ModifyAbilityList
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/AbilityManager.cs/#L201"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>A hook for modders to add custom code to modify the ability list dynamically.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Card_AbilityManager_ModifyAbilityList_syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static event Func&lt;List&lt;AbilityManager.FullAbility&gt;, List&lt;AbilityManager.FullAbility&gt;&gt; ModifyAbilityList</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h4 class="section" id="InscryptionAPI_Card_AbilityManager_ModifyAbilityList_remarks">Remarks</h4>
+  <p>The following is additional information related to this member: </p>
+  <div class="markdown level1 remarks"><p>There are two primary use cases for this hook:
+<br><br></p>
+<ul>
+<li>Making changes to abilities that may be added after your plugin initializes</li>
+<li>Making context-aware changes to abilities
+<br><br>
+The way this operates is as follows:
+<br><br></li>
+</ul>
+<ol>
+<li>The <a class="xref" href="InscryptionAPI.Card.AbilityManager.html">AbilityManager</a> makes a copy of all <a class="xref" href="InscryptionAPI.Card.AbilityManager.FullAbility.html">AbilityManager.FullAbility</a> objects. Note that unlike the similar code in CardManager, this is actually a <em>deep</em> copy of the AbilityInfo.
+<br>2. The code in <a class="xref" href="InscryptionAPI.Card.AbilityManager.html#InscryptionAPI_Card_AbilityManager_ModifyAbilityList">ModifyAbilityList</a> is executed on the copy of those abilities.
+<br>3. The modified list becomes the game's new official list of abilities.
+<br><br>
+The reason the abilities are cloned before processing is so that you can make any change to them you wish
+without affecting the original ability. This means that you do not need to try to track changes or remember
+what the original version of the ability looked like before you started changing it; the next time
+<a class="xref" href="InscryptionAPI.Card.AbilityManager.html#InscryptionAPI_Card_AbilityManager_SyncAbilityList">SyncAbilityList()</a> is called, all changes will be reverted and then re-applied.
+<br><br>
+To use this, you need to add a delegate that accepts the current list of all abilities, then returns that same list back.
+<br><br></li>
+</ol>
+<pre><code class="lang-csharp">AbilityManager.ModifyAbilityList += delegate(List&lt;FullAbility&gt; abilities)
+{
+    // Add the rulebook metacategories to every single ability
+    foreach (var ability in abilities)
+        ability.info.AddMetaCategories(AbilityMetaCategory.Part1Rulebook, AbilityMetaCategory.Part3Rulebook);
+    return abilities;
+}</code></pre>
+</div>
+
+
+
+
+
+
+
 </article>
 
 
-            <div class="next-article d-print-none border-top" id="nextArticle"></div>
         </div>
 
         <div class="affix">
