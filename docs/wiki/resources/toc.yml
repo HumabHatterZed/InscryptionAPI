@@ -1,0 +1,7 @@
+items:
+- name: Trigger Priority [review]
+  href: trigger_priority.md
+- name: Game Resources [todo]
+  href: game_resources.md
+- name: Vanilla Card IDs [review]
+  href: card_ids.md
