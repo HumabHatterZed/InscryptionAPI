@@ -1,45 +1,65 @@
 items:
-- name: Homepage
+- name: Home
   href: index.md
 - name: Getting Started
   href: getting_started/toc.yml
   homepage: getting_started/index.md
-- name: Cards [Split]
-  href: cards/toc.yml
-  homepage: cards/index.md
-- name: Abilities [split]
-  href: abilities/toc.yml
-  homepage: abilities/index.md
-- name: Extension Properties [review]
-  href: properties.md
-- name: Dialogue [review]
-  href: dialogue.md
-- name: Ascension (Kaycee's Mod) [review]
-  href: ascension/toc.yml
-  homepage: ascension/index.md
-- name: The Rulebook [review]
-  href: rulebook/toc.yml
-  homepage: rulebook/index.md
-- name: Items [review]
-  href: items/toc.yml
-  homepage: items/index.md
-- name: Boons [todo]
-  href: boons.md
+- name: Cards
+  href: card_management.md
+  items:
+  - name: Custom Costs
+    href: custom_costs.md
+  - name: Talking Cards
+    href: talking_cards.md
+    items:
+    - name: Dialouge Events
+      href: dialouge_events.md
+  - name: Custom Pelts
+    href: pelts.md
+- name: Abilities
+  href: ability_management.md
+  items:
+  - name: Custom Triggers
+    href: triggers.md
+  - name: Additional Functionality for Activated Abilities
+    href: activated_abilities.md
+  - name: Custom Sniper Logic
+    href: sniper.md
+  - name: DamageShieldBehaviour
+    href: shield.md
+  - name: Slot Modifications
+    href: slots.md
+  - name: Triggers and Order of Operations
+    href: triggers_priority.md
+- name: Extended Properties
+  href: custom_properties.md
+- name: Ascension (Kaycee's Mod)
+  href: ascension.md
+- name: Maps and Encounters
+  href: map.md
+  items:
+  - name: Adding Map Nodes
+    href: nodes.md
 - name: Opponents
-  href: opponents/toc.yml
-  homepage: opponents/index.md
-- name: Regions [todo]
-  href: regions/toc.yml
-  homepage: map/index.md
-- name: Slot Modifications [todo]
-  href: slot_modifications.md
-- name: Sound [review]
+  href: opponents.md
+- name: Boss Masks
+  href: boss_masks.md
+- name: Totems
+  href: totems.md
+- name: Custom Items
+  href: items.md
+- name: The Rulebook
+  href: rulebook.md
+  items:
+  - name: Adding Custom Pages
+    href: rulebook_sections.md
+  - name: Adding Text Redirects
+    href: redirect.md
+- name: Asset Bundles
+  href: asset_bundle.md
+- name: Sound
   href: sound.md
-- name: Localisation [todo]
+- name: Localization
   href: localisation.md
 - name: Other Features
-  href: other/toc.yml
-  homepage: other/index.md
-- name: Modding Resources [todo]
-  href: resources/toc.yml
-  homepage: resources/index.md
+  href: other_features.md

@@ -1,7 +1,7 @@
 items:
-- name: Playing Mods [todo]
-  href: getting_started/playing/toc.yml
-  homepage: getting_started/playing/index.md
-- name: Making Mods [todo]
-  href: getting_started/making/toc.yml
-  homepage: getting_started/making/index.md
+- name: Getting Started (Users)
+  href: users/toc.yml
+  homepage: users/index.md
+- name: Getting Started (Modders)
+  href: modders/toc.yml
+  homepage: modders/index.md
