@@ -4,16 +4,16 @@
     <meta charset="utf-8">
 
 
-    <title>Rulebook Sections | InscryptionAPI </title>
+    <title> | InscryptionAPI </title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="title" content="Rulebook Sections | InscryptionAPI ">
+    <meta name="title" content=" | InscryptionAPI ">
 
 
 
     <!-- Open Graph / Discord Embeds -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="InscryptionAPI">
-    <meta property="og:title" content="Rulebook Sections">
+    <meta property="og:title" content="">
 
 
 
@@ -21,7 +21,7 @@
 
     <!-- Twitter / Large Preview -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Rulebook Sections">
+    <meta name="twitter:title" content="">
 
 
 
@@ -340,10 +340,9 @@
             </div>
 
             <article data-uid="">
-<h1 id="rulebook-sections">Rulebook Sections</h1>
 
-<h2 id="adding-custom-sections">Adding Custom Sections</h2>
-<p>In some rare cases, you may want to add a whole new section of pages to the rulebook.
+<h2 id="adding-new-rulebook-sections">Adding New Rulebook Sections</h2>
+<p>In some cases, you may want to add a whole new section of pages to the rulebook.
 This can get pretty technical, so an example has been provided below on how best to set up your new rulebook section.</p>
 <p>Once everything is set up, call RuleBookManager.New() with the required arguments and you're good to go.</p>
 <pre><code class="lang-c#">RuleBookManager.New(
@@ -358,7 +357,9 @@ This can get pretty technical, so an example has been provided below on how best
     );
 </code></pre>
 <p>This will return a FullRuleBookRangeInfo object representing your custom section if you want to modify it further.</p>
-<p>Note you can pass in STATIC methods as Func and Action arguments when creating your custom rulebook range.</p>
+<p>Note you can pass in STATIC methods as Func and Action arguments when creating your custom rulebook range.
+Just make sure the return values and arguments of the methods match.
+For reference: Funcs return a value while Actions are simple void methods.</p>
 <pre><code class="lang-c#">// ---IMPORTANT---
 // the return value and parameters MUST match the parameters and return value of the Func
 
