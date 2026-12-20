@@ -31,7 +31,7 @@ items:
 - name: Regions [todo]
   href: regions/toc.yml
   homepage: map/index.md
-- name: Slot Modifications [todo]
+- name: Slot Modifications
   href: slot_modifications.md
 - name: Sound [review]
   href: sound.md
