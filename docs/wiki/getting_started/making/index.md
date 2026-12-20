@@ -1,34 +1,42 @@
-# Getting Started (Modders)
+# Making Mods
 
-So your interested in learning how to modify Inscryption? Well this section of our guide should come in really handy for you! Albeit if your an artist, a developer, or just passing by, we hope you find these guides of value.
+So you're interested in learning how to modify Inscryption?
+Well this section of our guide should come in really handy for you!
 
-First off let's get you to the right branch of the guides. Let's get some groundwork's out of the way now. Based on the item below, you should be funneled to the level your after. *Note for the IDE Question, if you have familiarity with [IntelliJ Idea](https://www.jetbrains.com/idea/), you'll likely prefer JetBrains Rider.*
+There are two main ways of adding your ideas to Inscryption: using JSONLoader or coding with C#.
 
-```mermaid
-flowchart TD
-    A["Are you trying to make a Simple Cardpack?"]
-    A --> A1["If this item applied to you, than let's head to the<br/>~~ JSONLoader Branch ~~<br/>Unless your willing to challenge yourself?<br/>If you want the challenge, follow the other tree!"]
+## Modding With JSONLoader
+For newcomers to modding, we recommend using JSONLoader.
+This is a mod created by the Inscryption modding community aimed at simplifying the process of coding by using JSON-formatted text files.
 
-    B["Are you after something more Complex in terms of your Project?"]
-    B --> C["Are you already familiar with C#?"]
+Check out the following articles for more information.
 
-    C -->|Yes| D["What is your preferred of the two? Visual Studio, or JetBrains Rider?"]
-    C -->|No| C1["If this was your case, than let's head into the<br/>~~ C# Basics Branch ~~</br>To get you familiar with the underlying concepts,<br/>and knowledge you will need in order to make your mod."]
+[**Getting Started With JSONLoader**](jsonloader/index.md)
 
-    D -->|Visual Studio| D1["If this was your choice, let us navigate into the<br/>~~ API Project Setup Guide for Visual Studio ~~"]
-    D -->|JetBrains Rider| D2["If this was your choice, let us navigate into the<br/>~~ API Project Setup Guide for JetBrains Rider ~~"]
+[**Setting Up JSONLoader**](jsonloader/json_setup_.md)
 
-    click A1 "jsonloader_projects/index.html" "Open JSONLoader Branch"
-    click C1 "c_sharp_basics/index.html" "Open C# Basics Branch"
-    click D1 "api_projects_vs_edition/index.html" "Open Visual Studio Setup Guide"
-    click D2 "api_projects_rider_edition/index.html" "Open JetBrains Rider Setup Guide"
-```
+[**JSONLoader Basics**](jsonloader/json_basics_.md)
+
+## Modding With C#
+For those wanting the most control over what their mods can do, you will need to learn how to program using the C# coding language.
+
+To begin this process, you will need to choose an IDE (Integrated development environment) to use for creating your code.
+
+We have a couple articles to help you in setting up with a couple different IDEs, as well as getting started with learning C#.
+
+[**Using Visual Studio**](making_vs.md)
+
+[**Using JetBrains Rider**](making_rider.md)
+
+[**Learning C# Basics**](code_basics.md)
+
+If you're already familiar with [IntelliJ Idea](https://www.jetbrains.com/idea/), you'll likely be more comfortable using Rider.
 
 ___
 
-## Modding Resources
+## Additional Modding Resources
 - [Inscryption Modding Discord](https://discord.gg/QrJEF5Denm)
 - [BepInEx documentation](https://docs.bepinex.dev/)
-- [Harmony patching article](https://harmony.pardeike.net/articles/patching.html)
+- [Patching With Harmony](https://harmony.pardeike.net/articles/patching.html)
 - [Example Mod using C#](https://github.com/debugman18/InscryptionExampleMod)
 - [Vanilla and Modded Enumerations](https://github.com/SaxbyMod/SabyModEnums)

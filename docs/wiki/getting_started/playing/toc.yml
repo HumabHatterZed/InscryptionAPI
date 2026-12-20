@@ -1,7 +1,7 @@
 items:
-- name: On Windows [todo]
+- name: On Windows
   href: playing_windows.md
-- name: On Mac and Linux [todo]
+- name: On Mac and Linux
   href: playing_mac.md
-- name: On the Steam Deck [todo]
+- name: On the Steam Deck
   href: playing_steam_deck.md

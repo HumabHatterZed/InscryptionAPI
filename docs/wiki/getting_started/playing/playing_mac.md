@@ -4,7 +4,9 @@
 
 ***FOR CACHYOS LINUX:*** Ensure your Proton is set specifically to `11.0-20261015`, the name important part appears to be having it on Proton `11`.
 
-***Mod Managers:*** There are two mod managers you can use for Linux; [Gale](https://thunderstore.io/c/inscryption/p/Kesomannen/GaleModManager/), or [Pulsar](https://pulsarmods.com/), however Pulsar is the only one in that prior list will work with MacOS, in present. If neither work for you, the manual instructions are below.
+***Mod Managers:*** There are two mod managers you can use for Linux: [Gale](https://thunderstore.io/c/inscryption/p/Kesomannen/GaleModManager/), or [Pulsar](https://pulsarmods.com/)
+However, Pulsar is the only one that works with MacOS as of this article being written.
+If neither work for you, the manual instructions are below.
 
 1. Follow the steps here first: [BepInEx Installation Guide](https://docs.bepinex.dev/articles/user_guide/installation/index.html?tabs=tabid-nix).
 2. Run the game. If everything was done correctly, you will see the BepInEx console appear on your desktop. Close the game after it finishes loading.
