@@ -342,18 +342,39 @@
             <article data-uid="">
 <h1 id="basics-of-json">Basics of JSON</h1>
 
-<p>So, knowledge of <code>JSON</code> is a core requirement of using JSONLoader. Thus, let's get you familiarized with what <code>JSON</code> is. First off <code>JSON</code> stands for <code>JavaScript Object Notation</code>, if the name didn't imply it already, it is a thing that originated from JavaScript. Not to be confused with Java, they are vastly different beasts. Anyways <code>JSON</code> is a Scripting Language, meant for expressing objects, such as what JSONLoader uses for its Cards. But before we can dig into that, first we need to introduce you to <code>JSON Syntax</code>.</p>
-<hr>
-<h2 id="your-first-json">Your First JSON</h2>
-<p>To get started, let's create a new <code>JSON File</code>. Now open it in your text editor of preference. Next up, enter the following <code>{}</code>. Why? Well without them, the <code>JSON</code> won't actually read as a <code>JSON</code>, the curly braces (<code>{}</code>) act as the piece that tells the reader that the contents within the <code>{}</code> are a <code>Object</code>. To be precise the opening <code>{</code> opens the <code>Object</code>, and the closing <code>}</code> thus closes the object.</p>
-<p>What goes within these <code>{}</code> are called <code>Properties</code> and they define what the <code>Object</code> holds, the <code>Properties</code> themselves you can think of as defining what a piece of the <code>Object</code> is meant to do. A <code>Property</code> consists of a <code>Key</code> and a <code>Value</code>. The <code>Key</code> will always have the same syntax. The <code>Value</code> will change syntax based on the <code>Type</code> in which the <code>Property</code> pertains of. For example, a <code>String</code> and a <code>Boolean</code> will have different ways of defining its <code>Value</code>'s syntax, and by extension, what the <code>Value</code> of the <code>Property Key</code> can be.</p>
-<p>You can open a <code>Key</code> the same way you would an <code>Object</code>. Except with a <code>Key</code> you would use a pair of quotation marks (<code>&quot;&quot;</code>). What goes within the quotation marks would be the <code>Property Key</code> in plaintext. When working with <code>JSON</code>, the <code>Schema</code> associated with the <code>JSON</code> will define what goes in the <code>Key</code>. A <code>Schema</code> is basically a set of rules that extend the rules of how a given <code>Property</code> can be defined, and can also be used to see what kind of <code>Value</code> is expected to go alongside a given <code>Property Key</code>. <em>Note: <code>Property Key</code>'s are case-sensitive, when defining one, ensure the casing matches the original <code>Key</code> found with the <code>Schema</code>.</em></p>
-<p>Now there's a plethora of things you can format into this newly created <code>Object</code>. Open up your braces to look like the following code block, make sure there's a tab's worth of spacing in the middle. You won't be penalized if you don't but it will look better for the person who will end up reading the <code>JSON</code>. Within these braces is where we will be putting the <code>Properties</code>, as is expected by <code>JSON</code> syntax.</p>
+<p>To use JSONLoader properly, you'll need knowledge of the <code>JSON</code> file format.
+Some basic information: <code>JSON</code> stands for <code>JavaScript Object Notation</code> (not to be confused with Java).
+It's scripting language that, in our case, can be best thought of as a specially formatted text file.
+This is the language that JSONLoader uses, and is what you'll be writing your files in.
+Before we can dig into that however, we need to introduce you to <code>JSON Syntax</code>.</p>
+<h2 id="your-first-json-file">Your First JSON File</h2>
+<p>To get started, create a new JSON file.
+Depending on your platform, this can be done by creating a text file then changing the file extension to <code>.json</code>.
+Now open it in your text editor of preference and add a pair of curly braces: <code>{}</code>.
+This will mark the file as being written in JSON, allowing programs to read it correctly.</p>
+<p>The curly braces are what tells the reader that the contents within the <code>{}</code> are an <code>Object</code>.
+To be precise the opening <code>{</code> opens the <code>Object</code>, and the closing <code>}</code> closes the object.</p>
+<p><strong>EVERY CURLY BRACE NEEDS AN OPENING AND CLOSING BRACE</strong></p>
+<p>If you leave a hanging opening or closing brace, the JSON will be malformed and won't be read correctly.</p>
+<p>The text fields you will add inside the braces are called <code>Properties</code>, and they define the data the <code>Object</code> holds.
+You can think of <code>Properties</code> as defining what each piece of the <code>Object</code> is meant to do.
+A <code>Property</code> consists of a <code>Key</code> and a <code>Value</code>. The <code>Key</code> will always have the same syntax.
+The <code>Value</code> will change syntax based on the <code>Property</code>'s <code>Type</code>. For example, a <code>String</code> and a <code>Boolean</code> will have different ways of defining its <code>Value</code>'s syntax, and by extension, what the <code>Value</code> of the <code>Property Key</code> can be.</p>
+<p>You can open a <code>Key</code> the same way you would an <code>Object</code>, except with a <code>Key</code> you use a pair of quotation marks (<code>&quot;&quot;</code>). What goes within the quotation marks are the <code>Property Key</code> in plaintext.
+When working with <code>JSON</code>, the <code>Schema</code> associated with the <code>JSON</code> will define what goes in the <code>Key</code>.
+A <code>Schema</code> is basically a set of rules that extend the rules of how a given <code>Property</code> can be defined, and can also be used to see what kind of <code>Value</code> is expected to go alongside a given <code>Property Key</code>.</p>
+<p><em>Note: <code>Property Key</code>'s are case-sensitive.
+When defining one, ensure the casing matches the original <code>Key</code> found with the <code>Schema</code>.</em></p>
+<p>Now there's a plethora of things you can add into this newly created <code>Object</code>.
+Open up your braces to look like the following code block; make sure there's a tab's worth of spacing in the middle.
+You won't be penalized if you don't, but it make the file easier to read.
+Within these braces is where we will be putting our <code>Properties</code>.</p>
 <pre><code class="lang-json">{
 
 }
 </code></pre>
-<p>The following subsections will go over each <code>Property Type</code> that we can use when making a <code>JSON</code>. It will go over both what the rules of the <code>Property Type</code> are, a what the <code>Property Type</code> could be used for.</p>
+<p>The following subsections will go over each <code>Property Type</code> that we can use when making a <code>JSON</code>.
+It will go over both what the rules of the <code>Property Type</code> are, and what it be used for.</p>
 <h3 id="string">String</h3>
 <h3 id="integer">Integer</h3>
 <h3 id="boolean">Boolean</h3>
