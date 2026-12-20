@@ -6,8 +6,10 @@ Use the following links to navigate to the relevant article, or scroll down to s
 
 For people playing on XBox Gamepass, see the Windows article for installing on x64 architecture.
 
-* [Installing Manually on Windows (x64 and x86)](playing_windows.md)
-* [Installing on Mac \& Linux](playing_mac.md)
+* [Installing Manually on Windows (x64)](playing_windows_64.md)
+* [Installing Manually on Windows (x86)](playing_windows_86.md)
+* [Installing on MacOS](playing_mac.md)
+* [Installing on Linux](playing_linux.md)
 * [Installing on The Steam Deck](playing_steam_deck.md)
 
 ## Installing with a Mod Manager

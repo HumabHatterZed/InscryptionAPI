@@ -1,4 +1,4 @@
-# Environment Setup
+# Setting Up
 
 To begin, we need to get some initial setup for the JSONLoader environment out of the way.
 The sections on this page, shown under `IN THIS ARTICLE` on the right hand side of the screen, will focuse on how to set up JSONLoader's environment.
