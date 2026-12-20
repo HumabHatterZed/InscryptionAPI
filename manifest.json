@@ -7984,6 +7984,16 @@
     },
     {
       "type": "Conceptual",
+      "source_relative_path": "wiki/ascension/menu_screens.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/ascension/menu_screens.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
       "source_relative_path": "wiki/ascension/starter_decks.md",
       "output": {
         ".html": {

@@ -4,16 +4,16 @@
     <meta charset="utf-8">
 
 
-    <title> | InscryptionAPI </title>
+    <title>Adding New Challenges | InscryptionAPI </title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="title" content=" | InscryptionAPI ">
+    <meta name="title" content="Adding New Challenges | InscryptionAPI ">
 
 
 
     <!-- Open Graph / Discord Embeds -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="InscryptionAPI">
-    <meta property="og:title" content="">
+    <meta property="og:title" content="Adding New Challenges">
 
 
 
@@ -21,7 +21,7 @@
 
     <!-- Twitter / Large Preview -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="">
+    <meta name="twitter:title" content="Adding New Challenges">
 
 
 
@@ -340,8 +340,32 @@
             </div>
 
             <article data-uid="">
+<h1 id="adding-new-challenges">Adding New Challenges</h1>
 
-<p>CHALLEGNES</p>
+<p>The API supports adding new Challenges as part of Kaycee's Mod using the <code>ChallengeManager</code> class. You can add a new Challenge using <code>ChallengeManager.Add</code>, either by passing in a new <code>AscensionChallengeInfo</code> object or by passing the individual properties of your challenge (which will construct the information object for you). This will make your challenge automatically appear in the challenge selection screen.</p>
+<p>If you use the overload of Add that takes an <code>AscensionChallengeInfo</code> object, note that the <code>challengeType</code> field of type <code>AscensionChallenge</code> is completely irrelevant. This is an enumerated value, and it will be set for you by the <code>ChallengeManager</code> to ensure there is no collision with other challenges created by other mods. As such, you need to save the ID that is returned by the Add method of <code>ChallengeManager</code> so that you can reference it later.</p>
+<p>If your challenge can stack, set the stackable flag to <code>true</code> when adding your challenge. This will cause it to appear twice in the challenge selection screen. Yes, this means stackable challenges are currently limited to a max of two.</p>
+<p>You will be responsible to write all of the necessary patches for your challenge to function. When writing those patches, you <em>must</em> make sure that the challenge is active before you do anything. This is entirely up to you - there is nothing in the API that can detect this for you.</p>
+<p>You should also make sure to alert the user whenever your challenge has triggered some change in the game. The <code>ChallengeActivationUI</code> class (from <code>DiskCardGame</code>) has a helper to alert the user.</p>
+<pre><code class="lang-c#">private static AscensionChallenge ID = ChallengeManager.Add
+    (
+        Plugin.PluginGuid,
+        &quot;Dummy Challenge&quot;,
+        &quot;This challenge doesn't do anything&quot;,
+        15,
+        Resources.Load&lt;Texture2D&gt;(&quot;Path/To/Texture&quot;)
+    );
+
+[HarmonyPatch(...)]
+public static void DoSomething()
+{
+    if (AscensionSaveData.Data.ChallengeIsActive(ID))
+    {
+        ChallengeActivationUI.Instance.ShowActivation(ID);
+        // Do some actual stuff
+    }
+}
+</code></pre>
 
 </article>
 
