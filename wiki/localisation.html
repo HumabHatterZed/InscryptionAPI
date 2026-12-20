@@ -4,16 +4,16 @@
     <meta charset="utf-8">
 
 
-    <title> | InscryptionAPI </title>
+    <title>Localization | InscryptionAPI </title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="title" content=" | InscryptionAPI ">
+    <meta name="title" content="Localization | InscryptionAPI ">
 
 
 
     <!-- Open Graph / Discord Embeds -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="InscryptionAPI">
-    <meta property="og:title" content="">
+    <meta property="og:title" content="Localization">
 
 
 
@@ -21,7 +21,7 @@
 
     <!-- Twitter / Large Preview -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="">
+    <meta name="twitter:title" content="Localization">
 
 
 
@@ -349,45 +349,78 @@
             </div>
 
             <article data-uid="">
+<h1 id="localization">Localization</h1>
 
-<p># Localization</p>
 <p>While Inscryption already provides translations for a number of languages, these only apply to the base game's text, meaning any modded content is stuck in the language it was written in.</p>
 <p>To alleviate this problem, the API provides support for adding new translations and even new languages.</p>
-<p>## Adding New Translations</p>
+<h2 id="adding-new-translations">Adding New Translations</h2>
 <p>If you want to add your own translations to Inscryption you can use the API's localization system.</p>
-<pre><code class="lang-csharp">
-LocalizationManager.Translate(&quot;MyModGUID&quot;, null, &quot;Hello&quot;, &quot;안녕하세요&quot;, Language.Korean);
-
+<pre><code class="lang-csharp">LocalizationManager.Translate(&quot;MyModGUID&quot;, null, &quot;Hello&quot;, &quot;안녕하세요&quot;, Language.Korean);
 </code></pre>
-<p>## Default Languages</p>
+<h2 id="default-languages">Default Languages</h2>
 <p>The default supported languages are listed in the table below.</p>
-<p>| Suffix | Language    |</p>
-<p>|--------|-------------|</p>
-<p>| <code>fr</code>     | French      |</p>
-<p>| <code>it</code>     | Italian     |</p>
-<p>| <code>de</code>     | German      |</p>
-<p>| <code>es</code>     | Spanish     |</p>
-<p>| <code>pt</code>     | Portuguese  |</p>
-<p>| <code>tr</code>     | Turkish     |</p>
-<p>| <code>ru</code>     | Russian     |</p>
-<p>| <code>ja</code>     | Japanese    |</p>
-<p>| <code>ko</code>     | Korean      |</p>
-<p>| <code>zhcn</code>   | Chinese (Simplified) |</p>
-<p>| <code>zhtw</code>   | Chinese (Traditional)|</p>
-<p>## Adding New Languages</p>
+<table>
+<thead>
+<tr>
+<th>Suffix</th>
+<th>Language</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fr</code></td>
+<td>French</td>
+</tr>
+<tr>
+<td><code>it</code></td>
+<td>Italian</td>
+</tr>
+<tr>
+<td><code>de</code></td>
+<td>German</td>
+</tr>
+<tr>
+<td><code>es</code></td>
+<td>Spanish</td>
+</tr>
+<tr>
+<td><code>pt</code></td>
+<td>Portuguese</td>
+</tr>
+<tr>
+<td><code>tr</code></td>
+<td>Turkish</td>
+</tr>
+<tr>
+<td><code>ru</code></td>
+<td>Russian</td>
+</tr>
+<tr>
+<td><code>ja</code></td>
+<td>Japanese</td>
+</tr>
+<tr>
+<td><code>ko</code></td>
+<td>Korean</td>
+</tr>
+<tr>
+<td><code>zhcn</code></td>
+<td>Chinese (Simplified)</td>
+</tr>
+<tr>
+<td><code>zhtw</code></td>
+<td>Chinese (Traditional)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="adding-new-languages">Adding New Languages</h2>
 <p>If you want to translate into an unsupported language, you can add a new language and translation like so:</p>
-<pre><code class="lang-csharp">
-LocalizationManager.NewLanguage(&quot;MyModGUID&quot;, &quot;Polish&quot;, &quot;PL&quot;, &quot;Reset With Polish&quot;, pathToCSV);
-
+<pre><code class="lang-csharp">LocalizationManager.NewLanguage(&quot;MyModGUID&quot;, &quot;Polish&quot;, &quot;PL&quot;, &quot;Reset With Polish&quot;, pathToCSV);
 </code></pre>
 <p>Your language file must be a <code>.csv</code>, and formatted in the following way so the API can read it properly:</p>
-<pre><code>
-Column1,Column10,PL
-
-TALKING\_STOAT\_DIALOGUE\_STOATSACRIFICE\_REPEAT\_#2\_852\_M,Again...,Ponownie...
-
-\_OPPONENTSKIPTURN\_REPEAT\_#1\_558\_M,Pass.,Przechodzić.
-
+<pre><code>Column1,Column10,PL
+TALKING_STOAT_DIALOGUE_STOATSACRIFICE_REPEAT_#2_852_M,Again...,Ponownie...
+_OPPONENTSKIPTURN_REPEAT_#1_558_M,Pass.,Przechodzić.
 </code></pre>
 
 </article>

@@ -4,16 +4,16 @@
     <meta charset="utf-8">
 
 
-    <title> | InscryptionAPI </title>
+    <title>Asset Bundles | InscryptionAPI </title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="title" content=" | InscryptionAPI ">
+    <meta name="title" content="Asset Bundles | InscryptionAPI ">
 
 
 
     <!-- Open Graph / Discord Embeds -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="InscryptionAPI">
-    <meta property="og:title" content="">
+    <meta property="og:title" content="Asset Bundles">
 
 
 
@@ -21,7 +21,7 @@
 
     <!-- Twitter / Large Preview -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="">
+    <meta name="twitter:title" content="Asset Bundles">
 
 
 
@@ -349,38 +349,34 @@
             </div>
 
             <article data-uid="">
+<h1 id="asset-bundles">Asset Bundles</h1>
 
-<p># Asset Bundles</p>
 <p>Asset bundles are how you can import your own models, textures, gameobjects and more into Inscryption.</p>
 <p>Think of them as fancy <code>.zip</code>'s that are supported by Unity.</p>
-<p>## Making Asset Bundles</p>
-<p>1. Make a Unity project. Make sure you are using <code>2019.4.24f1</code> or your models will not show in-game.</p>
-<p>2. Install the <code>AssetBundleBrowser</code> package. (<code>Window</code> -&gt; <code>Package Manager</code>)</p>
-<p>3. Select the assets you want to be in the bundle (They need to be in the hierarchy, not in a scene!)</p>
-<p>4. At the bottom of the Inspector window you'll see a section labeled &quot;Asset Bundle&quot;</p>
-<p>5. Assign a new asset bundle name (example: <code>testbundleexample</code>)</p>
-<p>6. Build Asset bundles <code>Window</code> -&gt; <code>AssetBundle Browser</code></p>
-<p>7. Go to the output path using file explorer</p>
-<p>8. There should be a file called <code>testbundleexample</code> in that folder (It will not have an extension!)</p>
-<p>9. Copy this file into your mod folder</p>
-<p>## Loading Asset Bundles</p>
-<pre><code class="lang-csharp">
-if (AssetBundleHelper.TryGet&lt;GameObject&gt;(&quot;pathToBundleFile&quot;, &quot;nameOfPrefabInsideAssetBundle&quot;, out GameObject prefab))
-
+<h2 id="making-asset-bundles">Making Asset Bundles</h2>
+<ol>
+<li>Make a Unity project. Make sure you are using <code>2019.4.24f1</code> or your models will not show in-game.</li>
+<li>Install the <code>AssetBundleBrowser</code> package. (<code>Window</code> -&gt; <code>Package Manager</code>)</li>
+<li>Select the assets you want to be in the bundle (They need to be in the hierarchy, not in a scene!)</li>
+<li>At the bottom of the Inspector window you'll see a section labeled &quot;Asset Bundle&quot;</li>
+<li>Assign a new asset bundle name (example: <code>testbundleexample</code>)</li>
+<li>Build Asset bundles <code>Window</code> -&gt; <code>AssetBundle Browser</code></li>
+<li>Go to the output path using file explorer</li>
+<li>There should be a file called <code>testbundleexample</code> in that folder (It will not have an extension!)</li>
+<li>Copy this file into your mod folder</li>
+</ol>
+<h2 id="loading-asset-bundles">Loading Asset Bundles</h2>
+<pre><code class="lang-csharp">if (AssetBundleHelper.TryGet&lt;GameObject&gt;(&quot;pathToBundleFile&quot;, &quot;nameOfPrefabInsideAssetBundle&quot;, out GameObject prefab))
 {
-
-&amp;#x20;   GameObject clone = GameObject.Instantiate(prefab);
-
-&amp;#x20;   // Do things with gameobject!
-
+    GameObject clone = GameObject.Instantiate(prefab);
+    // Do things with gameobject!
 }
-
 </code></pre>
 <p>First parameter is the path to the asset bundle that we copied to your mod folder in #9.</p>
 <p>Second parameter is the name of the prefab or texture... etc that you changed to have the asset bundle name in #4.</p>
 <p>Third parameter is the result of taking the object out of the asset bundle.</p>
-<p>**NOTE**: Getting a prefab from an asset bundle does not load it into the world. You need to clone it with Instantiate!</p>
-<p>**NOTE 2**: If the <code>GameObject</code> is being created but the model isn't showing up in-game, make sure you are using Unity <code>2019.4.24f1</code> to build the asset bundle; the model will not show up otherwise!</p>
+<p><strong>NOTE</strong>: Getting a prefab from an asset bundle does not load it into the world. You need to clone it with Instantiate!</p>
+<p><strong>NOTE 2</strong>: If the <code>GameObject</code> is being created but the model isn't showing up in-game, make sure you are using Unity <code>2019.4.24f1</code> to build the asset bundle; the model will not show up otherwise!</p>
 
 </article>
 
