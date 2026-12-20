@@ -1,2 +1,2 @@
 
-{"order":100,"items":[{"name":"On Windows","href":"playing_windows.html","topicHref":"playing_windows.html"},{"name":"On Mac and Linux","href":"playing_mac.html","topicHref":"playing_mac.html"},{"name":"On the Steam Deck","href":"playing_steam_deck.html","topicHref":"playing_steam_deck.html"}]}
+{"order":100,"items":[{"name":"On Windows (x64)","href":"playing_windows_64.html","topicHref":"playing_windows_64.html"},{"name":"On Windows (x86)","href":"playing_windows_86.html","topicHref":"playing_windows_86.html"},{"name":"On MacOS","href":"playing_mac.html","topicHref":"playing_mac.html"},{"name":"On Linux","href":"playing_linux.html","topicHref":"playing_linux.html"},{"name":"On the Steam Deck","href":"playing_steam_deck.html","topicHref":"playing_steam_deck.html"}]}

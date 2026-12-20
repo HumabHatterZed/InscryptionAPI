@@ -8249,6 +8249,16 @@
     },
     {
       "type": "Conceptual",
+      "source_relative_path": "wiki/getting_started/playing/playing_linux.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/getting_started/playing/playing_linux.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
       "source_relative_path": "wiki/getting_started/playing/playing_mac.md",
       "output": {
         ".html": {
@@ -8269,10 +8279,20 @@
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "wiki/getting_started/playing/playing_windows.md",
+      "source_relative_path": "wiki/getting_started/playing/playing_windows_64.md",
       "output": {
         ".html": {
-          "relative_path": "wiki/getting_started/playing/playing_windows.html"
+          "relative_path": "wiki/getting_started/playing/playing_windows_64.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/getting_started/playing/playing_windows_86.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/getting_started/playing/playing_windows_86.html"
         }
       },
       "version": ""
