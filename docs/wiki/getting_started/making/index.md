@@ -32,8 +32,6 @@ We have a couple articles to help you in setting up with a couple different IDEs
 
 If you're already familiar with [IntelliJ Idea](https://www.jetbrains.com/idea/), you'll likely be more comfortable using Rider.
 
-___
-
 ## Additional Modding Resources
 - [Inscryption Modding Discord](https://discord.gg/QrJEF5Denm)
 - [BepInEx documentation](https://docs.bepinex.dev/)

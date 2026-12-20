@@ -82,4 +82,4 @@ For Gale the process is as follows:
 
 ___
 
-Alright now that we have the environment setup, press `Next` to proceed into the [Basics of JSON](json_basics.md).
+Alright, now that we have the environment setup, press `Next` to proceed into the [Basics of JSON](json_basics.md).
