@@ -10,7 +10,7 @@ items:
 - name: Abilities [split]
   href: abilities/toc.yml
   homepage: abilities/index.md
-- name: Extension Properties [review]
+- name: Extension Properties
   href: properties.md
 - name: Dialogue [review]
   href: dialogue.md
@@ -33,9 +33,9 @@ items:
   homepage: map/index.md
 - name: Slot Modifications
   href: slot_modifications.md
-- name: Sound [review]
+- name: Sound
   href: sound.md
-- name: Localisation [todo]
+- name: Localisation
   href: localisation.md
 - name: Other Features
   href: other/toc.yml
