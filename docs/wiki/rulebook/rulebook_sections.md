@@ -1,7 +1,6 @@
-# Rulebook Sections
+## Adding New Rulebook Sections
 
-## Adding Custom Sections
-In some rare cases, you may want to add a whole new section of pages to the rulebook.
+In some cases, you may want to add a whole new section of pages to the rulebook.
 This can get pretty technical, so an example has been provided below on how best to set up your new rulebook section.
 
 Once everything is set up, call RuleBookManager.New() with the required arguments and you're good to go.
@@ -21,6 +20,8 @@ RuleBookManager.New(
 This will return a FullRuleBookRangeInfo object representing your custom section if you want to modify it further.
 
 Note you can pass in STATIC methods as Func and Action arguments when creating your custom rulebook range.
+Just make sure the return values and arguments of the methods match.
+For reference: Funcs return a value while Actions are simple void methods.
 
 ```c#
 // ---IMPORTANT---

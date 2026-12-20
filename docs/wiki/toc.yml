@@ -17,7 +17,7 @@ items:
 - name: Ascension (Kaycee's Mod) [review]
   href: ascension/toc.yml
   homepage: ascension/index.md
-- name: The Rulebook [review]
+- name: The Rulebook
   href: rulebook/toc.yml
   homepage: rulebook/index.md
 - name: Items [review]
