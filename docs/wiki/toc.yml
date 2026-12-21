@@ -17,6 +17,11 @@ items:
 - name: Ascension (Kaycee's Mod)
   href: ascension/toc.yml
   homepage: ascension/index.md
+- name: Play Costs
+  href: costs/play_costs.md
+  items:
+  - name: Dynamic Costs
+  - href: costs/dynamic_costs.md
 - name: The Rulebook
   href: rulebook/toc.yml
   homepage: rulebook/index.md

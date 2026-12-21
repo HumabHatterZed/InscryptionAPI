@@ -1,7 +1,4 @@
 # Cards
-
-## Card Management
-
 Card management is handled through `InscryptionAPI.Card.CardManager`. You can simply call `CardManager.Add` with a `CardInfo` object and that card will immediately be added to the card pool:
 ```c#
 CardInfo myCard = ...;
@@ -30,9 +27,31 @@ CardInfo myCard = CardManager.New("example_card", "Sample Card", 2, 2, "This is 
     .SetTail("Geck", "/art/sample_lost_tail.png")
     .SetRare();
 ```
+## Evolve, Tail, Ice Cube, and Delayed Loading
+It's possible that at the time your card is built, the card that you want to evolve into has not been built yet.
+You can use the event handler to delay building the `evolve`/`icecube`/`tail` parameters of your card, or you can use the extension methods above which will handle that for you.
 
-### Card Extensions
+Note that if you use these extension methods to build these parameters, and the card does not exist yet, the parameters will come back null.
+You will not see the evolve parameters until you add the evolution to the card list **and** you get a fresh copy of the card from `CardLoader` (as would happen in game).
 
+```c#
+CardManager.New("Example", "Base", "Base Card", 2, 2).SetEvolve("Evolve Card", 1); // "Evolve Card" hasn't been built yet
+Plugin.Log.LogInfo(CardLoader.GetCardByName("Example_Base").evolveParams == null); // TRUE!
+
+CardInfo myEvolveCard = CardManager.New("Example", "Evolve", "Evolve Card", 2, 5);
+
+Plugin.Log.LogInfo(CardLoader.GetCardByName("Example_Base").evolveParams == null); // FALSE!
+```
+
+NOTE: for card blueprints (see [Encounters]()), Evolve, Tail, and Ice Cube will NOT work properly if you use delayed loading.
+To solve this, simply create the `evolution`/`tail`/`icecube` card before the base card like so:
+```c#
+CardInfo myEvolveCard = CardManager.New("Example", "Evolve", "Evolve Card", 2, 5); // build "Evolve Card" first
+
+CardManager.New("Example", "Base", "Base Card", 2, 2).SetEvolve(myEvolveCard, 1); // then create the base card
+```
+
+## Card Extensions
 The following card extensions are available (may not be up-to-date):
 - **`SetPortrait`:** Assigns the card's portrait art, and optionally its emissive portrait as well. You can supply Texture2D directly, or supply a path to the card's art.
 - **`SetEmissivePortrait`:** If a card already has a portrait and you just want to modify its emissive portrait, you can use this. Note that this will throw an exception if the card does not have a portrait already.
@@ -59,30 +78,6 @@ The following card extensions are available (may not be up-to-date):
 - **`AddTribes`:** Add any number of tribes to the card. No duplicates will be added.
 - **`AddSpecialAbilities`:** Add any number of special abilities to the card. No duplicates will be added.
 
-## Evolve, Tail, Ice Cube, and Delayed Loading
-It's possible that at the time your card is built, the card that you want to evolve into has not been built yet.
-You can use the event handler to delay building the `evolve`/`icecube`/`tail` parameters of your card, or you can use the extension methods above which will handle that for you.
-
-Note that if you use these extension methods to build these parameters, and the card does not exist yet, the parameters will come back null.
-You will not see the evolve parameters until you add the evolution to the card list **and** you get a fresh copy of the card from `CardLoader` (as would happen in game).
-
-```c#
-CardManager.New("Example", "Base", "Base Card", 2, 2).SetEvolve("Evolve Card", 1); // "Evolve Card" hasn't been built yet
-Plugin.Log.LogInfo(CardLoader.GetCardByName("Example_Base").evolveParams == null); // TRUE!
-
-CardInfo myEvolveCard = CardManager.New("Example", "Evolve", "Evolve Card", 2, 5);
-
-Plugin.Log.LogInfo(CardLoader.GetCardByName("Example_Base").evolveParams == null); // FALSE!
-```
-
-NOTE: for card blueprints (see [Encounters]()), Evolve, Tail, and Ice Cube will NOT work properly if you use delayed loading.
-To solve this, simply create the `evolution`/`tail`/`icecube` card before the base card like so:
-```c#
-CardInfo myEvolveCard = CardManager.New("Example", "Evolve", "Evolve Card", 2, 5); // build "Evolve Card" first
-
-CardManager.New("Example", "Base", "Base Card", 2, 2).SetEvolve(myEvolveCard, 1); // then create the base card
-```
-
 ## Editing Existing Cards
 If you want to edit a card that comes with the base game, you can simply find that card in the `BaseGameCards` list in `CardManager`, then edit it directly:
 
@@ -106,35 +101,3 @@ CardManager.ModifyCardList += delegate(List<CardInfo> cards)
 ```
 
 By doing this, you can ensure that not on all of the base game cards get modified, but also all other cards added by other mods.
-
-## Card Appearance Behaviours
-Card Appearance Behaviours are special classes that modify a card's appearance in-game.
-They can be built into a `CardInfo`, or added to a card mid-game.
-
-Appearance behaviours are implemented similarly to special abilities (for more information on those, see [here](ability_management.md#special-triggered-abilities)).
-
-```c#
-public readonly static CardAppearanceBehaviour.Appearance MyAppearanceID = CardAppearanceBehaviourManager.Add(MyPlugin.guid, "Special Appearance", typeof(MyAppearanceBehaviour)).Id;
-```
-
-Appearance behaviours implement the `CardAppearanceBehaviour` class.
-There is an abstract method called `ApplyAppearance` that you must implement - this where you'll override the default appearance of the card.
-There are also three other virtual methods: `ResetAppearance`, `OnCardAddedToDeck`, and `OnPreRenderCard` that give other hooks for changing the card's appearance.
-
-Here is an example from the base game:
-```c#
-public class RedEmission : CardAppearanceBehaviour
-{
-    public override void ApplyAppearance()
-    {
-        base.Card.RenderInfo.forceEmissivePortrait = true;
-        base.Card.StatsLayer.SetEmissionColor(GameColors.Instance.glowRed);
-    }
-
-    public override void ResetAppearance()
-    {
-        base.Card.RenderInfo.forceEmissivePortrait = false;
-        base.Card.StatsLayer.SetEmissionColor(GameColors.Instance.glowSeafoam);
-    }
-}
-```

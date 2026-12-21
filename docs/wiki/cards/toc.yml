@@ -1,13 +1,11 @@
 items:
-- name: Making Cards [Todo]
-  href: making_cards/toc.yml
-  homepage: making_cards/index.md
-- name: Play Costs
-  href: play_costs.md
-  items:
-  - name: Dynamic Costs
-    href: dynamic_costs.md
-- name: Decals [todo]
+- name: API Portraits [todo]
+  href: portraits.md
+- name: Card Appearances [update]
+  href: appearances.md
+- name: Decals
   href: decals.md
+- name: Talking Cards
+  href: talking_cards.md
 - name: Usable Pelts
   href: pelts.md
