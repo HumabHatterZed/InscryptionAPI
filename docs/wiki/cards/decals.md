@@ -1,2 +1,40 @@
-DECALS
+# Decals
+You probably recognise decals in the vanilla game: the stitched on merged cards from the Mycologist, the bloodstains on the Great White, or the goostains from card copies created by Goobert.
+These textures cover the entire card during rendering, allowing you to apply overlays or other static visual effects to your cards.
+Decals are also used in a couple places as a sort of extended portrait; namely, the Long Elk.
 
+In short, there are many ways decals can be utilised to better realise your cards' visuals.
+Decal textures are `125 x 190` in size, and loading is the same as loading any other texture using the API.
+The main hurdle is learning how to apply them.
+
+## Using Decals
+To register a texture as something the game will recognise as a decal, you need to create a new resource within the game's `ResourceBank`.
+Fortunately, the API's `ResourceBankManager` makes this process a lot simpler.
+
+```csharp
+Texture2D decal = TextureHelper.GetImageAsTexture("decal.png");
+ResourceData data = ResourceBankManager.AddDecal("MyPluginGUID", "decal_example", decal);
+```
+
+This will create a new `ResourceData` object and add it to the `ResourceBank`.
+To add the decal to a card, simply add a `CardModificationInfo` object to the card and pass in the name of your resource.
+
+```csharp
+// adding an innate decal similar to The Smoke cards
+CardInfo cardInfo = CardManager.New(...);
+CardModificationInfo mod = new CardModificationInfo();
+mod.DecalIds.Add("decal_example");
+cardInfo.Mods.Add(mod);
+
+// ...
+
+CardInfo cardInDeck;
+CardModificationInfo modForCard = new CardModificationInfo();
+modForCard.DecalIds.Add("decal_example");
+// modifying a card in the player's deck to have a decal, similar to Goobert's copied cards
+RunState.Run.playerDeck.ModifyCard(cardInfo, modForCard);
+
+// you can also add temporary decals to PlayableCard instances in-battle
+// these decals will not persist after battle
+base.Card.AddTemporaryMod(mod);
+```

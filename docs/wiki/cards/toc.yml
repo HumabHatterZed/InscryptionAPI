@@ -5,7 +5,7 @@ items:
 - name: Play Costs
   href: play_costs.md
   items:
-  - name: Dynamic Costs [todo]
+  - name: Dynamic Costs
     href: dynamic_costs.md
 - name: Decals [todo]
   href: decals.md
