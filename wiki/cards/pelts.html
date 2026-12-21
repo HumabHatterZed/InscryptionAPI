@@ -4,16 +4,16 @@
     <meta charset="utf-8">
 
 
-    <title>Custom Pelts | InscryptionAPI </title>
+    <title>Usable Pelts | InscryptionAPI </title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="title" content="Custom Pelts | InscryptionAPI ">
+    <meta name="title" content="Usable Pelts | InscryptionAPI ">
 
 
 
     <!-- Open Graph / Discord Embeds -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="InscryptionAPI">
-    <meta property="og:title" content="Custom Pelts">
+    <meta property="og:title" content="Usable Pelts">
 
 
 
@@ -21,7 +21,7 @@
 
     <!-- Twitter / Large Preview -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Custom Pelts">
+    <meta name="twitter:title" content="Usable Pelts">
 
 
 
@@ -340,11 +340,13 @@
             </div>
 
             <article data-uid="">
-<h1 id="custom-pelts">Custom Pelts</h1>
+<h1 id="usable-pelts">Usable Pelts</h1>
 
-<p>The pelts bought and sold by the Trapper and Tradder are comprised of two components: the CardInfo and the PeltData.</p>
-<p>The CardInfo represents the actual card that you can obtain and sell, and is created using the CardManager the same way as any regular card.  The PeltData on the other hand is created using the API's PeltManager.</p>
-<p>The PeltData determines how the CardInfo is handled by the Trapper and Trader.  This includes how much it costs to buy, how much the price increases over a run,and what and how many cards the Trader will offer for the pelt.</p>
+<p>When making custom pelt cards, you may have noticed that you aren't actually able to buy or sell from.
+This is because pelts are actually comprised of two components: the CardInfo and the PeltData.</p>
+<p>The CardInfo represents the actual card that you can obtain and sell, and is what you created using the CardManager the same way as any regular card.
+The PeltData, on the other hand, is created using the API's PeltManager, and handles how that pelt card is handled by the Trapper and Trader.
+This includes how much it costs to buy, how much the price increases over a run, and what and how many cards the Trader will offer for the pelt.</p>
 <h2 id="adding-a-custom-pelt">Adding a Custom Pelt</h2>
 <p>The first step is making the card.</p>
 <pre><code class="lang-csharp">CardInfo bonePeltInfo = CardManager.New(PluginGuid, &quot;Bone Pelt&quot;, &quot;Bone Pelt&quot;, 0, 2);
@@ -368,15 +370,15 @@ PeltManager.CustomPeltData bonePelt = PeltManager.New(yourPluginGuid, bonePeltIn
 <h2 id="pelt-extensions">Pelt Extensions</h2>
 <p>The following extensions are provided for further customisation:</p>
 <ul>
-<li><strong>SetPluginGuid:</strong> Sets the Guid of the plugin that's adding the pelt. Useful if you aren't using PeltManager.New() to create your pelt.</li>
-<li><strong>SetBuyPrice:</strong> Sets the base buy price of the pelt, meaning how much it costs initially before modifiers are added. Optionally sets the max buy price for the pelt as well (default price is 20).</li>
-<li><strong>SetMaxBuyPrice:</strong> A separate extension for only setting the max buy price of the pelt. Useful if you've already set the buy price using PeltManager.New(), for instance.</li>
-<li><strong>SetBuyPriceModifiers:</strong> Sets the values used to determine how the price is affected by in-game events, such as the Trapper and Trader being defeated, or the Expensive Pelts challenge being active.</li>
-<li><strong>SetBuyPriceAdjustment:</strong> Sets the Function used to determine how the price changes across a run. You can get really fancy with it, but by default it increases by 1 Tooth.</li>
-<li><strong>SetModifyCardChoiceAtTrader:</strong> Lets you modify the cards offered by the Trader further, such as adding a decal or changing their cost.</li>
-<li><strong>SetIsSoldByTrapper:</strong> Determines whether the pelt will be sold by the Trapper.</li>
-<li><strong>SetNumberOfCardChoices:</strong> Sets how many cards you will able to choose from when trading the pelt.</li>
-<li><strong>SetCardChoices:</strong> Sets the Function used to determine what potential cards the Trader will offer for the pelt.</li>
+<li><strong><code>SetPluginGuid</code>:</strong> Sets the Guid of the plugin that's adding the pelt. Useful if you aren't using PeltManager.New() to create your pelt.</li>
+<li><strong><code>SetBuyPrice</code>:</strong> Sets the base buy price of the pelt, meaning how much it costs initially before modifiers are added. Optionally sets the max buy price for the pelt as well (default price is 20).</li>
+<li><strong><code>SetMaxBuyPrice</code>:</strong> A separate extension for only setting the max buy price of the pelt. Useful if you've already set the buy price using PeltManager.New(), for instance.</li>
+<li><strong><code>SetBuyPriceModifiers</code>:</strong> Sets the values used to determine how the price is affected by in-game events, such as the Trapper and Trader being defeated, or the Expensive Pelts challenge being active.</li>
+<li><strong><code>SetBuyPriceAdjustment</code>:</strong> Sets the Function used to determine how the price changes across a run. You can get really fancy with it, but by default it increases by 1 Tooth.</li>
+<li><strong><code>SetModifyCardChoiceAtTrader</code>:</strong> Lets you modify the cards offered by the Trader further, such as adding a decal or changing their cost.</li>
+<li><strong><code>SetIsSoldByTrapper</code>:</strong> Determines whether the pelt will be sold by the Trapper.</li>
+<li><strong><code>SetNumberOfCardChoices</code>:</strong> Sets how many cards you will able to choose from when trading the pelt.</li>
+<li><strong><code>SetCardChoices</code>:</strong> Sets the Function used to determine what potential cards the Trader will offer for the pelt.</li>
 </ul>
 
 </article>
