@@ -4,16 +4,16 @@
     <meta charset="utf-8">
 
 
-    <title> | InscryptionAPI </title>
+    <title>Other Features | InscryptionAPI </title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="title" content=" | InscryptionAPI ">
+    <meta name="title" content="Other Features | InscryptionAPI ">
 
 
 
     <!-- Open Graph / Discord Embeds -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="InscryptionAPI">
-    <meta property="og:title" content="">
+    <meta property="og:title" content="Other Features">
 
 
 
@@ -21,7 +21,7 @@
 
     <!-- Twitter / Large Preview -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="">
+    <meta name="twitter:title" content="Other Features">
 
 
 
@@ -340,16 +340,19 @@
             </div>
 
             <article data-uid="">
+<h1 id="other-features">Other Features</h1>
 
-<p># Other Features</p>
-<p>Listed here are various miscellaneous features that the API adds that aren't covered in other articles, or aren't covered in much detail.</p>
-<p>## Negative and Self-Damage</p>
-<p>With the API, it is now possible to make cards deal damage to their owner.</p>
-<p>This is done by reducing the value of CombatPhaseManager.DamageDealtThisPhase so it becomes negative.</p>
-<p>## Vanilla Shield Stacking</p>
+<p>This section deals with various other features added by the API that either don't fit neatly into the other categories, or aren't covered in much detail.</p>
+<p>Below you'll find some small features that aren't worth having their own separate article on.</p>
+<h2 id="negative-direct-damage">Negative Direct Damage</h2>
+<p>With the API, it is now possible to make cards deal damage to their owner.
+This is done by reducing the value of <code>CombatPhaseManager.DamageDealtThisPhase</code> so it becomes negative.
+This will cause the current player to lose life at the end of combat.</p>
+<p>It's also possible to deal negative damage to the opposing side; this will have the same effect.</p>
+<h2 id="vanilla-shield-stacking">Vanilla Shield Stacking</h2>
 <p>With the introduction of the ShieldManager, the Nano Armour (Armoured) sigil can now stack, providing multiple shields.</p>
-<p>To minimise inteference with the vanilla game, some interactions have been altered as well;</p>
-<p>certain vanilla items and sigils that reset shields will now add an additional shield instead, provided a given card doesn't already have a shield.</p>
+<p>To minimise inteference with the vanilla game, some interactions have been altered as well;
+certain vanilla items and sigils that reset shields will now add an additional shield instead, provided a given card doesn't already have a shield.</p>
 
 </article>
 

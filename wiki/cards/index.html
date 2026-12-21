@@ -342,7 +342,6 @@
             <article data-uid="">
 <h1 id="cards">Cards</h1>
 
-<h2 id="card-management">Card Management</h2>
 <p>Card management is handled through <code>InscryptionAPI.Card.CardManager</code>. You can simply call <code>CardManager.Add</code> with a <code>CardInfo</code> object and that card will immediately be added to the card pool:</p>
 <pre><code class="lang-c#">CardInfo myCard = ...;
 CardManager.Add(myCard); // Boom: done
@@ -364,7 +363,25 @@ myCard.cost = 2;
     .SetTail(&quot;Geck&quot;, &quot;/art/sample_lost_tail.png&quot;)
     .SetRare();
 </code></pre>
-<h3 id="card-extensions">Card Extensions</h3>
+<h2 id="evolve-tail-ice-cube-and-delayed-loading">Evolve, Tail, Ice Cube, and Delayed Loading</h2>
+<p>It's possible that at the time your card is built, the card that you want to evolve into has not been built yet.
+You can use the event handler to delay building the <code>evolve</code>/<code>icecube</code>/<code>tail</code> parameters of your card, or you can use the extension methods above which will handle that for you.</p>
+<p>Note that if you use these extension methods to build these parameters, and the card does not exist yet, the parameters will come back null.
+You will not see the evolve parameters until you add the evolution to the card list <strong>and</strong> you get a fresh copy of the card from <code>CardLoader</code> (as would happen in game).</p>
+<pre><code class="lang-c#">CardManager.New(&quot;Example&quot;, &quot;Base&quot;, &quot;Base Card&quot;, 2, 2).SetEvolve(&quot;Evolve Card&quot;, 1); // &quot;Evolve Card&quot; hasn't been built yet
+Plugin.Log.LogInfo(CardLoader.GetCardByName(&quot;Example_Base&quot;).evolveParams == null); // TRUE!
+
+CardInfo myEvolveCard = CardManager.New(&quot;Example&quot;, &quot;Evolve&quot;, &quot;Evolve Card&quot;, 2, 5);
+
+Plugin.Log.LogInfo(CardLoader.GetCardByName(&quot;Example_Base&quot;).evolveParams == null); // FALSE!
+</code></pre>
+<p>NOTE: for card blueprints (see <a href="">Encounters</a>), Evolve, Tail, and Ice Cube will NOT work properly if you use delayed loading.
+To solve this, simply create the <code>evolution</code>/<code>tail</code>/<code>icecube</code> card before the base card like so:</p>
+<pre><code class="lang-c#">CardInfo myEvolveCard = CardManager.New(&quot;Example&quot;, &quot;Evolve&quot;, &quot;Evolve Card&quot;, 2, 5); // build &quot;Evolve Card&quot; first
+
+CardManager.New(&quot;Example&quot;, &quot;Base&quot;, &quot;Base Card&quot;, 2, 2).SetEvolve(myEvolveCard, 1); // then create the base card
+</code></pre>
+<h2 id="card-extensions">Card Extensions</h2>
 <p>The following card extensions are available (may not be up-to-date):</p>
 <ul>
 <li><strong><code>SetPortrait</code>:</strong> Assigns the card's portrait art, and optionally its emissive portrait as well. You can supply Texture2D directly, or supply a path to the card's art.</li>
@@ -392,24 +409,6 @@ myCard.cost = 2;
 <li><strong><code>AddTribes</code>:</strong> Add any number of tribes to the card. No duplicates will be added.</li>
 <li><strong><code>AddSpecialAbilities</code>:</strong> Add any number of special abilities to the card. No duplicates will be added.</li>
 </ul>
-<h2 id="evolve-tail-ice-cube-and-delayed-loading">Evolve, Tail, Ice Cube, and Delayed Loading</h2>
-<p>It's possible that at the time your card is built, the card that you want to evolve into has not been built yet.
-You can use the event handler to delay building the <code>evolve</code>/<code>icecube</code>/<code>tail</code> parameters of your card, or you can use the extension methods above which will handle that for you.</p>
-<p>Note that if you use these extension methods to build these parameters, and the card does not exist yet, the parameters will come back null.
-You will not see the evolve parameters until you add the evolution to the card list <strong>and</strong> you get a fresh copy of the card from <code>CardLoader</code> (as would happen in game).</p>
-<pre><code class="lang-c#">CardManager.New(&quot;Example&quot;, &quot;Base&quot;, &quot;Base Card&quot;, 2, 2).SetEvolve(&quot;Evolve Card&quot;, 1); // &quot;Evolve Card&quot; hasn't been built yet
-Plugin.Log.LogInfo(CardLoader.GetCardByName(&quot;Example_Base&quot;).evolveParams == null); // TRUE!
-
-CardInfo myEvolveCard = CardManager.New(&quot;Example&quot;, &quot;Evolve&quot;, &quot;Evolve Card&quot;, 2, 5);
-
-Plugin.Log.LogInfo(CardLoader.GetCardByName(&quot;Example_Base&quot;).evolveParams == null); // FALSE!
-</code></pre>
-<p>NOTE: for card blueprints (see <a href="">Encounters</a>), Evolve, Tail, and Ice Cube will NOT work properly if you use delayed loading.
-To solve this, simply create the <code>evolution</code>/<code>tail</code>/<code>icecube</code> card before the base card like so:</p>
-<pre><code class="lang-c#">CardInfo myEvolveCard = CardManager.New(&quot;Example&quot;, &quot;Evolve&quot;, &quot;Evolve Card&quot;, 2, 5); // build &quot;Evolve Card&quot; first
-
-CardManager.New(&quot;Example&quot;, &quot;Base&quot;, &quot;Base Card&quot;, 2, 2).SetEvolve(myEvolveCard, 1); // then create the base card
-</code></pre>
 <h2 id="editing-existing-cards">Editing Existing Cards</h2>
 <p>If you want to edit a card that comes with the base game, you can simply find that card in the <code>BaseGameCards</code> list in <code>CardManager</code>, then edit it directly:</p>
 <pre><code class="lang-c#">CardInfo card = CardManager.BaseGameCards.CardByName(&quot;Porcupine&quot;);
@@ -426,31 +425,6 @@ card.AddTraits(Trait.KillsSurvivors);
 };
 </code></pre>
 <p>By doing this, you can ensure that not on all of the base game cards get modified, but also all other cards added by other mods.</p>
-<h2 id="card-appearance-behaviours">Card Appearance Behaviours</h2>
-<p>Card Appearance Behaviours are special classes that modify a card's appearance in-game.
-They can be built into a <code>CardInfo</code>, or added to a card mid-game.</p>
-<p>Appearance behaviours are implemented similarly to special abilities (for more information on those, see <a href="ability_management.md#special-triggered-abilities">here</a>).</p>
-<pre><code class="lang-c#">public readonly static CardAppearanceBehaviour.Appearance MyAppearanceID = CardAppearanceBehaviourManager.Add(MyPlugin.guid, &quot;Special Appearance&quot;, typeof(MyAppearanceBehaviour)).Id;
-</code></pre>
-<p>Appearance behaviours implement the <code>CardAppearanceBehaviour</code> class.
-There is an abstract method called <code>ApplyAppearance</code> that you must implement - this where you'll override the default appearance of the card.
-There are also three other virtual methods: <code>ResetAppearance</code>, <code>OnCardAddedToDeck</code>, and <code>OnPreRenderCard</code> that give other hooks for changing the card's appearance.</p>
-<p>Here is an example from the base game:</p>
-<pre><code class="lang-c#">public class RedEmission : CardAppearanceBehaviour
-{
-    public override void ApplyAppearance()
-    {
-        base.Card.RenderInfo.forceEmissivePortrait = true;
-        base.Card.StatsLayer.SetEmissionColor(GameColors.Instance.glowRed);
-    }
-
-    public override void ResetAppearance()
-    {
-        base.Card.RenderInfo.forceEmissivePortrait = false;
-        base.Card.StatsLayer.SetEmissionColor(GameColors.Instance.glowSeafoam);
-    }
-}
-</code></pre>
 
 </article>
 

@@ -8017,20 +8017,20 @@
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "wiki/cards/decals.md",
+      "source_relative_path": "wiki/cards/appearances.md",
       "output": {
         ".html": {
-          "relative_path": "wiki/cards/decals.html"
+          "relative_path": "wiki/cards/appearances.html"
         }
       },
       "version": ""
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "wiki/cards/dynamic_costs.md",
+      "source_relative_path": "wiki/cards/decals.md",
       "output": {
         ".html": {
-          "relative_path": "wiki/cards/dynamic_costs.html"
+          "relative_path": "wiki/cards/decals.html"
         }
       },
       "version": ""
@@ -8047,49 +8047,6 @@
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "wiki/cards/making_cards/index.md",
-      "output": {
-        ".html": {
-          "relative_path": "wiki/cards/making_cards/index.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "wiki/cards/making_cards/portraits.md",
-      "output": {
-        ".html": {
-          "relative_path": "wiki/cards/making_cards/portraits.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "wiki/cards/making_cards/talking_cards.md",
-      "output": {
-        ".html": {
-          "relative_path": "wiki/cards/making_cards/talking_cards.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Toc",
-      "source_relative_path": "wiki/cards/making_cards/toc.yml",
-      "output": {
-        ".html": {
-          "relative_path": "wiki/cards/making_cards/toc.html"
-        },
-        ".json": {
-          "relative_path": "wiki/cards/making_cards/toc.json"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
       "source_relative_path": "wiki/cards/pelts.md",
       "output": {
         ".html": {
@@ -8100,10 +8057,20 @@
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "wiki/cards/play_costs.md",
+      "source_relative_path": "wiki/cards/portraits.md",
       "output": {
         ".html": {
-          "relative_path": "wiki/cards/play_costs.html"
+          "relative_path": "wiki/cards/portraits.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/cards/talking_cards.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/cards/talking_cards.html"
         }
       },
       "version": ""
@@ -8117,6 +8084,26 @@
         },
         ".json": {
           "relative_path": "wiki/cards/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/costs/dynamic_costs.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/costs/dynamic_costs.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/costs/play_costs.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/costs/play_costs.html"
         }
       },
       "version": ""
@@ -8441,16 +8428,6 @@
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "wiki/other/negative_damage.md",
-      "output": {
-        ".html": {
-          "relative_path": "wiki/other/negative_damage.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
       "source_relative_path": "wiki/other/render_stat_colours.md",
       "output": {
         ".html": {
@@ -8617,6 +8594,16 @@
       "output": {
         ".html": {
           "relative_path": "wiki/resources/trigger_priority.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/rulebook/additive_prefabs.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/rulebook/additive_prefabs.html"
         }
       },
       "version": ""

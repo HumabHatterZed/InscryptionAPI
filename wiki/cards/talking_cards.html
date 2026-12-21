@@ -4,16 +4,16 @@
     <meta charset="utf-8">
 
 
-    <title> | InscryptionAPI </title>
+    <title>Talking Cards | InscryptionAPI </title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="title" content=" | InscryptionAPI ">
+    <meta name="title" content="Talking Cards | InscryptionAPI ">
 
 
 
     <!-- Open Graph / Discord Embeds -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="InscryptionAPI">
-    <meta property="og:title" content="">
+    <meta property="og:title" content="Talking Cards">
 
 
 
@@ -21,7 +21,7 @@
 
     <!-- Twitter / Large Preview -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="">
+    <meta name="twitter:title" content="Talking Cards">
 
 
 
@@ -39,7 +39,7 @@
 
 
 
-    <meta name="docfx:docurl" content="https://github.com/InscryptionModding/InscryptionAPI/blob/main/docs/wiki/other/negative_damage.md/#L1">
+    <meta name="docfx:docurl" content="https://github.com/InscryptionModding/InscryptionAPI/blob/main/docs/wiki/cards/talking_cards.md/#L1">
 
     <meta name="loc:inThisArticle" content="In this article">
     <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
@@ -340,8 +340,187 @@
             </div>
 
             <article data-uid="">
+<h1 id="talking-cards">Talking Cards</h1>
 
-<p>NEGATIVE DMG</p>
+<p>This API supports creating new talking cards from scratch, without the need to load up your own Unity prefabs or anything of the sort!</p>
+<p>All you have to do is create a class that implements the <code>ITalkingCard</code> interface, which contains the following fields:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CardName</code></td>
+<td><code>string</code></td>
+<td>The name of an existing card.</td>
+</tr>
+<tr>
+<td><code>Emotions</code></td>
+<td><code>List&lt;EmotionData&gt;</code></td>
+<td>Your talking card's emotions.</td>
+</tr>
+<tr>
+<td><code>FaceInfo</code></td>
+<td><code>FaceInfo</code></td>
+<td>A bit of info about your talking card: blink rate and voice.</td>
+</tr>
+<tr>
+<td><code>DialogueAbility</code></td>
+<td><code>SpecialTriggeredAbility</code></td>
+<td>The special ability that controls your talking card's dialogue.</td>
+</tr>
+</tbody>
+</table>
+<p>And after that, all you need to do is register your talking card with the <code>TalkingCardManager.New&lt;T&gt;()</code> method as such:</p>
+<pre><code class="lang-csharp">TalkingCardManager.New&lt;ExampleClass&gt;();
+</code></pre>
+<p>Additionally, as you can see from the last item in the table above, you're gonna need to create a new <code>SpecialTriggeredAbility</code> that controls your talking card's dialogue.</p>
+<p>Don't worry, I'll explain exactly what you need to do!</p>
+<p>Fortunately for you, this API already supports creating new special abilities. Additionally, you won't have to do all the work: the base game already defines abstract classes you should inherit from when creating a special ability for your talking card:</p>
+<table>
+<thead>
+<tr>
+<th>Act</th>
+<th>Class To Inherit From</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Act 1</td>
+<td><code>PaperTalkingCard</code></td>
+</tr>
+<tr>
+<td>Act 3</td>
+<td><code>DiskTalkingCard</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Additionally</strong>, to make the task of creating Act 1 talking cards even easier for you, I've defined an abstract class that inherits from <code>PaperTalkingCard</code>, includes the <code>ITalkingCard</code> interface and adds a few small tweaks behind the scenes! It's called <code>CustomPaperTalkingCard</code>.</p>
+<p>All you have to do is create a class that inherits from <code>CustomPaperTalkingCard</code> and implement its abstract fields as such:</p>
+<pre><code class="lang-csharp">public class ExampleTalkingCard : CustomPaperTalkingCard
+{
+    public override string CardName =&gt; &quot;example_ExampleCard&quot;;
+    public override List&lt;EmotionData&gt; Emotions =&gt; new List&lt;EmotionData&gt;()
+    {
+        new EmotionData(emotion: Emotion.Neutral,
+            face: &quot;Example_Face.png&quot;,
+            eyes: (&quot;Example_EyesOpen.png&quot;, &quot;Example_EyesClosed.png&quot;),
+            mouth: (&quot;Example_MouthOpen.png&quot;, &quot;Example_MouthClosed.png&quot;),
+            emission: (&quot;Example_EyesOpenEmission.png&quot;, &quot;_&quot;))
+    };
+    public override FaceInfo FaceInfo =&gt; new FaceInfo(blinkRate: 1.5f, voiceSoundPitch: 1.1f);
+    
+    public override SpecialTriggeredAbility DialogueAbility =&gt; dialogueAbility;
+    
+    private SpecialTriggeredAbility dialogueAbility = SpecialTriggeredAbilityManager.Add(
+            guid: Plugin.PluginGuid,
+            abilityName: &quot;ExampleDialogueAbility&quot;,
+            behavior: typeof(ExampleTalkingCard)).Id;
+
+    public override string OnDrawnDialogueId =&gt; &quot;Example_OnDrawn&quot;;
+
+    public override string OnPlayFromHandDialogueId =&gt; &quot;Example_OnPlayFromHand&quot;;
+
+    public override string OnAttackedDialogueId =&gt; &quot;Example_OnAttacked&quot;;
+
+    public override string OnBecomeSelectablePositiveDialogueId =&gt; &quot;Example_OnSelectedPositive&quot;;
+
+    public override string OnBecomeSelectableNegativeDialogueId =&gt; &quot;Example_OnSelectedNegative&quot;;
+
+    public override Dictionary&lt;Opponent.Type, string&gt; OnDrawnSpecialOpponentDialogueIds =&gt; new Dictionary&lt;Opponent.Type, string&gt;();
+}
+</code></pre>
+<p>And, after that, all you need to do is register your new talking card with the <code>TalkingCardManager.New&lt;T&gt;()</code> method as such:</p>
+<pre><code class="lang-csharp">TalkingCardManager.New&lt;ExampleTalkingCard&gt;();
+</code></pre>
+<p><strong>Note</strong>: <code>CustomPaperTalkingCard</code> can only be used for Act 1 talking cards. If you want to make an Act 3 talking card, you're gonna have to inherit from <code>DiskTalkingCard</code> directly!</p>
+<p>Below I'm going to explain a few important things about talking cards in-depth!</p>
+<h2 id="emotion-data">Emotion Data</h2>
+<p>The <code>EmotionData</code> class is a container for the sprites for one of your character's emotions. It has a constructor that takes Unity Sprites as parameters, and another constructor that takes the path to your image as a string for each image.</p>
+<p>The constructors take the following parameters:</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>emotion</code></td>
+<td>The chosen emotion.</td>
+</tr>
+<tr>
+<td><code>face</code></td>
+<td>A sprite for your character's face.</td>
+</tr>
+<tr>
+<td><code>eyes</code></td>
+<td>A pair of sprites for your character's eyes: open and closed.</td>
+</tr>
+<tr>
+<td><code>mouth</code></td>
+<td>A pair of sprites for your character's mouth: open and closed.</td>
+</tr>
+<tr>
+<td><code>emission</code></td>
+<td>A pair of sprites for your character's eyes' emission: open and closed.</td>
+</tr>
+</tbody>
+</table>
+<p>If you ever need to use an empty portrait texture, you can use <code>TalkingCardManager.EmptyPortrait</code>!</p>
+<p>The string constructor also contains shorthand for an empty texture, if you need it: Just add an &quot;_&quot; as your string for that given parameter.</p>
+<p>A guide on how to <strong>use emotions</strong> in your card's dialogue can be found <a href="dialouge_events.md#using-emotions-in-dialogue">in this section of the Dialouge Events Page</a>.</p>
+<h2 id="face-info">Face Info</h2>
+<p>The <code>FaceInfo</code> class contains a bit of info about your talking card: namely, blink rate, voice pitch, and the sound used for your character's voice in general.</p>
+<p>The constructor takes the following parameters:</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>blinkRate</code></td>
+<td>float</td>
+<td>How often your character blinks.</td>
+</tr>
+<tr>
+<td><code>voiceId</code></td>
+<td>string</td>
+<td>Your character's &quot;voice&quot;. Will explain more below.</td>
+</tr>
+<tr>
+<td><code>voiceSoundPitch</code></td>
+<td>float</td>
+<td>Your character's voice's pitch.</td>
+</tr>
+<tr>
+<td><code>customVoice</code></td>
+<td>string</td>
+<td>A custom voice for your character. Will be explained below.</td>
+</tr>
+</tbody>
+</table>
+<p><code>voiceId</code> can only be one of these three strings:</p>
+<ol>
+<li><code>female1_voice</code></li>
+<li><code>cat_voice</code></li>
+<li><code>kobold_voice</code></li>
+</ol>
+<p>Most talking cards in the game use the first and simply change the pitch.</p>
+<h2 id="custom-voices">Custom Voices</h2>
+<p>You can add a custom voice to your character instead of using one of the default voices. For that, all you need to is pass the path to your audio file as the <code>customVoice</code> parameter.</p>
+<p>The supported audio formats are MP3, WAV, OGG and AIFF!</p>
+<p>Please use a very short audio file for your voice. Typically, you want only a very short 'vowel' sound for this, since it's going to be played in rapid repetition.</p>
+<p>If you pass anything as <code>customVoice</code>, then the contents of the <code>voiceId</code> parameter will not matter.</p>
 
 </article>
 
