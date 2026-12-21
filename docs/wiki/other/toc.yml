@@ -1,9 +1,7 @@
 items:
-- name: Asset Bundles [review]
+- name: Asset Bundles
   href: asset_bundles.md
-- name: Custom Sniper Logic [review]
+- name: Custom Sniper Logic
   href: sniper_logic.md
 - name: Stat Text Colours [todo]
   href: render_stat_colours.md
-- name: Negative Damage [todo]
-  href: negative_damage.md
