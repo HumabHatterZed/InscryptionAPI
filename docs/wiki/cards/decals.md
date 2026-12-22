@@ -38,3 +38,14 @@ RunState.Run.playerDeck.ModifyCard(cardInfo, modForCard);
 // these decals will not persist after battle
 base.Card.AddTemporaryMod(mod);
 ```
+
+### Using Vanilla Decals
+If you want to use vanilla decals, the `ResourceBankManager`'s got your back.
+
+`ResourceBankManager.GetVanillaDecal` will retrieve the vanilla decal associated with the given enumeration value.
+These values are identical to the names of vanilla decals, you don't need to worry about memorising all 20+ of them!
+
+```csharp
+// get the decal for stitches - used on merged cards
+ResourceBankManager.GetVanillaDecal(VanillaDecal.Stitches)
+```
