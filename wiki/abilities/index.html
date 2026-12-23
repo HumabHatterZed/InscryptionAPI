@@ -342,7 +342,6 @@
             <article data-uid="">
 <h1 id="abilities">Abilities</h1>
 
-<h2 id="ability-management">Ability Management</h2>
 <p>Abilities are unfortunately a little more difficult to manage than cards.
 First of all, they have an attached <code>AbilityBehaviour</code> type which you must implement.
 Second, the texture for the ability is not actually stored on the <code>AbilityInfo</code> object itself; it is managed separately (bizarrely, the pixel ability icon <em>is</em> on the <code>AbilityInfo</code> object, but we won't get into all that).</p>
@@ -360,22 +359,6 @@ AbilityManager.Add(MyPlugin.guid, myInfo, typeof(MyAbilityType), myTexture);
     .SetDefaultPart1Ability()
     .SetPixelIcon(&quot;/art/my_pixel_icon.png&quot;);
 </code></pre>
-<h3 id="ability-extensions">Ability Extensions</h3>
-<hr>
-<ul>
-<li><strong><code>SetCustomFlippedTexture</code>:</strong> Use this to give the ability a custom texture when it belongs to the opponent.</li>
-<li><strong><code>SetPixelIcon</code>:</strong> Use this to set the texture used when rendered as a GBC card.</li>
-<li><strong><code>AddMetaCategories</code>:</strong> Adds any number of metacategories to the ability. Will not duplicate.</li>
-<li><strong><code>SetDefaultPart1Ability</code>:</strong> Makes this appear in the part 1 rulebook and randomly appear on mid-tier trader cards and totems.</li>
-<li><strong><code>SetDefaultPart3Ability</code>:</strong> Makes this appear in the part 3 rulebook and be valid for create-a-card (make sure your power level is accurate here!)</li>
-<li><strong><code>SetActivated</code>:</strong> Sets whether or not the ability is an activated ability. Activated abilities can be clicked to trigger an effect.</li>
-<li><strong><code>SetPassive</code>:</strong> Sets whether or not the ability is a passive ability. Passive abilities don't do anything.</li>
-<li><strong><code>SetOpponentUsable</code>:</strong> Sets whether or not the ability can be used by the opponent (such as in a Totem battle).</li>
-<li><strong><code>SetConduit</code>:</strong> Sets whether or not the ability can be used to complete Circuits.</li>
-<li><strong><code>SetConduitCell</code>:</strong> Sets whether or not the ability is a conduit cell. Unsure of what this does.</li>
-<li><strong><code>SetCanStack</code>:</strong> Sets whether multiple copies of the ability will stack, activating once per copy. Optionally controls stack behaviour should a card with the ability evolve (see below).</li>
-<li><strong><code>SetTriggersOncePerStack</code>:</strong> Sets whether the ability (if it stacks) will only ever trigger once per stack. There's a...'feature' where stackable abilities will trigger twice per stack after a card evolves.</li>
-</ul>
 <h2 id="programming-abilities">Programming Abilities</h2>
 <p>Abilities require an instance of <code>AbilityInfo</code> that contains the information about the ability, but they also require you to write your own class that inherits from <code>AbilityBehaviour</code> and describes how the ability functions.</p>
 <p><code>AbilityBehaviour</code> contains a <em>lot</em> of virtual methods. For each event that can happen during a battle, there will be a <code>RespondsToXXX</code> and an <code>OnXXX</code> method that you need to override. The purpose of the <code>RespondsToXXX</code> is to indicate if your ability cares about that event - you must return True in that method for the ability to fire. Then, to actually make the ability function, you need to implement your custom behavior in the <code>OnXXX</code> method.</p>
@@ -397,6 +380,22 @@ AbilityManager.Add(MyPlugin.guid, myInfo, typeof(MyAbilityType), myTexture);
     }
 }
 </code></pre>
+<h2 id="ability-extensions">Ability Extensions</h2>
+<p>This list if non-comprehensive. See the API Documentation for more information.</p>
+<ul>
+<li><strong><code>SetCustomFlippedTexture</code>:</strong> Use this to give the ability a custom texture when it belongs to the opponent.</li>
+<li><strong><code>SetPixelIcon</code>:</strong> Use this to set the texture used when rendered as a GBC card.</li>
+<li><strong><code>AddMetaCategories</code>:</strong> Adds any number of metacategories to the ability. Will not duplicate.</li>
+<li><strong><code>SetDefaultPart1Ability</code>:</strong> Makes this appear in the part 1 rulebook and randomly appear on mid-tier trader cards and totems.</li>
+<li><strong><code>SetDefaultPart3Ability</code>:</strong> Makes this appear in the part 3 rulebook and be valid for create-a-card (make sure your power level is accurate here!)</li>
+<li><strong><code>SetActivated</code>:</strong> Sets whether or not the ability is an activated ability. Activated abilities can be clicked to trigger an effect.</li>
+<li><strong><code>SetPassive</code>:</strong> Sets whether or not the ability is a passive ability. Passive abilities don't do anything.</li>
+<li><strong><code>SetOpponentUsable</code>:</strong> Sets whether or not the ability can be used by the opponent (such as in a Totem battle).</li>
+<li><strong><code>SetConduit</code>:</strong> Sets whether or not the ability can be used to complete Circuits.</li>
+<li><strong><code>SetConduitCell</code>:</strong> Sets whether or not the ability is a conduit cell. Unsure of what this does.</li>
+<li><strong><code>SetCanStack</code>:</strong> Sets whether multiple copies of the ability will stack, activating once per copy. Optionally controls stack behaviour should a card with the ability evolve (see below).</li>
+<li><strong><code>SetTriggersOncePerStack</code>:</strong> Sets whether the ability (if it stacks) will only ever trigger once per stack. There's a...'feature' where stackable abilities will trigger twice per stack after a card evolves.</li>
+</ul>
 
 </article>
 
