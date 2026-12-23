@@ -74,6 +74,9 @@ TalkingCardManager.New<ExampleTalkingCard>();
 
 **Note**: `CustomPaperTalkingCard` can only be used for Act 1 talking cards. If you want to make an Act 3 talking card, you're gonna have to inherit from `DiskTalkingCard` directly!
 
+After looking at the example above, you might be wondering *"What's all of that `DialogueId` stuff about? How do I make my own dialogue events?"*.
+Well, check out [this](../dialogue.md) article for more information on all that!
+
 Below I'm going to explain a few important things about talking cards in-depth!
 
 ## Emotion Data

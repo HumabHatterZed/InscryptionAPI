@@ -1,38 +1,7 @@
 # Dialogue Events
-
-After looking at the example above, you might be wondering *"What's all of that `DialogueId` stuff about? How do I make my own dialogue events?"*. 
-
+When creating mods, you'll likely to encounter situations where you want Leshy/whoever's across the table from you to talk.
+To do that, you must create custom `DialogueEvent` objects.
 I'm gonna explain everything to you in detail now!
-
-## Dialogue Triggers
-Talking cards can respond to a variety of game events. If you want your card to respond to a given event, you can override that property and return the ID of your new dialogue event.
-
-Some properties are abstract and *must* be implemented: namely, `OnDrawnDialogueId`, `OnPlayFromHandDialogueId`, `OnAttackedDialogueId`, `OnBecomeSelectablePositiveDialogueId` and  `OnBecomeSelectableNegativeDialogueId`.
-
-And here's a full list of triggers you can override, and a small explanation of each.
-
-**Note**: All of these names end in `DialogueId`, so I've omitted that last part of the name to be concise.
-
-| Trigger                    | Description                                                    |
-|----------------------------|----------------------------------------------------------------|
-| `OnDrawn`                    | Plays when your card is drawn.                                 |
-| `OnPlayFromHand`             | Plays when your card is played.                                |
-| `OnAttacked`                 | Plays when your card is attacked.                              |
-| `OnBecomeSelectablePositive` | Plays when your card becomes selectable for a positive effect. |
-| `OnBecomeSelectableNegative` | Plays when your card becomes selectable for a negative effect. |
-| `OnSacrificed`               | Plays when your card is sacrificed.                            |
-| `OnSelectedForDeckTrial`     | Plays when your card is selected in the deck trial node.       |
-| `OnSelectedForCardMerge`     | Plays before your card receives the sigil in the sigil node.   |
-| `OnSelectedForCardRemove`    | Plays when your card is selected for removal.                  |
-
-Additionally, the `OnDrawnSpecialOpponentDialogueIds` dictionary lets you add special dialogue when your card is drawn in a specific boss battle, like this:
-
-```csharp
-public override Dictionary<Opponent.Type, string> OnDrawnSpecialOpponentDialogueIds => new Dictionary<Opponent.Type, string>()
-{
-    { Opponent.Type.ProspectorBoss, "Example_TalkAboutProspector" }
-};
-```
 
 ## Creating a Dialogue Event
 You can create your own dialogue events with this API's `DialogueManager.GenerateEvent()` method, like this:
@@ -49,15 +18,6 @@ DialogueManager.GenerateEvent(
     }
 );
 ```
-
-A brief explanation of each parameter:
-
-| Field       | Description                                                                     |
-|-------------|---------------------------------------------------------------------------------|
-| `pluginGUID`  | Your mod's GUID.                                                                |
-| `name`        | The name for your dialogue event; this is what you'll use to refer to it!       |
-| `mainLines`   | A set of lines that plays in the very first time this event runs.               |
-| `repeatLines` | Multiple sets of lines that are played after the first time this event has run. |
 
 ## Dialogue Codes
 A really neat feature of Inscryption's dialogue events are dialogue codes. They add a lot of life to dialogue!
@@ -154,3 +114,42 @@ If you prefer, you can use the numeric value associated with an emotion instead 
 ```
 "[e:2]I'm angry."
 ```
+
+## Talking Card Dialogue Triggers
+Talking cards can respond to a variety of game events. If you want your card to respond to a given event, you can override that property and return the ID of your new dialogue event.
+
+Some properties are abstract and *must* be implemented: namely, `OnDrawnDialogueId`, `OnPlayFromHandDialogueId`, `OnAttackedDialogueId`, `OnBecomeSelectablePositiveDialogueId` and  `OnBecomeSelectableNegativeDialogueId`.
+
+And here's a full list of triggers you can override, and a small explanation of each.
+
+**Note**: All of these names end in `DialogueId`, so I've omitted that last part of the name to be concise.
+
+| Trigger                    | Description                                                    |
+|----------------------------|----------------------------------------------------------------|
+| `OnDrawn`                    | Plays when your card is drawn.                                 |
+| `OnPlayFromHand`             | Plays when your card is played.                                |
+| `OnAttacked`                 | Plays when your card is attacked.                              |
+| `OnBecomeSelectablePositive` | Plays when your card becomes selectable for a positive effect. |
+| `OnBecomeSelectableNegative` | Plays when your card becomes selectable for a negative effect. |
+| `OnSacrificed`               | Plays when your card is sacrificed.                            |
+| `OnSelectedForDeckTrial`     | Plays when your card is selected in the deck trial node.       |
+| `OnSelectedForCardMerge`     | Plays before your card receives the sigil in the sigil node.   |
+| `OnSelectedForCardRemove`    | Plays when your card is selected for removal.                  |
+
+Additionally, the `OnDrawnSpecialOpponentDialogueIds` dictionary lets you add special dialogue when your card is drawn in a specific boss battle, like this:
+
+```csharp
+public override Dictionary<Opponent.Type, string> OnDrawnSpecialOpponentDialogueIds => new Dictionary<Opponent.Type, string>()
+{
+    { Opponent.Type.ProspectorBoss, "Example_TalkAboutProspector" }
+};
+```
+
+A brief explanation of each parameter:
+
+| Field       | Description                                                                     |
+|-------------|---------------------------------------------------------------------------------|
+| `pluginGUID`  | Your mod's GUID.                                                                |
+| `name`        | The name for your dialogue event; this is what you'll use to refer to it!       |
+| `mainLines`   | A set of lines that plays in the very first time this event runs.               |
+| `repeatLines` | Multiple sets of lines that are played after the first time this event has run. |
