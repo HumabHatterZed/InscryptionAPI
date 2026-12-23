@@ -4,15 +4,15 @@ items:
 - name: Getting Started
   href: getting_started/toc.yml
   homepage: getting_started/index.md
-- name: Cards [Split]
+- name: Cards
   href: cards/toc.yml
   homepage: cards/index.md
-- name: Abilities [split]
+- name: Abilities
   href: abilities/toc.yml
   homepage: abilities/index.md
 - name: Extension Properties
   href: properties.md
-- name: Dialogue [review]
+- name: Dialogue
   href: dialogue.md
 - name: Ascension (Kaycee's Mod)
   href: ascension/toc.yml

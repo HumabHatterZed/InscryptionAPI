@@ -1,5 +1,7 @@
-# Additional Functionality for Activated Abilities
+# Activated Abilities
+PENISPNEIS
 
+## Additional Functionality
 The API adds a new class `ExtendedActivatedAbilityBehaviour` that adds additional functionality for use when making activated abilities.
 
 This new class changes how activated abilities are made a bit.

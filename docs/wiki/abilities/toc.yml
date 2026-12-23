@@ -1,7 +1,13 @@
 items:
-- name: Making Abilities [Todo]
-  href: making_abilities/toc.yml
-  homepage: making_abilities/index.md
+- name: Activated Abilities [review]
+  href: activated_abilities.md
+  items:
+  - name: Activation Costs [todo]
+    href: activated_costs.md
+- name: Passive Buffs [todo]
+  href: passive_buffs.md
+- name: Stat Icons [todo]
+  href: stat_icons.md
 - name: API Triggers [review]
   href: ability_triggers.md
 - name: Shields
