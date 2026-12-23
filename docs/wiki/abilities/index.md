@@ -1,7 +1,4 @@
 # Abilities
-
-## Ability Management
-
 Abilities are unfortunately a little more difficult to manage than cards.
 First of all, they have an attached `AbilityBehaviour` type which you must implement.
 Second, the texture for the ability is not actually stored on the `AbilityInfo` object itself; it is managed separately (bizarrely, the pixel ability icon *is* on the `AbilityInfo` object, but we won't get into all that).
@@ -30,23 +27,7 @@ AbilityManager.New(MyPlugin.guid, "Ability Name", "Ability Description", typeof(
     .SetPixelIcon("/art/my_pixel_icon.png");
 ```
 
-### Ability Extensions
----
-- **`SetCustomFlippedTexture`:** Use this to give the ability a custom texture when it belongs to the opponent.
-- **`SetPixelIcon`:** Use this to set the texture used when rendered as a GBC card.
-- **`AddMetaCategories`:** Adds any number of metacategories to the ability. Will not duplicate.
-- **`SetDefaultPart1Ability`:** Makes this appear in the part 1 rulebook and randomly appear on mid-tier trader cards and totems.
-- **`SetDefaultPart3Ability`:** Makes this appear in the part 3 rulebook and be valid for create-a-card (make sure your power level is accurate here!)
-- **`SetActivated`:** Sets whether or not the ability is an activated ability. Activated abilities can be clicked to trigger an effect.
-- **`SetPassive`:** Sets whether or not the ability is a passive ability. Passive abilities don't do anything.
-- **`SetOpponentUsable`:** Sets whether or not the ability can be used by the opponent (such as in a Totem battle).
-- **`SetConduit`:** Sets whether or not the ability can be used to complete Circuits.
-- **`SetConduitCell`:** Sets whether or not the ability is a conduit cell. Unsure of what this does.
-- **`SetCanStack`:** Sets whether multiple copies of the ability will stack, activating once per copy. Optionally controls stack behaviour should a card with the ability evolve (see below).
-- **`SetTriggersOncePerStack`:** Sets whether the ability (if it stacks) will only ever trigger once per stack. There's a...'feature' where stackable abilities will trigger twice per stack after a card evolves.
-
 ## Programming Abilities
-
 Abilities require an instance of `AbilityInfo` that contains the information about the ability, but they also require you to write your own class that inherits from `AbilityBehaviour` and describes how the ability functions.
 
 `AbilityBehaviour` contains a *lot* of virtual methods. For each event that can happen during a battle, there will be a `RespondsToXXX` and an `OnXXX` method that you need to override. The purpose of the `RespondsToXXX` is to indicate if your ability cares about that event - you must return True in that method for the ability to fire. Then, to actually make the ability function, you need to implement your custom behavior in the `OnXXX` method.
@@ -71,3 +52,18 @@ public class Sharp : AbilityBehaviour
     }
 }
 ```
+
+## Ability Extensions
+This list if non-comprehensive. See the API Documentation for more information.
+- **`SetCustomFlippedTexture`:** Use this to give the ability a custom texture when it belongs to the opponent.
+- **`SetPixelIcon`:** Use this to set the texture used when rendered as a GBC card.
+- **`AddMetaCategories`:** Adds any number of metacategories to the ability. Will not duplicate.
+- **`SetDefaultPart1Ability`:** Makes this appear in the part 1 rulebook and randomly appear on mid-tier trader cards and totems.
+- **`SetDefaultPart3Ability`:** Makes this appear in the part 3 rulebook and be valid for create-a-card (make sure your power level is accurate here!)
+- **`SetActivated`:** Sets whether or not the ability is an activated ability. Activated abilities can be clicked to trigger an effect.
+- **`SetPassive`:** Sets whether or not the ability is a passive ability. Passive abilities don't do anything.
+- **`SetOpponentUsable`:** Sets whether or not the ability can be used by the opponent (such as in a Totem battle).
+- **`SetConduit`:** Sets whether or not the ability can be used to complete Circuits.
+- **`SetConduitCell`:** Sets whether or not the ability is a conduit cell. Unsure of what this does.
+- **`SetCanStack`:** Sets whether multiple copies of the ability will stack, activating once per copy. Optionally controls stack behaviour should a card with the ability evolve (see below).
+- **`SetTriggersOncePerStack`:** Sets whether the ability (if it stacks) will only ever trigger once per stack. There's a...'feature' where stackable abilities will trigger twice per stack after a card evolves.
