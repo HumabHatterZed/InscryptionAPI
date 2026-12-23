@@ -45,6 +45,6 @@ items:
 - name: Other Features
   href: other/toc.yml
   homepage: other/index.md
-- name: Modding Resources [todo]
+- name: Modding Resources
   href: resources/toc.yml
   homepage: resources/index.md
