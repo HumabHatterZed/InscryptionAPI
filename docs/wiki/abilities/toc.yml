@@ -4,8 +4,5 @@ items:
   homepage: making_abilities/index.md
 - name: API Triggers [review]
   href: ability_triggers.md
-- name: Shields [review]
+- name: Shields
   href: shields.md
-  items:
-  - name: Custom Shields [todo]
-    href: making_shields.md
