@@ -7931,16 +7931,6 @@
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "wiki/abilities/making_shields.md",
-      "output": {
-        ".html": {
-          "relative_path": "wiki/abilities/making_shields.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
       "source_relative_path": "wiki/abilities/shields.md",
       "output": {
         ".html": {

@@ -341,7 +341,19 @@
 
             <article data-uid="">
 
-<p>PORTRAITS</p>
+<p>## API Portraits</p>
+<p>In Inscryption, there are some situations where a card's portrait is changed.</p>
+<p><code>SteelTrap</code>, for example, changes the base card's portrait to the 'closed trap' portrait, and Mud Turtle switches its portrait upon losing its shield.</p>
+<p>However, these cases are very limited; <code>SteelTrap</code> changes *all* cards to the closed trap portrait, even if it's not on the vanilla trap card;</p>
+<p>and only Mud Turtle can change its portrait upon losing its shield.</p>
+<p>So the API changes this. Each added CardInfo can now be assigned custom sprites specific to the effects of <code>SteelTrap</code> and losing a shield, using <code>SetSteelTrapPortrait()</code> and <code>SetBrokenShieldPortrait()</code> respectively.</p>
+<p>These are stored separately from a card's base portrait and alternate portrait, giving you greater freedom in what cards you can make.</p>
+<p>| Name                   | Description                                                                             | Setter Methods                                                                         |</p>
+<p>| ---------------------- | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |</p>
+<p>| <code>PixelAlternatePortrait</code> | The portrait used when calling <code>SwitchToAlternatePortrait</code> in Act 2.                      | <code>SetPixelAlternatePortrait</code>                                                              |</p>
+<p>| <code>SteelTrapPortrait</code>      | The portrait used when the Steel Trap sigil activates.                                  | <code>SetSteelTrapPortrait</code>, <code>SetEmissiveSteelTrapPortrait</code>, <code>SetPixelSteelTrapPortrait</code>          |</p>
+<p>| <code>BrokenShieldPortrait</code>   | The portrait used when this card has lost all of its shields.                           | <code>SetBrokenShieldPortrait</code>, <code>SetEmissiveBrokenShieldPortrait</code>, <code>SetPixelBrokenShieldPortrait</code> |</p>
+<p>| <code>SacrificablePortrait</code>   | The portrait used when this card is on the board and the player is choosing sacrifices. | <code>SetSacrificablePortrait</code>, <code>SetEmissiveSacrificablePortrait</code>, <code>SetPixelSacrificablePortrait</code> |</p>
 
 </article>
 
