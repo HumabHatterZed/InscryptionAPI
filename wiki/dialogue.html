@@ -342,65 +342,9 @@
             <article data-uid="">
 <h1 id="dialogue-events">Dialogue Events</h1>
 
-<p>After looking at the example above, you might be wondering <em>&quot;What's all of that <code>DialogueId</code> stuff about? How do I make my own dialogue events?&quot;</em>.</p>
-<p>I'm gonna explain everything to you in detail now!</p>
-<h2 id="dialogue-triggers">Dialogue Triggers</h2>
-<p>Talking cards can respond to a variety of game events. If you want your card to respond to a given event, you can override that property and return the ID of your new dialogue event.</p>
-<p>Some properties are abstract and <em>must</em> be implemented: namely, <code>OnDrawnDialogueId</code>, <code>OnPlayFromHandDialogueId</code>, <code>OnAttackedDialogueId</code>, <code>OnBecomeSelectablePositiveDialogueId</code> and  <code>OnBecomeSelectableNegativeDialogueId</code>.</p>
-<p>And here's a full list of triggers you can override, and a small explanation of each.</p>
-<p><strong>Note</strong>: All of these names end in <code>DialogueId</code>, so I've omitted that last part of the name to be concise.</p>
-<table>
-<thead>
-<tr>
-<th>Trigger</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>OnDrawn</code></td>
-<td>Plays when your card is drawn.</td>
-</tr>
-<tr>
-<td><code>OnPlayFromHand</code></td>
-<td>Plays when your card is played.</td>
-</tr>
-<tr>
-<td><code>OnAttacked</code></td>
-<td>Plays when your card is attacked.</td>
-</tr>
-<tr>
-<td><code>OnBecomeSelectablePositive</code></td>
-<td>Plays when your card becomes selectable for a positive effect.</td>
-</tr>
-<tr>
-<td><code>OnBecomeSelectableNegative</code></td>
-<td>Plays when your card becomes selectable for a negative effect.</td>
-</tr>
-<tr>
-<td><code>OnSacrificed</code></td>
-<td>Plays when your card is sacrificed.</td>
-</tr>
-<tr>
-<td><code>OnSelectedForDeckTrial</code></td>
-<td>Plays when your card is selected in the deck trial node.</td>
-</tr>
-<tr>
-<td><code>OnSelectedForCardMerge</code></td>
-<td>Plays before your card receives the sigil in the sigil node.</td>
-</tr>
-<tr>
-<td><code>OnSelectedForCardRemove</code></td>
-<td>Plays when your card is selected for removal.</td>
-</tr>
-</tbody>
-</table>
-<p>Additionally, the <code>OnDrawnSpecialOpponentDialogueIds</code> dictionary lets you add special dialogue when your card is drawn in a specific boss battle, like this:</p>
-<pre><code class="lang-csharp">public override Dictionary&lt;Opponent.Type, string&gt; OnDrawnSpecialOpponentDialogueIds =&gt; new Dictionary&lt;Opponent.Type, string&gt;()
-{
-    { Opponent.Type.ProspectorBoss, &quot;Example_TalkAboutProspector&quot; }
-};
-</code></pre>
+<p>When creating mods, you'll likely to encounter situations where you want Leshy/whoever's across the table from you to talk.
+To do that, you must create custom <code>DialogueEvent</code> objects.
+I'm gonna explain everything to you in detail now!</p>
 <h2 id="creating-a-dialogue-event">Creating a Dialogue Event</h2>
 <p>You can create your own dialogue events with this API's <code>DialogueManager.GenerateEvent()</code> method, like this:</p>
 <pre><code class="lang-csharp">DialogueManager.GenerateEvent(
@@ -414,33 +358,6 @@
     }
 );
 </code></pre>
-<p>A brief explanation of each parameter:</p>
-<table>
-<thead>
-<tr>
-<th>Field</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>pluginGUID</code></td>
-<td>Your mod's GUID.</td>
-</tr>
-<tr>
-<td><code>name</code></td>
-<td>The name for your dialogue event; this is what you'll use to refer to it!</td>
-</tr>
-<tr>
-<td><code>mainLines</code></td>
-<td>A set of lines that plays in the very first time this event runs.</td>
-</tr>
-<tr>
-<td><code>repeatLines</code></td>
-<td>Multiple sets of lines that are played after the first time this event has run.</td>
-</tr>
-</tbody>
-</table>
 <h2 id="dialogue-codes">Dialogue Codes</h2>
 <p>A really neat feature of Inscryption's dialogue events are dialogue codes. They add a lot of life to dialogue!</p>
 <p>The dialogue codes most relevant to talking cards will be explained below. All of these work with talking cards.</p>
@@ -560,6 +477,90 @@ Fear not! Here's a comprehensive table of all available colors and their respect
 <p>If you prefer, you can use the numeric value associated with an emotion instead of its name! This is perfectly valid, for example:</p>
 <pre><code>&quot;[e:2]I'm angry.&quot;
 </code></pre>
+<h2 id="talking-card-dialogue-triggers">Talking Card Dialogue Triggers</h2>
+<p>Talking cards can respond to a variety of game events. If you want your card to respond to a given event, you can override that property and return the ID of your new dialogue event.</p>
+<p>Some properties are abstract and <em>must</em> be implemented: namely, <code>OnDrawnDialogueId</code>, <code>OnPlayFromHandDialogueId</code>, <code>OnAttackedDialogueId</code>, <code>OnBecomeSelectablePositiveDialogueId</code> and  <code>OnBecomeSelectableNegativeDialogueId</code>.</p>
+<p>And here's a full list of triggers you can override, and a small explanation of each.</p>
+<p><strong>Note</strong>: All of these names end in <code>DialogueId</code>, so I've omitted that last part of the name to be concise.</p>
+<table>
+<thead>
+<tr>
+<th>Trigger</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OnDrawn</code></td>
+<td>Plays when your card is drawn.</td>
+</tr>
+<tr>
+<td><code>OnPlayFromHand</code></td>
+<td>Plays when your card is played.</td>
+</tr>
+<tr>
+<td><code>OnAttacked</code></td>
+<td>Plays when your card is attacked.</td>
+</tr>
+<tr>
+<td><code>OnBecomeSelectablePositive</code></td>
+<td>Plays when your card becomes selectable for a positive effect.</td>
+</tr>
+<tr>
+<td><code>OnBecomeSelectableNegative</code></td>
+<td>Plays when your card becomes selectable for a negative effect.</td>
+</tr>
+<tr>
+<td><code>OnSacrificed</code></td>
+<td>Plays when your card is sacrificed.</td>
+</tr>
+<tr>
+<td><code>OnSelectedForDeckTrial</code></td>
+<td>Plays when your card is selected in the deck trial node.</td>
+</tr>
+<tr>
+<td><code>OnSelectedForCardMerge</code></td>
+<td>Plays before your card receives the sigil in the sigil node.</td>
+</tr>
+<tr>
+<td><code>OnSelectedForCardRemove</code></td>
+<td>Plays when your card is selected for removal.</td>
+</tr>
+</tbody>
+</table>
+<p>Additionally, the <code>OnDrawnSpecialOpponentDialogueIds</code> dictionary lets you add special dialogue when your card is drawn in a specific boss battle, like this:</p>
+<pre><code class="lang-csharp">public override Dictionary&lt;Opponent.Type, string&gt; OnDrawnSpecialOpponentDialogueIds =&gt; new Dictionary&lt;Opponent.Type, string&gt;()
+{
+    { Opponent.Type.ProspectorBoss, &quot;Example_TalkAboutProspector&quot; }
+};
+</code></pre>
+<p>A brief explanation of each parameter:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pluginGUID</code></td>
+<td>Your mod's GUID.</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>The name for your dialogue event; this is what you'll use to refer to it!</td>
+</tr>
+<tr>
+<td><code>mainLines</code></td>
+<td>A set of lines that plays in the very first time this event runs.</td>
+</tr>
+<tr>
+<td><code>repeatLines</code></td>
+<td>Multiple sets of lines that are played after the first time this event has run.</td>
+</tr>
+</tbody>
+</table>
 
 </article>
 
