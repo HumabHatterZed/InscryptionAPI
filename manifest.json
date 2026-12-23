@@ -7858,6 +7858,26 @@
     },
     {
       "type": "Conceptual",
+      "source_relative_path": "wiki/abilities/activated_abilities.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/abilities/activated_abilities.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/abilities/activated_costs.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/abilities/activated_costs.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
       "source_relative_path": "wiki/abilities/index.md",
       "output": {
         ".html": {
@@ -7868,63 +7888,10 @@
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "wiki/abilities/making_abilities/activated_abilities.md",
+      "source_relative_path": "wiki/abilities/passive_buffs.md",
       "output": {
         ".html": {
-          "relative_path": "wiki/abilities/making_abilities/activated_abilities.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "wiki/abilities/making_abilities/activated_costs.md",
-      "output": {
-        ".html": {
-          "relative_path": "wiki/abilities/making_abilities/activated_costs.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "wiki/abilities/making_abilities/index.md",
-      "output": {
-        ".html": {
-          "relative_path": "wiki/abilities/making_abilities/index.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "wiki/abilities/making_abilities/passive_buffs.md",
-      "output": {
-        ".html": {
-          "relative_path": "wiki/abilities/making_abilities/passive_buffs.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "wiki/abilities/making_abilities/stat_icons.md",
-      "output": {
-        ".html": {
-          "relative_path": "wiki/abilities/making_abilities/stat_icons.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Toc",
-      "source_relative_path": "wiki/abilities/making_abilities/toc.yml",
-      "output": {
-        ".html": {
-          "relative_path": "wiki/abilities/making_abilities/toc.html"
-        },
-        ".json": {
-          "relative_path": "wiki/abilities/making_abilities/toc.json"
+          "relative_path": "wiki/abilities/passive_buffs.html"
         }
       },
       "version": ""
@@ -7935,6 +7902,16 @@
       "output": {
         ".html": {
           "relative_path": "wiki/abilities/shields.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/abilities/stat_icons.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/abilities/stat_icons.html"
         }
       },
       "version": ""

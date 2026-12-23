@@ -397,50 +397,6 @@ AbilityManager.Add(MyPlugin.guid, myInfo, typeof(MyAbilityType), myTexture);
     }
 }
 </code></pre>
-<h2 id="stat-icons">Stat Icons</h2>
-<p>Stat icons are unique abilities that apply specifically to a card's Health and/or Attack stats.</p>
-<p>Stat icons require an instance of <code>StatIconInfo</code> that contains the information about the ability, but they also require you to write your own class that inherits from <code>VariableStatBehaviour</code> and describes how the ability functions.</p>
-<p>When you implement a variable stat behavior, you need to implement the abstract method <code>GetStateValues</code>. This method returns an array of integers: the value at index 0 is the variable attack power, and the value at index 1 is the variable health.</p>
-<p>Here is an example from the base game:</p>
-<pre><code class="lang-c#">public class BellProximity : VariableStatBehaviour
-{
-    protected override SpecialStatIcon IconType =&gt; SpecialStatIcon.Bell;
-
-    protected override int[] GetStatValues()
-    {
-        int num = BoardManager.Instance.PlayerSlotsCopy.Count - base.PlayableCard.Slot.Index;
-        int[] array = new int[2];
-        array[0] = num;
-        return array;
-    }
-}
-</code></pre>
-<p>NOTE: you need to be very careful about how complicated the logic is in <code>GetStatValues</code>. This will be called <em>every frame!!</em> If you're not careful, you could bog the game down substantially.</p>
-<h2 id="special-triggered-abilities">Special Triggered Abilities</h2>
-<p>Special triggered abilities are a lot like regular abilities; however, they are 'invisible' to the player (that is, they do not have icons or rulebook entries).
-As such, the API for these is very simple.
-You simply need to provide your plugin guid, the name of the ability, and the type implementing the ability, and you will be given back a wrapper containing the ID of your newly created special triggered ability.</p>
-<p>Special triggered abilities inherit from <code>DiskCardGame.SpecialCardBehaviour</code>.</p>
-<pre><code class="lang-c#">public readonly static SpecialTriggeredAbility MyAbilityID = SpecialTriggeredAbilityManager.Add(MyPlugin.guid, &quot;Special Ability&quot;, typeof(MySpecialTriggeredAbility)).Id;
-</code></pre>
-<p>And now <code>MyAbilityID</code> can be added to <code>CardInfo</code> objects.</p>
-<p>Special abilities are programmed the same as regular abilities, except they do not have a metadata object associated with them (because they are not described or documented for the player) and they inherit from <code>SpecialCardBehaviour</code> instead of <code>AbilityBehaviour</code>.</p>
-<p>Here is an example from the base game:</p>
-<pre><code class="lang-c#">public class TrapSpawner : SpecialCardBehaviour
-{
-    public override bool RespondsToDie(bool wasSacrifice, PlayableCard killer) =&gt; base.PlayableCard.OnBoard;
-
-    public override IEnumerator OnDie(bool wasSacrifice, PlayableCard killer)
-    {
-        yield return new WaitForSeconds(0.35f);
-        yield return BoardManager.Instance.CreateCardInSlot(CardLoader.GetCardByName(&quot;Trap&quot;), base.PlayableCard.Slot, 0.1f, true);
-        yield return new WaitForSeconds(0.35f);
-        yield break;
-    }
-}
-</code></pre>
-<p>Note how the code uses <code>base.PlayableCard</code> instead of <code>base.Card</code>.
-Keep this in mind when making special abilities.</p>
 
 </article>
 
