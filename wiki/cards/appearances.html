@@ -350,7 +350,7 @@ They can be built into a <code>CardInfo</code>, or added to a card mid-game.</p>
 <p>Appearance behaviours implement the <code>CardAppearanceBehaviour</code> class.
 There is an abstract method called <code>ApplyAppearance</code> that you must implement - this where you'll override the default appearance of the card.
 There are also three other virtual methods: <code>ResetAppearance</code>, <code>OnCardAddedToDeck</code>, and <code>OnPreRenderCard</code> that give other hooks for changing the card's appearance.</p>
-<p>Here is an example from the base game:</p>
+<p>Here is an example from the base game; this forces a card to always have a red emission enabled:</p>
 <pre><code class="lang-c#">public class RedEmission : CardAppearanceBehaviour
 {
     public override void ApplyAppearance()
@@ -364,6 +364,28 @@ There are also three other virtual methods: <code>ResetAppearance</code>, <code>
         base.Card.RenderInfo.forceEmissivePortrait = false;
         // reset to the default Act 1 emission colour
         base.Card.StatsLayer.SetEmissionColor(GameColors.Instance.glowSeafoam);
+    }
+}
+</code></pre>
+<h2 id="pixel-appearance-behaviours">Pixel Appearance Behaviours</h2>
+<p>One limitation of <code>CardAppearanceBehaviour</code>s is that they don't work in Act 2.
+With the API's <code>PixelAppearanceBehaviour</code> class, this issue is resolved.</p>
+<p>This custom class functions identically as <code>CardAppearanceBehaviour</code>, with added functionality for Act 2.
+This means that, if you want your custom appearance to work across all Acts, you can just use <code>PixelAppearanceBehaviour</code> as an all-in-one solution.</p>
+<p>Customising your custom appearance in Act 2 is done by overriding the following methods in the <code>PixelAppearanceBehaviour</code> class:</p>
+<p><strong><code>virtual Sprite PixelAppearance</code>:</strong> Adds the returned Sprite to the card, functioning as a decal. See the article on <a href="decals.html">Decals</a> for more information.</p>
+<p><strong><code>virtual Sprite OverridePixelPortrait</code>:</strong> Overrides the card's portrait with the returned Sprite.</p>
+<p><strong><code>virtual Sprite OverrideBackground</code>:</strong> Overrides the card's background with the returned Sprite.</p>
+<p><strong><code>virtual Sprite OverrideQueuedBackground</code>:</strong> Overrides the card's background when it's in the opponent's queue with the returned Sprite.</p>
+<p>An example is provided below:</p>
+<pre><code class="lang-csharp">public class BonelessCardBackground : PixelAppearanceBehaviour {
+    public override void ApplyAppearance() {
+        // used for cards outside Act 2; replaces the background texture used
+        base.Card.RenderInfo.baseTextureOverride = TextureHelper.GetImageAsTexture(&quot;boneless_background.png&quot;);
+    }
+    public override Sprite OverrideBackground() {
+        // used for cards in Act 2; does the same as above
+        return TextureHelper.GetImageAsSprite(&quot;boneless_background_pixel.png&quot;, TextureHelper.SpriteType.PixelDecal);
     }
 }
 </code></pre>

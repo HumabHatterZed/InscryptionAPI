@@ -5691,7 +5691,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "InscryptionAPI.PixelCard.GBCPackManager",
-      "Summary": "<p sourcefile=\"api/InscryptionAPI.PixelCard.GBCPackManager.yml\" sourcestartlinenumber=\"1\">Manager class for defining and adding custom GBC card packs.</p>\n"
+      "Summary": "<p sourcefile=\"api/InscryptionAPI.PixelCard.GBCPackManager.yml\" sourcestartlinenumber=\"1\">Manager class for modfying GBC card packs.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -8379,6 +8379,16 @@
       "output": {
         ".html": {
           "relative_path": "wiki/other/asset_bundles.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/other/gbc_packs.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/other/gbc_packs.html"
         }
       },
       "version": ""
