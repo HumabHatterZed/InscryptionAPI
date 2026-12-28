@@ -7868,16 +7868,6 @@
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "wiki/abilities/activated_costs.md",
-      "output": {
-        ".html": {
-          "relative_path": "wiki/abilities/activated_costs.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
       "source_relative_path": "wiki/abilities/index.md",
       "output": {
         ".html": {
