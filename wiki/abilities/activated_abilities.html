@@ -436,6 +436,17 @@ public override IEnumerator OnPostResolveOnBoard()
     // put your code here
 }
 </code></pre>
+<h3 id="customising-sigil-colours">Customising Sigil Colours</h3>
+<p>With the most recent API update, you may have noticed that activated abilities outside Act 2 change colour when you hover over them and click them.
+This was actually always intended behaviour that was only recently fixed, but it does open up a new avenue for niche customisation:
+custom colours!</p>
+<p>Activated ability icons are handled by the community patches's <code>ActivatedAbilityIconInteractable</code> class.</p>
+<p>Within this class, there are two events you can add code hooks to in order to modify the colours of activated abilities' sigils.
+These work identically to the event hooks used by the <code>AbilityManager</code> and <code>CardManager</code>, so if you've read the articles on making abilities and cards, you should be familiar with how this works.</p>
+<p><strong><code>ModifyOnEnterColour</code>:</strong> Modifies the colour of the icon when the cursor hovers over it.</p>
+<p><strong><code>ModifyOnSelectColour</code>:</strong> Modifies the colour of the icon when the player clicks on it.</p>
+<p>Important to note: the colours used for the 'enter' and 'select' actions are Lerped with the icon's original colour, meaning the final colour won't be identical to your custom value.
+This is to account for the ability's <code>AbilityInfo.colorOverride</code> field, which you can also use if you don't want or need to define specific custom colours.</p>
 
 </article>
 

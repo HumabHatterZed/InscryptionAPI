@@ -7878,16 +7878,6 @@
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "wiki/abilities/passive_buffs.md",
-      "output": {
-        ".html": {
-          "relative_path": "wiki/abilities/passive_buffs.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
       "source_relative_path": "wiki/abilities/shields.md",
       "output": {
         ".html": {

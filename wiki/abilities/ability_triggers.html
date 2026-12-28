@@ -344,7 +344,7 @@
 
 <p>To give modders finer control over when abilities activate, the API adds a large number of custom triggers that you can add to your abilities or other trigger receivers via interfaces.</p>
 <p>It also adds a new class: <code>ExtendedAbilityBehaviour</code>, which has several of these interfaces already implemented.</p>
-<p>For comprehensive information on all custom triggers added by the API, refer to the documentation. If you want to understand the order all these triggers are called, look at the article</p>
+<p>For comprehensive information on all custom triggers added by the API, refer to the documentation. If you want to understand the order all these triggers are called, look at the article on trigger order <a href="../resources/trigger_priority.html">here</a>.</p>
 <h2 id="passive-stat-buffs">Passive Stat Buffs</h2>
 <p>Stat icons are a unique type of ability that modify a card's attack or health. Ants are the quintessential example of stat icons in use, and with the API you can add your very own.</p>
 <p>To do this, implement the <code>IPassiveAttackBuff</code> or <code>IPassiveHealthBuff</code> and implement the required methods. <code>GetPassiveAttackBuff(PlayableCard target)</code> or <code>GetPassiveAttackBuff(PlayableCard target)</code> are the methods you will use to calculate attack and health buffs respectively.</p>
