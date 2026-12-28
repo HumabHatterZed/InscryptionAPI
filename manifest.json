@@ -8448,53 +8448,30 @@
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "wiki/regions/making_regions/index.md",
-      "output": {
-        ".html": {
-          "relative_path": "wiki/regions/making_regions/index.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "wiki/regions/making_regions/regions_advanced.md",
-      "output": {
-        ".html": {
-          "relative_path": "wiki/regions/making_regions/regions_advanced.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "wiki/regions/making_regions/regions_basics.md",
-      "output": {
-        ".html": {
-          "relative_path": "wiki/regions/making_regions/regions_basics.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Toc",
-      "source_relative_path": "wiki/regions/making_regions/toc.yml",
-      "output": {
-        ".html": {
-          "relative_path": "wiki/regions/making_regions/toc.html"
-        },
-        ".json": {
-          "relative_path": "wiki/regions/making_regions/toc.json"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
       "source_relative_path": "wiki/regions/nodes.md",
       "output": {
         ".html": {
           "relative_path": "wiki/regions/nodes.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/regions/regions_advanced.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/regions/regions_advanced.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/regions/regions_basics.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/regions/regions_basics.html"
         }
       },
       "version": ""
