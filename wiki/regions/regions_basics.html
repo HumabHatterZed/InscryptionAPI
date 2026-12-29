@@ -342,10 +342,6 @@
             <article data-uid="">
 <h1 id="the-basics">The Basics</h1>
 
-<p>STUB</p>
-<p>basic region
-adding bosses/encounters/tribes</p>
-<h2 id="creating-a-basic-region">Creating a Basic Region</h2>
 <p>Map regions in Inscryption are controlled by their own instance of a <code>RegionData</code> object.
 This object defines how the region is created and what you will encounter while traversing through it during a run.</p>
 <p>In Act 1, the current region is tracked through its 'tier', which functions as an index indicating how far into the run the current region is.
@@ -360,14 +356,14 @@ The exception is if the region is marked to appear randomly during a run, in whi
     RegionManager.New(&quot;MyCustomRegionNoRandom&quot;, 0, false);
 }
 </code></pre>
-<h2 id="basic-fields">Basic Fields</h2>
+<h2 id="starting-fields">Starting Fields</h2>
 <p>There are some fields in your new <code>RegionData</code> that must or at least should be defined so your region behaves as intended.
 This article will cover the basic ones you'll want for your region;
 for the other fields, check out the <a href="regions_advanced.html">next article</a> in this subsection.</p>
 <h3 id="encounters">Encounters</h3>
 <p>When playtesting your region, you may have noticed that battles don't really work.
 This is because you need to add encounters to your region that will be used to determine the battles you face.</p>
-<p>For more information on creating encounters, check out <a href=".../opponents/encounters.md">this article</a>.</p>
+<p>For more information on creating encounters, check out <a href="../opponents/encounters.html">this article</a>.</p>
 <pre><code class="lang-csharp">public void CreateBasicRegionWithEncounters() {
     EncounterBlueprintData data = EncounterManager.New(&quot;CustomEncounter1&quot;);
     EncounterBlueprintData data2 = EncounterManager.New(&quot;CustomEncounter2&quot;);
@@ -389,7 +385,7 @@ the actual Terrain cards used are dependent on the region.</p>
 <h3 id="bosses">Bosses</h3>
 <p>Every region in Act 1 is completed by defeating a unique boss opponent at the end of the map.
 Normally, a region only has one boss, but you can define multiple possible bosses if you desire.</p>
-<p>More information on creating custom opponents and, by extension, bosses can be found <a href=".../opponents/index.md">here</a>.</p>
+<p>More information on creating custom opponents and, by extension, bosses can be found <a href="../opponents/index.html">here</a>.</p>
 <pre><code class="lang-csharp">public void CreateBasicRegionWithBosses() {
     // Create a new region where you fight either the Prospector or Angler at the end
     // for custom boss opponents, add the custom enumeration ID that you get when registering a custom opponent with the API
@@ -413,7 +409,7 @@ The former defines specific cards that are likely to appear, while the latter de
 <p>Similar to <code>likelyCards</code>, each region has a pool of items that it will prioritise offering at item nodes.
 For custom items, this behaviour is controlled by defining their <code>regionSpecific</code> and <code>notRandomlyGiven</code> fields.
 Items where <code>notRandomlyGiven == false</code> can appear in any region, assuming <code>regionSpecific == false</code> as well.</p>
-<p>Check out the article on <a href=".../items/index.md">items</a> for more information on making items.</p>
+<p>Check out the article on <a href="../items/index.html">items</a> for more information on making items.</p>
 <pre><code class="lang-csharp">public void CreateBasicRegionWithItems() {
     // Create a new region where you're more likely to find Pliers over other items
     RegionManager.New(&quot;MyCustomRegion&quot;, 0)
