@@ -7964,6 +7964,16 @@
     },
     {
       "type": "Conceptual",
+      "source_relative_path": "wiki/boons.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/boons.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
       "source_relative_path": "wiki/cards/appearances.md",
       "output": {
         ".html": {
@@ -8047,10 +8057,23 @@
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "wiki/costs/play_costs.md",
+      "source_relative_path": "wiki/costs/index.md",
       "output": {
         ".html": {
-          "relative_path": "wiki/costs/play_costs.html"
+          "relative_path": "wiki/costs/index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "wiki/costs/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/costs/toc.html"
+        },
+        ".json": {
+          "relative_path": "wiki/costs/toc.json"
         }
       },
       "version": ""
