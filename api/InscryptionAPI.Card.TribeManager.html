@@ -456,27 +456,26 @@ them appear at tribal choice nodes. Totems are not currently supported.</p>
 
 
 
-  <h3 id="InscryptionAPI_Card_TribeManager_NewTribes" data-uid="InscryptionAPI.Card.TribeManager.NewTribes">
-  NewTribes
-  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/TribeManager.cs/#L72"><i class="bi bi-code-slash"></i></a>
+  <h3 id="InscryptionAPI_Card_TribeManager_BaseGameTribes" data-uid="InscryptionAPI.Card.TribeManager.BaseGameTribes">
+  BaseGameTribes
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/TribeManager.cs/#L70"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary">
     <h4>Summary</h4>
     <p>The following is a brief description of what this member does, and what it is meant for: </p>
-  <p>All modded TribeInfos added through the API.</p>
+  <p>All of the vanilla game's tribes.</p>
 
   </div>
 
 
-  <h4 id="InscryptionAPI_Card_TribeManager_NewTribes_syntax">
+  <h4 id="InscryptionAPI_Card_TribeManager_BaseGameTribes_syntax">
     Syntax
   </h4>
   <p>The following codeblock is the declaration syntax of this member found in the code: </p>
 
   <div class="codewrapper">
-    <pre><code class="lang- hljs">[Obsolete(&quot;Use AllModdedTribes Instead.&quot;)]
-public static readonly ReadOnlyCollection&lt;TribeManager.TribeInfo&gt; NewTribes</code></pre>
+    <pre><code class="lang- hljs">public static readonly ReadOnlyCollection&lt;TribeInfo&gt; BaseGameTribes</code></pre>
   </div>
 
 
@@ -499,7 +498,7 @@ public static readonly ReadOnlyCollection&lt;TribeManager.TribeInfo&gt; NewTribe
 
   <h3 id="InscryptionAPI_Card_TribeManager_NewTribesTypes" data-uid="InscryptionAPI.Card.TribeManager.NewTribesTypes">
   NewTribesTypes
-  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/TribeManager.cs/#L80"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/TribeManager.cs/#L85"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary">
@@ -544,7 +543,7 @@ public static readonly ReadOnlyCollection&lt;TribeManager.TribeInfo&gt; NewTribe
 
   <h3 id="InscryptionAPI_Card_TribeManager_AllModdedTribes" data-uid="InscryptionAPI.Card.TribeManager.AllModdedTribes">
   AllModdedTribes
-  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/TribeManager.cs/#L76"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/TribeManager.cs/#L80"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary">
@@ -589,7 +588,7 @@ public static readonly ReadOnlyCollection&lt;TribeManager.TribeInfo&gt; NewTribe
 
   <h3 id="InscryptionAPI_Card_TribeManager_Add_System_String_System_String_System_String_System_Boolean_System_String_" data-uid="InscryptionAPI.Card.TribeManager.Add(System.String,System.String,System.String,System.Boolean,System.String)">
   Add(string, string, string, bool, string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/TribeManager.cs/#L154"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/TribeManager.cs/#L212"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary">
@@ -723,7 +722,7 @@ public static readonly ReadOnlyCollection&lt;TribeManager.TribeInfo&gt; NewTribe
 
   <h3 id="InscryptionAPI_Card_TribeManager_Add_System_String_System_String_System_String_System_String_System_String_System_Boolean_System_String_" data-uid="InscryptionAPI.Card.TribeManager.Add(System.String,System.String,System.String,System.String,System.String,System.Boolean,System.String)">
   Add(string, string, string, string, string, bool, string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/TribeManager.cs/#L126"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/TribeManager.cs/#L184"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary">
@@ -881,7 +880,7 @@ public static readonly ReadOnlyCollection&lt;TribeManager.TribeInfo&gt; NewTribe
 
   <h3 id="InscryptionAPI_Card_TribeManager_Add_System_String_System_String_System_String_System_String_UnityEngine_Texture2D_System_Boolean_UnityEngine_Texture2D_" data-uid="InscryptionAPI.Card.TribeManager.Add(System.String,System.String,System.String,System.String,UnityEngine.Texture2D,System.Boolean,UnityEngine.Texture2D)">
   Add(string, string, string, string, Texture2D, bool, Texture2D)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/TribeManager.cs/#L95"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/TribeManager.cs/#L153"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary">
@@ -1039,7 +1038,7 @@ public static readonly ReadOnlyCollection&lt;TribeManager.TribeInfo&gt; NewTribe
 
   <h3 id="InscryptionAPI_Card_TribeManager_Add_System_String_System_String_UnityEngine_Texture2D_System_Boolean_UnityEngine_Texture2D_" data-uid="InscryptionAPI.Card.TribeManager.Add(System.String,System.String,UnityEngine.Texture2D,System.Boolean,UnityEngine.Texture2D)">
   Add(string, string, Texture2D, bool, Texture2D)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/TribeManager.cs/#L140"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/TribeManager.cs/#L198"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary">
@@ -1173,7 +1172,7 @@ public static readonly ReadOnlyCollection&lt;TribeManager.TribeInfo&gt; NewTribe
 
   <h3 id="InscryptionAPI_Card_TribeManager_GetCustomTribeInfo_DiskCardGame_Tribe_" data-uid="InscryptionAPI.Card.TribeManager.GetCustomTribeInfo(DiskCardGame.Tribe)">
   GetCustomTribeInfo(Tribe)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/TribeManager.cs/#L170"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/TribeManager.cs/#L241"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary">
@@ -1263,13 +1262,13 @@ public static TribeManager.TribeInfo GetCustomTribeInfo(Tribe tribe)</code></pre
 
   <h3 id="InscryptionAPI_Card_TribeManager_GetModdedTribeInfo_DiskCardGame_Tribe_" data-uid="InscryptionAPI.Card.TribeManager.GetModdedTribeInfo(DiskCardGame.Tribe)">
   GetModdedTribeInfo(Tribe)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/TribeManager.cs/#L175"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/TribeManager.cs/#L249"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary">
     <h4>Summary</h4>
     <p>The following is a brief description of what this member does, and what it is meant for: </p>
-  <p>Retrieves the <a class="xref" href="InscryptionAPI.Card.TribeManager.TribeInfo.html">TribeManager.TribeInfo</a> object associated with the given <span class="xref">DiskCardGame.Tribe</span> enum value.</p>
+  <p>Retrieves the <a class="xref" href="InscryptionAPI.Card.TribeInfo.html">TribeInfo</a> object associated with the given <span class="xref">DiskCardGame.Tribe</span> enum value.</p>
 
   </div>
 
@@ -1305,7 +1304,8 @@ public static TribeManager.TribeInfo GetCustomTribeInfo(Tribe tribe)</code></pre
           tribe
           </div>
         </td>
-        <td></td>
+        <td><p>Tribe to retrieve the <a class="xref" href="InscryptionAPI.Card.TribeInfo.html">TribeInfo</a> of.</p>
+</td>
       </tr>
 
     </tbody>
@@ -1337,6 +1337,10 @@ public static TribeManager.TribeInfo GetCustomTribeInfo(Tribe tribe)</code></pre
 
 
 
+  <h4 class="section" id="InscryptionAPI_Card_TribeManager_GetModdedTribeInfo_DiskCardGame_Tribe__remarks">Remarks</h4>
+  <p>The following is additional information related to this member: </p>
+  <div class="markdown level1 remarks"><p>Only custom tribes have an associated <a class="xref" href="InscryptionAPI.Card.TribeInfo.html">TribeInfo</a>; returns null for vanilla tribes.</p>
+</div>
 
 
 
@@ -1347,7 +1351,7 @@ public static TribeManager.TribeInfo GetCustomTribeInfo(Tribe tribe)</code></pre
 
   <h3 id="InscryptionAPI_Card_TribeManager_GetTribeIcon_DiskCardGame_Tribe_System_Boolean_" data-uid="InscryptionAPI.Card.TribeManager.GetTribeIcon(DiskCardGame.Tribe,System.Boolean)">
   GetTribeIcon(Tribe, bool)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/TribeManager.cs/#L182"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/TribeManager.cs/#L256"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary">
@@ -1444,7 +1448,7 @@ public static TribeManager.TribeInfo GetCustomTribeInfo(Tribe tribe)</code></pre
 
   <h3 id="InscryptionAPI_Card_TribeManager_IsCustomTribe_DiskCardGame_Tribe_" data-uid="InscryptionAPI.Card.TribeManager.IsCustomTribe(DiskCardGame.Tribe)">
   IsCustomTribe(Tribe)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/TribeManager.cs/#L163"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/TribeManager.cs/#L234"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary">
@@ -1508,6 +1512,178 @@ public static TribeManager.TribeInfo GetCustomTribeInfo(Tribe tribe)</code></pre
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
         <td><p>True if <code class="paramref">tribe</code> is not from the base game.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Card_TribeManager_Remove_" data-uid="InscryptionAPI.Card.TribeManager.Remove*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Card_TribeManager_Remove_DiskCardGame_Tribe_" data-uid="InscryptionAPI.Card.TribeManager.Remove(DiskCardGame.Tribe)">
+  Remove(Tribe)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/TribeManager.cs/#L221"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Unregisters a custom tribe with the given ID.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Card_TribeManager_Remove_DiskCardGame_Tribe__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static bool Remove(Tribe tr)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">Tribe</span>
+          </div>
+          <div class="parametername">
+          tr
+          </div>
+        </td>
+        <td><p>The ID of the custom tribe to unregister.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td><p>True if the custom tribe was successfully unregistered.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Card_TribeManager_Remove_" data-uid="InscryptionAPI.Card.TribeManager.Remove*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Card_TribeManager_Remove_InscryptionAPI_Card_TribeInfo_" data-uid="InscryptionAPI.Card.TribeManager.Remove(InscryptionAPI.Card.TribeInfo)">
+  Remove(TribeInfo)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Card/TribeManager.cs/#L227"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Unregisters the given custom tribe.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Card_TribeManager_Remove_InscryptionAPI_Card_TribeInfo__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static bool Remove(TribeInfo tr)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <a class="xref" href="InscryptionAPI.Card.TribeInfo.html">TribeInfo</a>
+          </div>
+          <div class="parametername">
+          tr
+          </div>
+        </td>
+        <td><p>The custom tribe to unregister.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td><p>True if the custom tribe was successfully unregistered.</p>
 </td>
       </tr>
     </tbody>

@@ -5835,6 +5835,34 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Resource.ResourceBankManager.VanillaDecal.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Resource.ResourceBankManager.VanillaDecal.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "InscryptionAPI.Resource.ResourceBankManager.VanillaDecal",
+      "Summary": "<p sourcefile=\"api/InscryptionAPI.Resource.ResourceBankManager.VanillaDecal.yml\" sourcestartlinenumber=\"1\">IDs for easily retrieving vanilla decals through the API.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Resource.ResourceBankManager.VanillaScaleWeight.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Resource.ResourceBankManager.VanillaScaleWeight.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "InscryptionAPI.Resource.ResourceBankManager.VanillaScaleWeight",
+      "Summary": "<p sourcefile=\"api/InscryptionAPI.Resource.ResourceBankManager.VanillaScaleWeight.yml\" sourcestartlinenumber=\"1\">IDs mapping vanilla scale weight prefabs.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/InscryptionAPI.Resource.ResourceBankManager.yml",
       "output": {
         ".html": {

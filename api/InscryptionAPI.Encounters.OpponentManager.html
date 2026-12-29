@@ -539,7 +539,7 @@ public static class OpponentManager</code></pre>
 
   <h3 id="InscryptionAPI_Encounters_OpponentManager_RunStateOpponents" data-uid="InscryptionAPI.Encounters.OpponentManager.RunStateOpponents">
   RunStateOpponents
-  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Encounters/OpponentManager.cs/#L155"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Encounters/OpponentManager.cs/#L162"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary">
@@ -842,7 +842,7 @@ Does not use node animation textures.</p>
 
   <h3 id="InscryptionAPI_Encounters_OpponentManager_OriginalGetSequencerIdForBoss_DiskCardGame_Opponent_Type_" data-uid="InscryptionAPI.Encounters.OpponentManager.OriginalGetSequencerIdForBoss(DiskCardGame.Opponent.Type)">
   OriginalGetSequencerIdForBoss(Type)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Encounters/OpponentManager.cs/#L227"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Encounters/OpponentManager.cs/#L234"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary">
@@ -907,6 +907,92 @@ public static string OriginalGetSequencerIdForBoss(Opponent.Type bossType)</code
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
         <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="InscryptionAPI_Encounters_OpponentManager_Remove_" data-uid="InscryptionAPI.Encounters.OpponentManager.Remove*" data-overload></a>
+
+  <h3 id="InscryptionAPI_Encounters_OpponentManager_Remove_DiskCardGame_Opponent_Type_" data-uid="InscryptionAPI.Encounters.OpponentManager.Remove(DiskCardGame.Opponent.Type)">
+  Remove(Type)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/HumabHatterZed/InscryptionAPI/blob/wiki-docs/InscryptionAPI/Encounters/OpponentManager.cs/#L157"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary">
+    <h4>Summary</h4>
+    <p>The following is a brief description of what this member does, and what it is meant for: </p>
+  <p>Unregisters a custom Opponent with the given ID.</p>
+
+  </div>
+
+
+  <h4 id="InscryptionAPI_Encounters_OpponentManager_Remove_DiskCardGame_Opponent_Type__syntax">
+    Syntax
+  </h4>
+  <p>The following codeblock is the declaration syntax of this member found in the code: </p>
+
+  <div class="codewrapper">
+    <pre><code class="lang- hljs">public static bool Remove(Opponent.Type opp)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <p>The following table is a full list of parameters used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-parameters">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="parameter-type">
+          <span class="xref">Opponent</span>.<span class="xref">Type</span>
+          </div>
+          <div class="parametername">
+          opp
+          </div>
+        </td>
+        <td><p>The ID of the custom opponent to unregister.</p>
+</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h4 class="section">Returns</h4>
+  <p>The following table is a full list of returns used by this member, in the form of <code>type, name | description</code> for your ease of convenience, if you don't know what a given type is, you can click it and it will link to its definition at the associated documentation. The table is below: </p>
+
+  <table class="api-returns">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td><p>True if the custom opponent was successfully unregistered.</p>
+</td>
       </tr>
     </tbody>
   </table>
