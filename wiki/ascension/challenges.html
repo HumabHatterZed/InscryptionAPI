@@ -366,6 +366,31 @@ public static void DoSomething()
     }
 }
 </code></pre>
+<h2 id="boss-challenges">Boss Challenges</h2>
+<p>While the exact behaviour of your challenge will generally require you to write the logic yourself, the API does add some basic support for making final boss challenges.</p>
+<p>As far as the challenge itself, there are a couple things you can do to customise it further.</p>
+<p>The first thing you can do it mark the challenge as a boss challenge, making it render similarly to the vanilla Final Boss challenge and take up its entire column.</p>
+<pre><code class="lang-csharp">public void AddBossChallenge() {
+    // creates a challenge that's meant to replace Leshy with a custom boss at the end of a run
+    // renders the challenge as occupying an entire column
+    // the 'null' values correspond to the challenge icon's textures - you would need to add them yourself
+    ChallengeManager.Add(&quot;MyPluginGuid&quot;, &quot;Custom Final Boss&quot;, &quot;Replaces Leshy with a custom final boss at the end of the run.&quot;, 60, null, null)
+    .SetBoss(true);
+}
+</code></pre>
+<p>This can be done to any challenge you wish, and is purely visual.</p>
+<p>If you want your boss challenge to be incompatible with other boss challenges (eg. the vanilla Final Boss challenge), you can do so like this:</p>
+<pre><code class="lang-csharp">public void AddBossChallengeWithIncompatibility() {
+    // creates a challenge that's meant to replace Leshy with a custom boss at the end of a run
+    // renders the challenge as occupying an entire column and makes it incompatible with other specially marked challenges
+    // the 'null' values correspond to the challenge icon's textures - you would need to add them yourself
+    ChallengeManager.Add(&quot;MyPluginGuid&quot;, &quot;Custom Final Boss&quot;, &quot;Replaces Leshy with a custom final boss at the end of the run.&quot;, 60, null, null)
+    .SetBoss(true, true);
+}
+</code></pre>
+<p>This will make the custom challenge incompatible with Final Boss, and any custom challenge with the &quot;ModdedFinalBoss&quot; flag.
+To reset the flags and incompatibilities, call <code>SetBoss(true, false)</code>.</p>
+<p>Now, to learn how to make the challenge actually replace Leshy with a custom final boss and region, look at <a href=".../regions/regions_advanced.md">this article</a>.</p>
 
 </article>
 
